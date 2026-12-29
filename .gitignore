@@ -1,0 +1,50 @@
+# Python & Virtual Environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.venv/
+venv/
+ENV/
+env/
+.eggs/
+*.egg-info/
+dist/
+build/
+
+# Testing & Caches
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Large Third-Party Downloaded Data & Papers (fetch via scripts/prepare_real_datasets.py)
+data_real/ukts/*.tif
+data_real/ukts/*.tif.*
+data_real/papers/*.pdf
+
+# Experiment Checkpoints & Demo Scratch Outputs
+results_synthetic_demo.json
+results_ablations.json
+results_robustness.json
+results_sensitivity.json
+*.pt
+*.pth
+*.ckpt
+
+# LaTeX Auxiliary Files
+manuscript/*.aux
+manuscript/*.bbl
+manuscript/*.blg
+manuscript/*.log
+manuscript/*.out
+manuscript/*.toc
+manuscript/*.synctex.gz
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp

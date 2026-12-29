@@ -1,0 +1,1235 @@
+\documentclass[10pt,conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{siunitx}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage{balance}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{mathtools}
+\usepackage{bm}
+\usepackage{comment}
+
+\usepackage{tikz}
+\usetikzlibrary{positioning,fit,arrows.meta,calc}
+
+\setlength{\textfloatsep}{6pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{6pt plus 2pt minus 2pt}
+\setlength{\floatsep}{5pt plus 2pt minus 2pt}
+\setlength{\dblfloatsep}{5pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{3pt}
+\setlength{\belowcaptionskip}{0pt}
+
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+\newcommand{\method}{\textsc{IodoMORPH}}
+\newcommand{\ph}{\textcolor{gray}{\ensuremath{\mathrm{XX}}}}
+\newcommand{\phstat}{\textcolor{gray}{\ensuremath{\mathrm{XX.XX}\pm\mathrm{XX.XX}}}}
+\newcommand{\phci}{\textcolor{gray}{\ensuremath{[\mathrm{XX.XX},\,\mathrm{XX.XX}]}}}
+\newcommand{\phsmall}{\textcolor{gray}{\ensuremath{\mathrm{X.XXX}}}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\X}{\mathbf{X}}
+\newcommand{\Hf}{\mathbf{H}}
+\newcommand{\Z}{\mathbf{z}}
+\newcommand{\U}{\mathbf{u}}
+\newcommand{\M}{\mathbf{m}}
+\newcommand{\C}{\mathbf{c}}
+
+\title{Regime-Adaptive Neural Operator Digital Twin for Multiscale Iodine Modelling in Forest Ecosystems}
+
+% FOR ANON
+%\begin{comment}
+
+\author{Robertas Damasevicius$^{1,2,*}$ and Rytis Maskeliunas$^2$\\
+$^1$Office of Research and Development, Asia University, Taichung, Taiwan\\
+$^2$Centre of Real Time Computer Systems, Kaunas University of Technology, Kaunas, Lithuania
+%\thanks{Robertas Damasevicius is with Office of Research and Development, Asia University, Taichung, Taiwan.}%
+%\thanks{Rytis Maskeliunas is with Centre of Real Time Computer Systems, Kaunas University of Technology, Kaunas, Lithuania}%
+\thanks{$^*$Corresponding author: Robertas Damasevicius, robertas.damasevicius@ktu.lt}%
+\thanks{This research was funded by the Horizon Europe Programme under the Teaming for Excellence initiative (HORIZON-WIDERA-2022-ACCESS-01-two-stage), supporting the establishment of the Centre of Excellence in Smart Forestry ``Forest 4.0,'' Grant No. 101059985.}%
+\thanks{Writefull for Overleaf and Grammarly were used to enhance the language, clarity, and grammar. The authors take full responsibility for the content.}}
+%\end{comment}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Forest iodine cycling couples rapid redox speciation and hydrological transport with century-scale organic retention across strongly separated spatial and temporal scales. Classical compartment models rely on prespecified topology and rate laws, whereas standard deep sequence models lack resolution transfer, explicit speciation, and mass conservation. This paper introduces \method{}, a regime-adaptive neural-operator digital twin that models forest iodine as a five-species depth--space--time field (iodide, iodate, labile and stabilized organic, and volatile pools). It combines geochemically conditioned mixtures of local and landscape spectral operators, Koopman slow-memory propagation, directional hydrological attention, a species-switching layer with explicit volatilization gates, conditional flow-matching assimilation for posterior ensembles, shared $^{127}\mathrm{I}$/$^{129}\mathrm{I}$ dynamics, and a differentiable finite-volume projection enforcing non-negativity and mass closure while auditing repair magnitude via the projection-correction index (PCI). We evaluate \method{} against ten baselines across four real open-access benchmarks (500-m UKTS topsoil grids, BGS CR/03/004N, French RENECOFOR forest profiles, and UK soil incubations) and an explicitly separated synthetic process suite. While gradient-boosted trees remain strongest on static region-blocked UKTS mapping (MAE 2.32 vs.~2.75$\pm$0.80~mg~kg$^{-1}$ for compact \method{}) and compact single-kernel operators remain competitive on the 48-site profile benchmark (1.51 vs.~1.89~mg~kg$^{-1}$), \method{} excels where physical structure is decisive: it cuts cross-soil dispersion 13$\times$ on real held-out iodide kinetics (48.2$\pm$3.5 vs.~70.5$\pm$45.5~$\mu$g~kg$^{-1}$ for FNO; Holm $p=0.020$ vs.~Mechanistic FV), improves over XGBoost on cross-publication BGS soil transfer (3.69 vs.~3.74~mg~kg$^{-1}$), and achieves the lowest overall out-of-distribution acidic MAE (1.49$\pm$0.22), lowest neural speciation divergence (JSD 0.025$\pm$0.008), exact zero-forcing conservation (0.000\% 100-y drift vs.~18.4\%--35.5\% for unconstrained neural baselines), and lowest neural slow-mode time-scale error (64.2\% vs.~91.9\% for KNO). Across nine ablations, full \method{} attains the best UKTS spatial nMAE (0.341) and CRPS (2.300), degrades gracefully under 75\% thinning (Rel.~MAE 1.256, 88.0\% coverage) and 2$\times$ grid coarsening (Rel.~MAE 1.075, 10.8$\times$ faster inference), and transparently flags century-scale boundary-flux drift via elevated PCI (79.3\%). \method{} thus provides an uncertainty-aware, physically auditable neural-operator framework for extending Forest 4.0 digital twins to terrestrial biogeochemical cycling.
+\end{abstract}
+
+\begin{IEEEkeywords}
+forest biogeochemistry, iodine cycle, neural operator, Koopman learning, flow matching, forest digital twin
+\end{IEEEkeywords}
+
+
+\section{Introduction}
+
+Forest 4.0 applies the Internet of Things, wireless sensor networks, artificial intelligence, and blockchain to forest monitoring and management, with the aim of making forestry more efficient, transparent, and sustainable \cite{damasevicius2024}. In this setting, a forest digital twin integrates state variables at tree and forest level into a virtual copy of the forest that can support monitoring and risk management \cite{buonocore2022}. A twin limited to forest structure and growth, however, omits the element cycles that determine how a forest receives, stores, and releases nutrients and contaminants. Iodine is a strong case for including them. It is essential in the human diet, and its supply to land depends largely on volatilization from the oceans followed by atmospheric deposition \cite{fuge2015}. Its long-lived isotope $^{129}\mathrm{I}$, with a half-life of about 16 million years, is also a major concern in the long-term stewardship of nuclear waste because of its toxicity and subsurface mobility \cite{kaplan2014}. Three years of monitoring in a temperate beech forest showed that soil held about 99.9\% of the ecosystem iodine stock, that litterfall was a major pathway in its biological cycling, and that the stand could act as a source of iodine to groundwater \cite{roulier2018}. Above-ground sensing alone misses most of the iodine inventory, and sparse soil, canopy, and deposition measurements must be combined through a model that conserves mass and reports its uncertainty. This need motivates the present study, which develops a neural-operator digital twin of forest iodine cycling to extend Forest 4.0 monitoring from forest structure to biogeochemical function.
+
+Iodine is a highly reactive halogen whose terrestrial behavior is controlled by atmospheric supply, soil organic matter, redox conditions, mineral surfaces, vegetation, hydrology, and volatilization. Its forest cycle is unusual because the same elemental inventory can occupy chemically and dynamically different forms, including iodide ($\mathrm{I^-}$), iodate ($\mathrm{IO_3^-}$), organically bound iodine, labile pools, volatile iodine compounds, and isotope-specific reservoirs. Classical soil studies already showed substantial associations between total iodine, organic matter, and Fe/Al-bearing phases \cite{whitehead1973}. Controlled incubation experiments later demonstrated that iodine sorption and transformation depend jointly on pH, organic carbon, oxide content, temperature, and species identity \cite{shetaya2012}. In forest soils, throughfall can dominate the input to the soil surface and organic matter, Fe, and Al are important controls on persistence \cite{roulier2019}. Long-horizon modelling further suggests that non-labile soil iodine can persist for centuries and that volatilization strongly influences storage and residence time \cite{thiry2022}.
+
+
+Figure~\ref{fig:iodinecycle} summarizes the forest iodine cycle considered in this study and its links to renewable energy. Iodine released from the ocean, vegetation, and soil mixes in the atmosphere \cite{fuge2015,sive2007} and reaches the forest by wet and dry deposition, with throughfall supplying most of the input to the soil and litterfall a smaller share \cite{roulier2019}. Below ground, iodine moves among iodide, iodate, and organically bound forms, and its retention depends on organic matter, oxides, and pH \cite{shetaya2012}. Iodine that is not retained returns to the atmosphere by volatilization or leaches to groundwater, from which it can be exported laterally. The figure also shows two pathways associated with renewable energy. Harvesting wood for bioenergy removes iodine held in biomass; biomass-fire experiments indicate that combustion releases most of it as gas and leaves an iodine-enriched ash \cite{amiro1996}, which returns iodine to the soil if the ash is recycled to the forest. Lead-iodide perovskite solar panels are a potential source only, because iodide could leach into soil if the panels are damaged \cite{hutter2022}. The natural fluxes correspond to the deposition, drainage, volatilization, and lateral-export terms of the iodine budget in Eq.~\eqref{eq:massbalance}. 
+% ===================================================================
+% Iodine cycling in a forest, with renewable-energy contributions.
+% Pure TikZ. Needs only: tikz + arrows.meta, calc; amsmath.
+% Colours and helper macros are local to this figure.
+% ===================================================================
+\begin{figure}[t]
+\centering
+\definecolor{fiInk}{HTML}{161616}
+\definecolor{fiSkyT}{HTML}{0B6DB7}
+\definecolor{fiSkyM}{HTML}{6CC4E6}
+\definecolor{fiSkyB}{HTML}{D8F6F4}
+\definecolor{fiSoilT}{HTML}{FBE3C0}
+\definecolor{fiSoilM}{HTML}{E9B97C}
+\definecolor{fiSoilB}{HTML}{B9743F}
+\definecolor{fiPeb}{HTML}{A8713F}
+\definecolor{fiBark}{HTML}{4A342B}
+\definecolor{fiBarkL}{HTML}{7A5a48}
+\definecolor{fiSun}{HTML}{FDB813}
+\definecolor{fiSea}{HTML}{0F6E9C}
+\definecolor{fiSeaL}{HTML}{4FB3CF}
+\definecolor{fiGW}{HTML}{5C9FC0}
+\definecolor{fiRen}{HTML}{B3201F}
+\definecolor{fiLa}{HTML}{2F5D34}
+\definecolor{fiLb}{HTML}{4B7A34}
+\definecolor{fiLc}{HTML}{6E9A3A}
+\definecolor{fiLd}{HTML}{8DB04A}
+\definecolor{fiLe}{HTML}{2E8B4A}
+\definecolor{fiLf}{HTML}{9C6B35}
+\definecolor{fiIod}{HTML}{C62F3B}
+\definecolor{fiOrg}{HTML}{F2BE2C}
+\newcommand{\fiL}{\fontfamily{phv}\fontseries{mc}\fontsize{8}{8.8}\selectfont}
+\newcommand{\fiB}{\fontfamily{phv}\fontseries{bc}\fontsize{8.2}{9}\selectfont}
+\newcommand{\fiM}{\fontsize{8}{8.8}\selectfont}
+% leaf: {x}{y}{angle}{scale}{colour}
+\newcommand{\fiLeaf}[5]{\begin{scope}[shift={(#1,#2)},rotate=#3,scale=#4]
+  \path[fill=#5,draw=fiInk!75!fiLa,line width=.18pt]
+   (0,0) .. controls (.04,.09) and (.10,.07) .. (.12,.05) .. controls (.13,.14) and (.21,.13) .. (.23,.07)
+   .. controls (.26,.13) and (.35,.09) .. (.42,0) .. controls (.35,-.09) and (.26,-.13) .. (.23,-.07)
+   .. controls (.21,-.13) and (.13,-.14) .. (.12,-.05) .. controls (.10,-.07) and (.04,-.09) .. cycle;
+  \end{scope}}
+% recursive root: {x}{y}{angle}{length}{width pt}{levels left}
+\newcommand{\fiRoot}[6]{\begingroup
+  \pgfmathsetmacro{\ra}{#3+18*rand}\pgfmathsetmacro{\rb}{#3+14*rand}%
+  \pgfmathsetmacro{\xm}{#1+.5*#4*cos(\ra)}\pgfmathsetmacro{\ym}{#2+.5*#4*sin(\ra)}%
+  \pgfmathsetmacro{\xe}{\xm+.5*#4*cos(\rb)}\pgfmathsetmacro{\ye}{\ym+.5*#4*sin(\rb)}%
+  \draw[fiBark,line width=#5pt] (#1,#2) .. controls (\xm,\ym) .. (\xe,\ye);
+  \ifnum#6>0
+    \pgfmathtruncatemacro{\nl}{#6-1}\pgfmathsetmacro{\nw}{#5*.6}\pgfmathsetmacro{\nn}{#4*.74}%
+    \pgfmathsetmacro{\aA}{#3+24+9*rand}\pgfmathsetmacro{\aB}{#3-24+9*rand}%
+    \edef\fiNext{\noexpand\fiRoot{\xe}{\ye}{\aA}{\nn}{\nw}{\nl}\noexpand\fiRoot{\xe}{\ye}{\aB}{\nn}{\nw}{\nl}}\fiNext
+  \fi\endgroup}
+% litter mound: {x}{y}{half width}{count}
+\newcommand{\fiLitter}[4]{\foreach \i in {1,...,#4}{
+  \pgfmathsetmacro{\u}{rand}\pgfmathsetmacro{\lx}{#1+#3*\u}\pgfmathsetmacro{\ly}{#2+.26*(1-\u*\u)*rnd}
+  \pgfmathsetmacro{\la}{40*rand}\pgfmathtruncatemacro{\lc}{random(0,4)}
+  \fiLeaf{\lx}{\ly}{\la}{.62}{\ifcase\lc fiLf\or fiLf!70!fiOrg\or fiLc!70!fiLf\or fiBarkL\or fiLb!50!fiLf\fi}}}
+\resizebox{\columnwidth}{!}{%
+\begin{tikzpicture}[x=1cm,y=1cm,line cap=round,line join=round,
+  nat/.style={-{Triangle[length=2.6mm,width=2.3mm]},draw=fiInk,line width=1.5pt,line cap=butt},
+  ren/.style={-{Triangle[length=2.6mm,width=2.3mm]},draw=fiRen,line width=1.7pt,line cap=butt},
+  pot/.style={ren,dash pattern=on 3.2pt off 1.8pt},
+  wht/.style={-{Triangle[length=2.2mm,width=2mm]},draw=white,line width=1.4pt,line cap=butt},
+  exch/.style={-{Triangle[length=1.7mm,width=1.6mm]},draw=fiInk,line width=.95pt,line cap=butt},
+  lab/.style={font=\fiL,text=fiInk,inner sep=0pt,align=left},
+  labb/.style={font=\fiB,text=fiInk,inner sep=0pt,align=left},
+  rlab/.style={font=\fiB,text=fiRen!85!black,inner sep=2pt,align=left,fill=white,fill opacity=.82,text opacity=1,rounded corners=1.5pt},
+  slab/.style={lab,inner sep=1.6pt,fill=fiSoilT!80!fiSoilM,fill opacity=.85,text opacity=1,rounded corners=1.5pt}]
+\pgfmathsetseed{1127}
+\begin{scope}
+\clip (0,-4.9) rectangle (18.1,7.8);
+% ------------------------------------------------------------- sky
+\shade[top color=fiSkyT,bottom color=fiSkyM] (0,3.9) rectangle (18.1,7.8);
+\shade[top color=fiSkyM,bottom color=fiSkyB] (0,-.3) rectangle (18.1,3.92);
+% ------------------------------------------------------------- sun
+\begin{scope}[shift={(1.15,5.55)}]
+\foreach \a in {0,30,...,330}
+  \fill[fiSun!85!orange,rotate=\a] (.60,-.09) .. controls (.76,-.12) and (.82,.02) .. (1.0,.05)
+     .. controls (.86,.16) and (.72,.14) .. (.60,.10) -- cycle;
+\shade[inner color=yellow!70!white,outer color=fiSun!80!orange] (0,0) circle (.52);
+\end{scope}
+% ------------------------------------------------------------- soil
+\shade[top color=fiSoilT,bottom color=fiSoilM] (0,0) rectangle (18.1,-2.2);
+\shade[top color=fiSoilM,bottom color=fiSoilB] (0,-2.18) rectangle (18.1,-4.9);
+\foreach \i in {1,...,330}{
+  \pgfmathsetmacro{\px}{18.1*rnd}\pgfmathsetmacro{\py}{-.35-3.6*rnd}
+  \pgfmathsetmacro{\pa}{180*rnd}\pgfmathsetmacro{\pr}{.05+.05*rnd}
+  \draw[fiPeb!75,line width=.35pt,rotate around={\pa:(\px,\py)}] (\px,\py) ellipse ({\pr} and {.6*\pr});}
+% organic horizon
+\shade[top color=fiBarkL!75,bottom color=fiBarkL!45!fiSoilT] (3.6,0) -- (18.1,0) -- (18.1,-.34)
+  .. controls (14,-.24) and (9,-.42) .. (4.3,-.26) .. controls (4,-.22) and (3.8,-.1) .. (3.6,0) -- cycle;
+% groundwater
+\shade[top color=fiGW!80,bottom color=fiSea!85] (0,-4.02) .. controls (4,-3.9) and (8,-4.14) .. (12,-4.0)
+  .. controls (15,-3.92) and (17,-4.08) .. (18.1,-4.0) -- (18.1,-4.9) -- (0,-4.9) -- cycle;
+\draw[white,line width=.8pt,opacity=.8] (0,-4.02) .. controls (4,-3.9) and (8,-4.14) .. (12,-4.0) .. controls (15,-3.92) and (17,-4.08) .. (18.1,-4.0);
+% ------------------------------------------------------------- ocean
+\fill[fiSkyB] (0,.02) rectangle (3.5,-.17);
+\shade[top color=fiSeaL,bottom color=fiSea!90!black] (0,-.16) -- (2.75,-.16) .. controls (2.45,-.55) and (2.2,-1.5) .. (1.5,-1.85)
+  .. controls (1,-2.05) and (.4,-2.0) .. (0,-2.05) -- cycle;
+\fill[fiSoilT] (2.75,-.16) .. controls (3.0,-.14) and (3.15,0) .. (3.6,0) -- (3.6,-.12) -- (2.9,-.3) -- (2.62,-.34) -- cycle;
+\draw[fiInk,line width=1pt] (2.75,-.16) .. controls (3.0,-.14) and (3.15,0) .. (3.6,0);
+\foreach \y/\o in {-.3/.8,-.52/.5,-.76/.3} \foreach \x in {.05,.55,...,1.8}
+  \draw[white,opacity=\o,line width=.7pt] (\x,\y) .. controls (\x+.12,\y+.09) and (\x+.22,\y+.09) .. (\x+.36,\y);
+\foreach \x/\h in {.3/.75,.5/.95,.7/.7}
+  \draw[fiLa!80!black,line width=1.6pt] (\x,-2.0) .. controls (\x-.12,-2.0+.35*\h) and (\x+.14,-2.0+.65*\h) .. (\x,-2.0+\h);
+% ------------------------------------------------------------- roots, trunk
+\foreach \x/\a/\l in {7.5/200/.85,7.62/222/.8,7.85/248/.72,8.05/272/.66,8.25/294/.72,8.42/318/.8,8.55/340/.85}
+  {\fiRoot{\x}{-.02}{\a}{\l}{3.4}{3}}
+\shade[left color=fiBark,right color=fiBarkL] (7.2,-.12) .. controls (7.62,.1) and (7.68,.6) .. (7.7,1.5)
+  .. controls (7.7,2.3) and (7.5,2.9) .. (6.9,3.7) -- (7.15,3.85) .. controls (7.6,3.3) and (7.8,3.1) .. (7.95,2.95)
+  -- (7.95,4.6) -- (8.2,4.6) -- (8.2,2.95) .. controls (8.5,3.2) and (8.8,3.5) .. (9.2,3.95) -- (9.42,3.75)
+  .. controls (8.7,3.0) and (8.38,2.3) .. (8.38,1.5) .. controls (8.4,.6) and (8.45,.1) .. (8.85,-.12)
+  .. controls (8.5,-.3) and (7.6,-.3) .. cycle;
+% ------------------------------------------------------------- canopy
+\foreach \x/\y/\r in {6.55/3.55/.75,7.5/3.7/.85,8.6/3.7/.85,9.3/3.75/.75,6.2/4.35/.72,7.15/4.6/1,8.3/4.65/1.05,9.25/4.5/.95,6.95/5.35/.75,8.05/5.6/.85,8.9/5.25/.75}
+  \fill[fiLa!75!black] (\x,\y) circle (.76*\r);
+\foreach \i in {1,...,620}{
+  \pgfmathsetmacro{\t}{360*rnd}\pgfmathsetmacro{\q}{sqrt(rnd)}
+  \pgfmathsetmacro{\wob}{1+.07*sin(5*\t)+.05*cos(9*\t)}
+  \pgfmathsetmacro{\lx}{7.85+2.38*\q*\wob*cos(\t)}
+  \pgfmathsetmacro{\ly}{4.5+1.62*\q*\wob*sin(\t)-.12*(1-abs(cos(\t)))}
+  \pgfmathsetmacro{\la}{\t+70*rand}
+  \pgfmathsetmacro{\ls}{.85+.35*rnd}
+  \pgfmathtruncatemacro{\lc}{min(6,max(0,round(2.2+1.5*(\ly-4.5)-.45*(\lx-7.85)+1.7*rand)))}
+  \fiLeaf{\lx}{\ly}{\la}{\ls}{\ifcase\lc fiLa\or fiLa!60!fiLb\or fiLb\or fiLe\or fiLc\or fiLd\or fiLd!80!yellow\fi}}
+\foreach \x/\y/\a in {6.3/3.5/200,6.7/4.9/140,9.5/3.5/-30,8.9/5.0/40,7.3/3.4/250,9.8/4.4/10,8.0/3.6/280,6.1/4.3/170}
+  \fiLeaf{\x}{\y}{\a}{1.05}{fiLf}
+% litter
+\fiLitter{4.95}{.0}{.95}{70}
+\fiLitter{11.05}{.0}{.8}{60}
+\draw[fiBark,line width=1.6pt] (11.2,.1) -- (12.05,.22) (11.6,.15) -- (11.85,.36);
+% ------------------------------------------------------------- cloud
+\foreach \m in {1,2}{\foreach \x/\y/\r in {3.55/5.78/.3,3.95/6.0/.4,4.5/6.05/.46,5.0/5.92/.36,5.32/5.75/.26,4.2/5.76/.3,4.75/5.74/.3}{
+  \ifnum\m=1 \fill[fiSkyT!60!black,opacity=.35] (\x+.04,\y-.06) circle (\r); \else \fill[white] (\x,\y) circle (\r);\fi}}
+% ------------------------------------------------------------- bioenergy plant
+\foreach \x/\y/\r in {14.98/3.12/.13,15.08/3.36/.18,14.98/3.64/.23,15.14/3.98/.28}
+  \fill[white,opacity=.55] (\x,\y) circle (\r);
+\shade[left color=black!55,right color=black!25] (14.82,0) -- (14.88,2.95) -- (15.12,2.95) -- (15.18,0) -- cycle;
+\fill[fiRen] (14.872,2.55) rectangle (15.128,2.75);
+\draw[fiInk,line width=.6pt] (14.82,0) -- (14.88,2.95) -- (15.12,2.95) -- (15.18,0);
+\shade[top color=white,bottom color=black!12] (13.0,0) rectangle (14.8,1.12);
+\fill[fiLb] (12.92,1.12) -- (13.12,1.45) -- (14.68,1.45) -- (14.88,1.12) -- cycle;
+\draw[fiInk,line width=.6pt] (13.0,0) rectangle (14.8,1.12) (12.92,1.12) -- (13.12,1.45) -- (14.68,1.45) -- (14.88,1.12) -- cycle;
+\foreach \x/\y in {12.42/.11,12.64/.11,12.86/.11,12.53/.3,12.75/.3,12.64/.49}{
+  \fill[fiSoilT!70!fiLf,draw=fiBark,line width=.7pt] (\x,\y) circle (.105); \draw[fiBark,line width=.3pt] (\x,\y) circle (.05);}
+% ------------------------------------------------------------- PV panels
+\foreach \x in {15.75,16.85}{
+  \draw[black!65,line width=1.6pt] (\x+.55,0) -- (\x+.55,.5);
+  \shade[top color=fiSea!70!black,bottom color=fiSkyT!55!black] (\x,.32) -- (\x+.88,.32) -- (\x+1.08,1.05) -- (\x+.2,1.05) -- cycle;
+  \foreach \k in {1,2,3} \draw[white,opacity=.7,line width=.4pt] (\x+.22*\k,.32) -- (\x+.22*\k+.2,1.05);
+  \foreach \k in {1,2} \draw[white,opacity=.7,line width=.4pt] (\x+.0667*\k,.32+.2433*\k) -- ++(.88,0);
+  \draw[fiInk,line width=.7pt] (\x,.32) -- (\x+.88,.32) -- (\x+1.08,1.05) -- (\x+.2,1.05) -- cycle;}
+\draw[fiInk,line width=1pt] (3.6,0) -- (18.1,0);
+\end{scope}
+
+% ------------------------------------------------------------- atmosphere pool
+\fill[white,opacity=.88,rounded corners=3pt] (.3,7.0) rectangle (17.8,7.55);
+\node[labb,anchor=west] at (.5,7.275) {ATMOSPHERIC IODINE};
+\node[lab] at (9.05,7.275) {volatile organic iodine ({\fiM$\mathrm{CH_3I}$}), {\fiM$\mathrm{I_2}$}, aerosol iodide and iodate};
+\node[lab,anchor=east] at (17.6,7.275) {long-range transport and mixing};
+
+% ------------------------------------------------------------- natural fluxes, air
+\draw[nat] (2.45,-.16) -- (2.45,6.95);
+\node[lab,anchor=east,align=right] at (2.2,2.35) {Sea-to-air flux\\{\fiM$\mathrm{CH_3I}$, $\mathrm{I_2}$},\\sea spray};
+\draw[nat] (3.72,5.35) -- (3.72,.42);
+\draw[nat] (4.95,5.48) -- (5.6,5.02);
+\node[lab,anchor=west] at (3.88,4.05) {Wet and dry\\deposition\\{\fiM$\mathrm{I^-}$, $\mathrm{IO_3^-}$}};
+\draw[nat] (5.6,3.6) .. controls (5.05,3.2) and (4.95,2.2) .. (4.95,.5);
+\node[lab,anchor=west] at (5.15,1.85) {Litterfall\\(organic I)};
+\draw[nat] (9.55,2.75) -- (9.55,.15);
+\node[lab,anchor=west] at (9.7,1.7) {Throughfall\\and stemflow};
+\draw[nat] (9.95,5.55) .. controls (10.4,5.8) and (10.65,6.2) .. (10.7,6.95);
+\node[lab,anchor=west] at (10.85,6.0) {Canopy emission\\{\fiM$\mathrm{CH_3I}$}};
+\draw[nat] (11.55,.48) -- (11.55,2.75);
+\node[lab,anchor=west] at (11.7,2.1) {Soil and litter\\volatilization};
+\draw[wht] (8.04,.35) -- (8.04,2.35);
+\node[font=\fiB,text=white,inner sep=0pt] at (7.84,1.3) {I};
+
+% ------------------------------------------------------------- renewables
+\draw[ren] (10.2,4.1) .. controls (12.0,4.15) and (13.55,3.4) .. (13.75,1.55);
+\node[rlab,anchor=west] at (12.2,4.3) {Harvested wood};
+\draw[ren] (15.0,4.4) -- (15.0,6.95);
+\node[rlab,anchor=west] at (15.2,5.55) {Flue gas: most fuel\\iodine leaves as gas};
+\node[labb,align=center] at (13.9,.6) {Wood-fired\\bioenergy};
+\node[labb,align=center] at (16.85,1.42) {Perovskite solar PV};
+\draw[ren] (13.3,-.05) -- (13.3,-1.3);
+\node[rlab,anchor=west] at (13.42,-.86) {Ash return\\(iodine-enriched)};
+\draw[pot] (15.85,-.05) -- (15.85,-1.3);
+\node[rlab,anchor=west] at (15.97,-.86) {Iodide leaching\\if damaged};
+
+% ------------------------------------------------------------- soil processes
+\node[slab,anchor=west] at (3.62,-.6) {Organic horizon};
+\draw[nat] (4.85,-.95) -- (4.85,-2.2);
+\node[slab,anchor=east,align=right] at (4.72,-1.6) {Decomposition\\releases I};
+\node[labb,fill=fiSoilT,inner sep=1.6pt,rounded corners=1pt] at (8.04,-2.06) {Root uptake (minor)};
+\begin{scope}[shift={(0,-3.0)}]
+\foreach \x/\c/\t/\k in {5.5/fiOrg/{$\mathrm{I_{org}}$}/fiInk,7.9/fiIod/{$\mathrm{I^-}$}/white,10.3/white/{$\mathrm{IO_3^-}$}/fiInk}{
+  \fill[\c,draw=fiInk,line width=.9pt] (\x,0) circle (.36);
+  \node[font=\fiM,text=\k,inner sep=0pt] at (\x,0) {\t};}
+\draw[exch] (7.48,.1) -- (5.92,.1); \draw[exch] (5.92,-.1) -- (7.48,-.1);
+\draw[exch] (8.32,.1) -- (9.88,.1); \draw[exch] (9.88,-.1) -- (8.32,-.1);
+\node[slab,inner sep=.8pt] at (6.7,.32) {iodination}; \node[slab,inner sep=.8pt] at (6.7,-.32) {mineralization};
+\node[slab,inner sep=.8pt] at (9.1,.32) {oxidation};  \node[slab,inner sep=.8pt] at (9.1,-.32) {reduction};
+\node[slab] at (7.9,-.7) {sorption on Fe and Al oxides, retention by organic matter};
+\end{scope}
+\draw[nat] (11.65,-.6) -- (11.65,-4.2);
+\node[slab,anchor=east,align=right] at (11.5,-1.8) {Leaching};
+\node[labb,anchor=west,text=white] at (12.0,-4.45) {GROUNDWATER};
+\draw[nat,draw=white] (11.3,-4.45) -- (1.1,-4.45) -- (1.1,-2.1);
+\node[labb,text=white,fill=fiSea!75!fiGW,inner sep=2pt] at (6.6,-4.45) {Lateral export to streams and sea};
+\node[labb,text=white] at (1.05,-1.12) {OCEAN};
+
+% ------------------------------------------------------------- soil stock + key
+\fill[white,opacity=.9,rounded corners=2pt] (12.2,-1.62) rectangle (17.85,-2.32);
+\node[labb,anchor=west] at (12.35,-1.97) {SOIL: about 99.9\% of ecosystem iodine};
+\fill[white,opacity=.9,rounded corners=2pt] (12.2,-2.5) rectangle (17.85,-3.78);
+\draw[nat] (12.4,-2.76) -- (13.3,-2.76); \node[lab,anchor=west] at (13.5,-2.76) {Natural iodine flux};
+\draw[ren] (12.4,-3.14) -- (13.3,-3.14); \node[lab,anchor=west] at (13.5,-3.14) {Flux linked to renewable energy};
+\draw[pot] (12.4,-3.52) -- (13.3,-3.52); \node[lab,anchor=west] at (13.5,-3.52) {Potential flux (accidental release)};
+\draw[fiInk,line width=.9pt] (0,-4.9) rectangle (18.1,7.8);
+\end{tikzpicture}%
+}
+\caption{Iodine cycling in a forest and its links to renewable energy. Volatile and particulate iodine from the ocean mixes with emissions from vegetation and soil \cite{fuge2015,sive2007} and returns by wet and dry deposition. Litterfall recycles iodine to the forest floor, root uptake is minor, and soil holds about 99.9\% of the ecosystem stock, as measured in a temperate beech stand \cite{roulier2018}. In soil, iodine moves among iodide, iodate, and organic forms and is retained by organic matter and Fe and Al oxides \cite{whitehead1973,shetaya2012}; part of it leaches to groundwater. Red arrows mark renewable-energy pathways. Wood fuel exports biomass iodine; its fate during combustion is inferred from biomass-fire experiments \cite{amiro1996}.}
+\label{fig:iodinecycle}
+\end{figure}
+
+
+A compartment model is interpretable and naturally supports mass balance, but it fixes the number of states, their connectivity, and often the forms of transfer before data are seen. A generic Transformer or recurrent network can fit irregular observations but has no intrinsic notion of spatial resolution, depth-wise transport, conservative flux, or geochemical regime. Neural operators instead learn maps between function spaces and can share parameters across discretizations \cite{kovachki2023}. Fourier neural operators (FNOs) implement this idea efficiently in spectral space \cite{li2021fno}, while DeepONet learns nonlinear operators through branch and trunk networks \cite{lu2021deeponet}. These methods motivate a field-based rather than compartment-only iodine representation, but standard neural operators still need adaptations for sparse observations, multiphase chemistry, anisotropic transport, uncertainty, and long memory.
+
+%\subsection{Neural operators and multiscale field learning}
+Neural operators generalize neural networks from finite-dimensional vectors to mappings between functions \cite{kovachki2023}. FNO parameterizes integral kernels in Fourier space, enabling mesh-independent learning and efficient long-range mixing \cite{li2021fno}; DeepONet provides a complementary branch--trunk construction with an operator universal-approximation foundation \cite{lu2021deeponet}. These methods are attractive for biogeochemical fields because spatial grid resolution can vary among national rasters, site transects, and high-resolution soil profiles.
+However, a standard FNO layer is translation-like and does not know that downward infiltration, lateral subsurface flow, root uptake, and upward volatilization are directionally different processes. Nor does it explicitly change its dynamics when redox, pH, or organic matter crosses a geochemical regime. \method{} replaces one fixed spectral kernel with a mixture of regime-conditioned kernels and augments it with directional transport attention.
+
+%\subsection{Koopman learning, flow matching, and scientific constraints}
+Koopman theory seeks a representation in which nonlinear dynamics become approximately linear in lifted coordinates \cite{brunton2016,lusch2018}. Recent Koopman neural operators extend the concept to nonlinear PDE-like systems and have demonstrated long-horizon, mesh-free operator learning \cite{xiong2024}. We use Koopman propagation only for slowly evolving latent modes, not as the complete iodine process model. This separation allows eigenvalue-derived time constants to summarize persistent storage modes without forcing fast transport and speciation into a globally linear dynamics assumption.
+
+Conditional flow matching provides a modern alternative to deterministic imputation. Flow matching trains continuous normalizing flows by regressing probability-path vector fields and can generate samples from a conditional state distribution \cite{lipman2023}. In \method{}, it is used for assimilation: given sparse observations and masks, the flow produces multiple plausible latent iodine fields. Physics-informed machine learning provides the broader motivation for integrating data with conservation or mechanistic structure rather than relying on unconstrained fit alone \cite{karniadakis2021}. 
+
+We introduce \method{} (\textbf{Iodine Multiscale Operator with Regime-Partitioned Hydrology}), a neural-operator digital twin built specifically for those requirements. The key design decision is to learn a conditional \emph{solution operator} over the forest iodine field rather than an unconstrained next-state predictor. The architecture combines: (i) a multi-resolution evidence encoder for heterogeneous spatial observations; (ii) a redox--organic regime router that morphs the operator according to local geochemistry; (iii) coupled local and landscape spectral neural operators; (iv) Koopman latent propagation for interpretable long-lived modes; (v) directional hydrological attention; (vi) a species-switching transition operator; (vii) explicit atmosphere--soil--canopy volatilization gates; (viii) conditional flow matching for posterior state assimilation; (ix) a shared $^{127}\mathrm{I}/^{129}\mathrm{I}$ representation with isotope-specific forcing; and (x) a differentiable conservative projection that closes the iodine budget after every step.
+
+The contributions are as follows. First, \method{} defines iodine cycling as a resolution-transferable field-operator problem and separates environmental forcing, species partition, spatial transport, and observation processes. Second, it introduces regime-adaptive operator morphing so that oxic, reducing, organic-rich, mobile, and volatilization-dominated conditions activate different learned kernels without a hand-specified finite-state switch. Third, it combines generative data assimilation with a conservative finite-volume projection, allowing sparse measurements to produce calibrated posterior ensembles while preserving non-negativity and ecosystem bookkeeping. 
+
+
+
+\section{Problem Formulation}
+\subsection{Continuous iodine state}
+Let $\Omega\subset\R^2$ denote horizontal forest space and $z\in[0,z_{\max}]$ the vertical coordinate, with canopy represented by a small number of above-ground strata. The iodine field is
+\begin{equation}
+\X(\mathbf{r},z,t)=
+\left[
+X_{I^-},X_{IO_3^-},X_{\mathrm{orgL}},X_{\mathrm{orgS}},X_{\mathrm{vol}}
+\right]^{\top}\in\R_+^{5},
+\label{eq:state}
+\end{equation}
+where ``orgL'' and ``orgS'' denote labile and stabilized organic pools. The representation is deliberately richer than a single total-I field but coarser than explicit molecular speciation, matching what available environmental measurements can plausibly constrain.
+
+Environmental forcing is
+\begin{equation}
+\begin{split}
+\U=\big[&T,\theta_w,pH,E_h,SOC,DOC,Fe,Al,\\
+            &P,Q,D_{wet},D_{dry},VPD\big],
+\end{split}
+\label{eq:forcing}
+\end{equation}
+where $Q$ summarizes hydrological flow and $D_{wet},D_{dry}$ atmospheric deposition. Not every source provides every forcing variable; missing inputs are masked and associated uncertainty is propagated through the assimilation distribution.
+
+We seek a family of operators
+\begin{equation}
+\mathcal{G}_{\Theta}^{\Delta t}: (\X_t,\U_{t:t+\Delta t},\mathcal D_{\leq t})
+\mapsto p(\X_{t+\Delta t}\mid\mathcal D_{\leq t},\U),
+\label{eq:operator}
+\end{equation}
+rather than a deterministic vector-to-vector map. The operator must remain valid under changes in spatial discretization, conserve iodine up to external sources/sinks, and produce observation-space predictions with calibrated uncertainty.
+
+\subsection{Budget constraint}
+For a discretized domain with cell volumes $V_j$ and isotope $a\in\{127,129\}$, total inventory is
+\begin{equation}
+B_t^{(a)}=\sum_j V_j\sum_s X_{j,s,t}^{(a)}.
+\end{equation}
+Its admissible evolution is
+\begin{equation}
+\begin{split}
+B_{t+\Delta t}^{(a)}={}&B_t^{(a)}+D_t^{(a)}+W_t^{(a)}-L_t^{(a)}\\
+&-V_t^{(a)}-E_t^{(a)}-\delta_{a,129}R_t^{(129)},
+\end{split}
+\label{eq:massbalance}
+\end{equation}
+where $D,W,L,V,E$ denote deposition, weathering/input, drainage/leaching, volatilization, and lateral export. The radioactive term is
+\begin{equation}
+R_t^{(129)}=\left(1-e^{-\lambda_{129}\Delta t}\right)B_t^{(129)}.
+\end{equation}
+Equation~\eqref{eq:massbalance} is not assumed to identify every sink separately. It constrains only the net inventory implied by observed or modelled boundary fluxes.
+
+\section{IodoMORPH}
+Figure~\ref{fig:arch} summarizes the architecture. The model separates spatial field encoding, geochemical regime selection, operator evolution, generative assimilation, and conservative correction.
+
+% ===================================================================
+% IodoMORPH architecture figure: technical-cutaway style, pure TikZ.
+% Uses only what the manuscript preamble already loads
+% (tikz + positioning, fit, arrows.meta, calc; amsmath; \X; \method).
+% All colours and helper macros are local to this figure.
+% ===================================================================
+\begin{figure*}[t]
+\centering
+\definecolor{imInk}{HTML}{1C1C1C}
+\definecolor{imPaper}{HTML}{FBF6E9}
+\definecolor{imRed}{HTML}{C3202B}
+\definecolor{imGold}{HTML}{F4BC1C}
+\definecolor{imBlue}{HTML}{1F4E6B}
+\definecolor{imRust}{HTML}{A84A12}
+\definecolor{imGreen}{HTML}{2E6238}
+\definecolor{imViolet}{HTML}{6F3FA6}
+\definecolor{imSky}{HTML}{DCE9EC}
+\definecolor{imWater}{HTML}{2F7FA8}
+\definecolor{imLeaf}{HTML}{5E8F4A}
+\definecolor{imPine}{HTML}{35633F}
+\definecolor{imBark}{HTML}{6B4A2F}
+\definecolor{imLitter}{HTML}{9A6A35}
+\definecolor{imHumus}{HTML}{5A4030}
+\definecolor{imMineral}{HTML}{D2A671}
+\definecolor{imSat}{HTML}{A9C3C6}
+\newcommand{\imT}{\fontfamily{phv}\fontseries{bc}\fontsize{6.9}{7.7}\selectfont}% card title
+\newcommand{\imD}{\fontfamily{phv}\fontseries{mc}\fontsize{6.7}{7.5}\selectfont}% description
+\newcommand{\imB}{\fontfamily{phv}\fontseries{bc}\fontsize{6.7}{7.5}\selectfont}% bold label
+% number disc: {x}{y}{n}
+\newcommand{\imNum}[3]{\node[circle,fill=imGold,draw=imInk,line width=.6pt,inner sep=0pt,
+  minimum size=4.1mm,font=\fontfamily{phv}\fontseries{bc}\fontsize{7.4}{7.4}\selectfont,text=imInk] at (#1,#2) {#3};}
+% card: {left x}{top y}{width}{height}{header height}{colour}{number}{title}
+\newcommand{\imCard}[8]{%
+  \fill[imPaper] (#1,#2) rectangle ++(#3,-#4);
+  \fill[#6] (#1,#2) rectangle ++(#3,-#5);
+  \draw[imInk,line width=.9pt] (#1,#2) rectangle ++(#3,-#4);
+  \draw[imInk,line width=.6pt] (#1,#2-#5) -- ++(#3,0);
+  \imNum{#1+.29}{#2-#5/2}{#7}
+  \node[anchor=west,align=left,text=white,font=\imT,inner sep=0pt] at (#1+.58,#2-#5/2) {#8};}
+\resizebox{0.95\textwidth}{!}{%
+\begin{tikzpicture}[x=1cm,y=1cm,line cap=round,line join=round,
+  flow/.style={-{Triangle[length=2mm,width=2mm]},line width=1.3pt,draw=imInk,line cap=butt},
+  loop/.style={-{Triangle[length=2.1mm,width=2.1mm]},line width=1.4pt,draw=imRed,dash pattern=on 4pt off 2pt,line cap=butt},
+  thinl/.style={draw=imInk,line width=.6pt},
+  proc/.style={-{Triangle[length=1.9mm,width=1.9mm]},line width=1.5pt,line cap=butt},
+  desc/.style={font=\imD,text=imInk,align=center,inner sep=0pt},
+  tag/.style={font=\imB,text=imInk,fill=imPaper,draw=imInk,line width=.4pt,inner xsep=2pt,inner ysep=1.6pt,align=center}]
+
+% ---------------------------------------------------------- cutaway
+\begin{scope}
+\clip (0,-1.35) rectangle (4.85,-10.95);
+\fill[imSky] (0,-1.35) rectangle (4.85,-6);
+\fill[white,opacity=.55] (0,-4.1) .. controls (1.2,-3.6) and (2.2,-4.3) .. (3.1,-3.9) .. controls (3.9,-3.6) and (4.4,-4) .. (4.85,-3.8) -- (4.85,-6) -- (0,-6) -- cycle;
+% soil block
+\fill[imLeaf!75!imPaper] (0,-5.3) -- (4.85,-5.3) -- (4.85,-5.85) -- (0,-5.85) -- cycle;
+\fill[imLitter]  (0,-5.8) rectangle (4.85,-6.15);
+\fill[imHumus]   (0,-6.12) rectangle (4.85,-7.55);
+\fill[imMineral] (0,-7.35) .. controls (1.2,-7.2) and (2.6,-7.5) .. (4.85,-7.32) -- (4.85,-9.35) -- (0,-9.35) -- cycle;
+\fill[imSat]     (0,-9.3) .. controls (1.5,-9.15) and (3.2,-9.45) .. (4.85,-9.25) -- (4.85,-10.95) -- (0,-10.95) -- cycle;
+\draw[imWater,line width=.8pt] (0,-9.3) .. controls (1.5,-9.15) and (3.2,-9.45) .. (4.85,-9.25);
+\draw[imInk,line width=.7pt] (0,-5.82) -- (4.85,-5.82);
+\foreach \x/\y in {.35/-7.75,1.75/-7.65,2.95/-7.72,4.45/-7.6,.55/-8.68,2.35/-9.05,3.05/-9.0,4.5/-8.98,2.2/-8.05}
+  \fill[imMineral!65!imInk,opacity=.5] (\x,\y) ellipse (.13 and .075);
+\foreach \x in {.2,.65,...,4.7} \draw[imPaper!70!imLitter,line width=.7pt] (\x,-5.98) -- ++(.16,.05);
+% conifer
+\fill[imBark,draw=imInk,line width=.5pt] (1.0,-5.55) -- (1.06,-4.7) -- (1.24,-4.7) -- (1.3,-5.55) -- cycle;
+\fill[imPine,draw=imInk,line width=.6pt] (1.15,-3.1) -- (.2,-4.85) .. controls (.7,-4.65) and (1.6,-4.65) .. (2.1,-4.85) -- cycle;
+\fill[imPine,draw=imInk,line width=.6pt] (1.15,-2.55) -- (.32,-4.1) .. controls (.8,-3.95) and (1.5,-3.95) .. (1.98,-4.1) -- cycle;
+\fill[imPine,draw=imInk,line width=.6pt] (1.15,-2.1) -- (.52,-3.35) .. controls (.9,-3.22) and (1.4,-3.22) .. (1.78,-3.35) -- cycle;
+% broadleaf
+\fill[imBark,draw=imInk,line width=.5pt] (3.5,-5.55) -- (3.62,-4.3) -- (3.86,-4.3) -- (3.98,-5.55) -- cycle;
+\foreach \m in {1,2}{\foreach \x/\y/\r in {3.2/-4.15/.5,3.75/-4.3/.45,4.25/-4.1/.5,3.4/-3.65/.52,4.05/-3.6/.52}{
+  \ifnum\m=1 \draw[imInk,line width=1.4pt] (\x,\y) circle (\r); \else \fill[imLeaf] (\x,\y) circle (\r);\fi}}
+\foreach \x/\y in {3.15/-3.7,3.75/-3.45,4.2/-3.8,3.45/-4.25,4.0/-4.3}
+  \draw[imPaper!55!imLeaf,line width=.7pt] (\x,\y) arc (150:60:.2);
+% roots
+\foreach \a/\b/\c in {1.15/.62/-6.75,1.15/1.05/-6.92,1.15/1.7/-6.8,3.74/3.3/-6.95,3.74/3.85/-7.1,3.74/4.4/-6.8}
+  \draw[imBark!55!imPaper,line width=1pt] (\a,-5.86) .. controls (\a,-6.3) and (\b,-6.3) .. (\b,\c);
+% cloud
+\begin{scope}[shift={(3.72,-1.92)}]
+\foreach \m in {1,2}{\foreach \x/\y/\r in {-.5/-.06/.22,-.18/.1/.3,.24/.08/.27,.54/-.06/.2}{
+  \ifnum\m=1 \draw[imInk,line width=1.3pt] (\x,\y) circle (\r); \else \fill[white] (\x,\y) circle (\r);\fi}}
+\fill[white] (-.5,-.27) rectangle (.54,.05); \draw[imInk,line width=.65pt] (-.5,-.275) -- (.54,-.275);
+\end{scope}
+\end{scope}
+% deposition, volatilization, litterfall
+\foreach \x in {2.98,4.47} \draw[proc,imWater] (\x,-2.3) -- (\x,-2.98);
+\node[tag] at (3.72,-2.62) {Deposition};
+\foreach \x in {.3,2.15}
+  \draw[proc,imViolet] (\x,-3.05) .. controls (\x+.16,-2.8) and (\x-.16,-2.65) .. (\x,-2.4) -- (\x,-2.05);
+\node[tag] (vt) at (1.35,-1.66) {Volatilization}; \imNum{.32}{-1.66}{11}
+\draw[proc,imLitter] (2.62,-5.1) -- (2.62,-5.72);
+\node[tag] at (2.68,-4.93) {Litterfall};
+% soil probe
+\fill[white,draw=imInk,line width=.6pt] (2.16,-5.35) rectangle (2.32,-8.0);
+\foreach \y in {-6.0,-6.6,-7.2,-7.8} \fill[imRed] (2.16,\y) rectangle (2.32,\y-.11);
+\fill[imRed,draw=imInk,line width=.6pt] (2.06,-5.2) rectangle (2.42,-5.42);
+\imNum{1.8}{-5.45}{1}
+% hydrology
+\draw[proc,imWater,line width=2pt] (2.75,-6.3) -- (2.75,-8.2);
+\draw[proc,imWater,line width=2pt] (2.75,-8.42) -- (4.7,-8.42);
+\imNum{2.75}{-8.42}{8}
+\node[tag] at (3.72,-7.92) {Leaching +\\[-1pt]lateral flow};
+% iodine species grains
+\foreach \x/\y in {.3/-6.4,1.9/-7.08,3.05/-6.5,4.6/-6.5,1.33/-6.6} \fill[imGold,draw=imInk,line width=.4pt] (\x,\y) circle (.075);
+\foreach \x/\y in {.75/-7.62,1.35/-7.8,3.2/-8.78,1.9/-8.6} \fill[imRed,draw=imInk,line width=.4pt] (\x,\y) circle (.075);
+\foreach \x/\y in {1.05/-7.55,.62/-7.95,4.1/-8.75,1.7/-7.95} \fill[white,draw=imInk,line width=.4pt] (\x,\y) circle (.075);
+\imNum{.32}{-6.95}{9}
+\node[tag] at (1.2,-8.3) {Slow storage}; \imNum{.27}{-8.3}{10}
+% layer names
+\node[anchor=west,font=\imB,text=white,inner sep=0pt] at (.62,-7.16) {ORGANIC};
+\node[anchor=west,font=\imB,text=imInk,inner sep=0pt] at (.12,-9.0) {MINERAL SOIL};
+\node[anchor=west,font=\imB,text=imInk,inner sep=0pt] at (.12,-9.62) {SATURATED ZONE};
+% species key
+\fill[imPaper,draw=imInk,line width=.5pt] (.12,-9.98) rectangle (4.73,-10.8);
+\foreach \x/\c/\t in {.36/imRed/{Iodide $\mathrm{I^-}$},1.78/white/{Iodate $\mathrm{IO_3^-}$},3.4/imGold/{Organic I}}{
+  \fill[\c,draw=imInk,line width=.4pt] (\x,-10.2) circle (.075);
+  \node[anchor=base west,font=\imD,inner sep=0pt] at (\x+.14,-10.28) {\t};}
+\node[font=\imD,inner sep=0pt] at (2.42,-10.57) {Numbers match the modules at right};
+\draw[imInk,line width=1pt] (0,-1.35) rectangle (4.85,-10.95);
+
+% ---------------------------------------------------------- 1, 2 inputs
+\foreach \y/\n/\t/\d in {-1.35/1/SPARSE FIELD DATA/{Soil, litter, canopy,\\deposition, isotopes},
+                         -2.45/2/ENVIRONMENT/{SOC, pH, $E_h$, climate,\\moisture, terrain}}{
+  \fill[imPaper] (5.2,\y) rectangle ++(2.8,-1);
+  \fill[imBlue] (5.2,\y) rectangle ++(.5,-1);
+  \draw[imInk,line width=.9pt] (5.2,\y) rectangle ++(2.8,-1);
+  \imNum{5.45}{\y-.5}{\n}
+  \node[anchor=west,font=\imT,text=imBlue,inner sep=0pt] at (5.8,\y-.21) {\t};
+  \node[anchor=west,align=left,font=\imD,text=imInk,inner sep=0pt] at (5.8,\y-.63) {\d};}
+
+% ---------------------------------------------------------- 3 encoder
+\imCard{8.4}{-1.35}{2.8}{2.1}{.66}{imBlue}{3}{MULTI-RESOLUTION\\EVIDENCE ENCODER}
+\begin{scope}[shift={(9.8,-2.44)}]
+\fill[white] (-1.2,-.33) rectangle (-.54,.33); \fill[imBlue!55] (-1.2,0) rectangle (-.87,.33); \fill[imBlue!25] (-.87,-.33) rectangle (-.54,0);
+\draw[thinl] (-.87,-.33) -- (-.87,.33) (-1.2,0) -- (-.54,0);
+\draw[thinl] (-1.2,-.33) rectangle (-.54,.33);
+\begin{scope}[shift={(.54,-.33)}]
+\fill[white] (0,0) rectangle (.66,.66);
+\foreach \a/\b in {0/0,1/3,2/1,3/2,4/4,1/1,4/0,3/3} \fill[imBlue!60] (\a*.132,\b*.132) rectangle ++(.132,.132);
+\draw[thinl,line width=.35pt,step=.132] (0,0) grid (.66,.66); \draw[thinl] (0,0) rectangle (.66,.66);
+\end{scope}
+\draw[thinl,line width=1pt,{Triangle[length=1.5mm,width=1.5mm]}-{Triangle[length=1.5mm,width=1.5mm]}] (-.42,0) -- (.42,0);
+\end{scope}
+\node[desc] at (9.8,-3.15) {Landscape + local grids,\\masks, quality flags};
+
+% ---------------------------------------------------------- 4 flow matching
+\imCard{11.6}{-1.35}{2.8}{2.1}{.66}{imBlue}{4}{FLOW-MATCHING\\STATE ASSIMILATOR}
+\begin{scope}[shift={(13,-2.44)}]
+\foreach \y/\z in {.3/.13,.16/.07,.02/0,-.14/-.07,-.3/-.13}{
+  \draw[imBlue,line width=.8pt,-{Triangle[length=1.3mm,width=1.2mm]}] (-.78,\y) .. controls (-.2,\y) and (0,\z) .. (.66,\z);}
+\foreach \x/\y in {-1.15/.25,-.98/.05,-1.18/-.12,-.9/.3,-.95/-.27,-1.08/-.32,-.86/.16,-1.05/.13,-.86/-.12}
+  \fill[imInk!55] (\x,\y) circle (.045);
+\foreach \x/\y in {.86/.08,.96/.0,.87/-.08,1.05/.07,1.05/-.08,.96/.14,.96/-.14} \fill[imViolet] (\x,\y) circle (.05);
+\end{scope}
+\node[desc] at (13,-3.15) {Noise to plausible states,\\given the observations};
+
+% ---------------------------------------------------------- 5 posterior field
+\imCard{14.8}{-1.35}{2.8}{2.1}{.66}{imBlue}{5}{POSTERIOR IODINE\\FIELD ENSEMBLE}
+\begin{scope}[shift={(16.2,-2.44)}]
+\foreach \d/\s in {.3/20,.15/35,0/55}{
+\begin{scope}[shift={(\d-.75,\d-.36)}]
+\fill[imViolet!\s!white] (0,0) -- (1.0,0) -- (1.25,.38) -- (.25,.38) -- cycle;
+\fill[imViolet!\s!imInk,opacity=.55] (.62,.2) ellipse (.24 and .09);
+\draw[thinl] (0,0) -- (1.0,0) -- (1.25,.38) -- (.25,.38) -- cycle;
+\end{scope}}
+\end{scope}
+\node[desc] at (16.2,-3.14) {Posterior particles $\X_t^{(m)}$};
+
+% ---------------------------------------------------------- 6 router
+\imCard{5.2}{-3.9}{2.8}{7.05}{.66}{imRust}{6}{REDOX--ORGANIC\\REGIME ROUTER}
+\begin{scope}[shift={(6.6,-5.62)}]
+\fill[imInk] (0,0) circle (.93);
+\foreach \a/\c in {90/imLitter,18/imWater,-54/imHumus,-126/imSat,162/imViolet}
+  \fill[\c,draw=imPaper,line width=.8pt] (0,0) -- (\a+36:.83) arc (\a+36:\a-36:.83) -- cycle;
+\foreach \a in {0,18,...,342} \draw[white,line width=.4pt] (\a:.85) -- (\a:.91);
+\fill[imPaper,draw=imInk,line width=.7pt] (0,0) circle (.4);
+\fill[imRed,draw=imInk,line width=.5pt] (-54:.76) -- (36:.11) -- (126:.2) -- (-144:.11) -- cycle;
+\fill[imInk] (0,0) circle (.06);
+\end{scope}
+\foreach \y/\c/\t/\w in {-6.92/imLitter/Oxic-mineral/.5,-7.5/imWater/Reducing-mobile/.38,-8.08/imHumus/Organic-retentive/1.35,
+                         -8.66/imSat/Hydrologically flushed/.3,-9.24/imViolet/Volatilization-active/.22}{
+  \node[anchor=base west,font=\imB,text=imInk,inner sep=0pt] at (5.42,\y) {\t};
+  \fill[white,draw=imInk,line width=.4pt] (5.42,\y-.1) rectangle ++(2.36,-.15);
+  \fill[\c,draw=imInk,line width=.4pt] (5.42,\y-.1) rectangle ++(\w,-.15);}
+\draw[imInk,line width=.4pt] (5.42,-9.75) -- (7.78,-9.75);
+\node[desc] at (6.6,-10.3) {Soft weights $\rho_1,\ldots,\rho_K$\\blend the kernels to suit\\local geochemistry};
+
+% ---------------------------------------------------------- 7 morphing operator
+\imCard{8.4}{-3.9}{2.8}{2.1}{.66}{imRust}{7}{MORPHING NEURAL\\OPERATOR}
+\begin{scope}[shift={(9.8,-4.99)}]
+\draw[imWater,line width=1pt,domain=-1.2:-.35,samples=60] plot (\x,{.2+.12*sin(\x*1500)});
+\draw[imLitter,line width=1pt,domain=-1.2:-.35,samples=40] plot (\x,{-.2+.13*sin(\x*480)});
+\draw[thinl,fill=white] (0,0) circle (.2); \node[font=\imB,inner sep=0pt] at (0,0) {$+$};
+\draw[thinl,line width=.9pt] (-.3,.2) -- (-.15,.1) (-.3,-.2) -- (-.15,-.1);
+\draw[imRust,line width=1.2pt,domain=.32:1.2,samples=70] plot (\x,{.17*sin(\x*480)+.09*sin(\x*1500)});
+\end{scope}
+\node[desc] at (9.8,-5.7) {Local + landscape spectral\\kernels, tuned by regime};
+
+% ---------------------------------------------------------- 8 transport attention
+\imCard{11.6}{-3.9}{2.8}{2.1}{.66}{imRust}{8}{DIRECTIONAL\\HYDRO ATTENTION}
+\begin{scope}[shift={(13,-4.99)}]
+\foreach \x in {-1,0,1}{\foreach \y in {-1,0,1}
+  \fill[imMineral!55,draw=imInk,line width=.4pt] (\x*.62-.26,\y*.25-.105) rectangle ++(.52,.21);}
+\fill[imWater,draw=imInk,line width=.4pt] (-.26,-.105) rectangle (.26,.105);
+\draw[-{Triangle[length=1.7mm,width=2mm]},imWater!80!imInk,line width=1.9pt] (0,-.1) -- (0,-.35);
+\draw[-{Triangle[length=1.5mm,width=1.6mm]},imWater!80!imInk,line width=1.2pt] (.26,0) -- (.72,0);
+\draw[-{Triangle[length=1.2mm,width=1.2mm]},imWater!80!imInk,line width=.6pt] (-.26,0) -- (-.6,0);
+\draw[-{Triangle[length=1.2mm,width=1.2mm]},imLeaf!70!imInk,line width=.8pt] (0,.105) -- (0,.34);
+\end{scope}
+\node[desc] at (13,-5.7) {Water moves iodine down,\\sideways, up via roots};
+
+% ---------------------------------------------------------- 9 species switching
+\imCard{14.8}{-3.9}{2.8}{2.1}{.66}{imRust}{9}{SPECIES-SWITCHING\\OPERATOR}
+\begin{scope}[shift={(16.2,-4.99)}]
+\foreach \x/\c/\t/\k in {-.97/imRed/{$\mathrm{I^-}$}/white,0/white/{$\mathrm{IO_3^-}$}/imInk,.97/imGold/{$\mathrm{I_{org}}$}/imInk}{
+  \fill[\c,draw=imInk,line width=.7pt] (\x,0) circle (.315);
+  \node[font=\fontsize{6.9}{7}\selectfont,text=\k,inner sep=0pt] at (\x,0) {\t};}
+\foreach \x in {-.485,.485}{
+  \draw[-{Triangle[length=1.1mm,width=1.2mm]},thinl,line width=.7pt] (\x-.14,.08) -- (\x+.15,.08);
+  \draw[-{Triangle[length=1.1mm,width=1.2mm]},thinl,line width=.7pt] (\x+.14,-.08) -- (\x-.15,-.08);}
+\draw[-{Triangle[length=1.1mm,width=1.2mm]},thinl,line width=.7pt] (-.78,.28) .. controls (-.5,.43) and (.5,.43) .. (.77,.29);
+\draw[-{Triangle[length=1.1mm,width=1.2mm]},thinl,line width=.7pt] (.78,-.28) .. controls (.5,-.43) and (-.5,-.43) .. (-.77,-.29);
+\end{scope}
+\node[desc] at (16.2,-5.7) {Transitions set by\\local chemistry};
+
+% ---------------------------------------------------------- 10 Koopman
+\imCard{8.4}{-6.45}{2.8}{2.1}{.66}{imRust}{10}{KOOPMAN\\SPECTRAL MEMORY}
+\begin{scope}[shift={(9.8,-7.54)}]
+\draw[thinl] (-1.15,.36) -- (-1.15,-.34) -- (1.2,-.34);
+\draw[imRust,line width=1.3pt,domain=0:2.3,samples=40] plot (\x-1.15,{-.34+.62*exp(-.28*\x)});
+\draw[imWater,line width=.9pt,domain=0:2.2,samples=110] plot (\x-1.15,{-.31+.62*exp(-1.9*\x)*(.6+.4*cos(\x*1300))});
+\node[font=\imB,text=imRust,inner sep=0pt] at (.92,.22) {slow};
+\node[font=\imB,text=imWater,inner sep=0pt] at (.3,-.14) {fast};
+\end{scope}
+\node[desc] at (9.8,-8.25) {Stable latent modes carry\\long-lived storage};
+
+% ---------------------------------------------------------- 11 volatilization
+\imCard{11.6}{-6.45}{2.8}{2.1}{.66}{imRust}{11}{VOLATILIZATION\\GATEWAY}
+\begin{scope}[shift={(13,-7.54)}]
+\fill[imMineral,draw=imInk,line width=.5pt] (-1.2,-.36) rectangle (1.2,-.2);
+\foreach \x in {-.8,.8}{
+  \fill[imInk!20,draw=imInk,line width=.6pt] (\x-.12,-.2) rectangle (\x+.12,.0);
+  \fill[imGold,draw=imInk,line width=.6pt] (\x-.2,.12) -- (\x+.2,-.02) -- (\x+.2,.12) -- (\x-.2,-.02) -- cycle;}
+\draw[-{Triangle[length=1.6mm,width=1.7mm]},imViolet,line width=1.3pt] (-.8,.13) -- (-.8,.37);
+\draw[-{Triangle[length=1.6mm,width=1.7mm]},imWater,line width=1.3pt] (.8,.37) -- (.8,.13);
+\fill[imPine,draw=imInk,line width=.5pt] (0,.36) -- (-.27,-.08) -- (.27,-.08) -- cycle;
+\fill[imBark,draw=imInk,line width=.4pt] (-.05,-.08) rectangle (.05,-.2);
+\end{scope}
+\node[desc] at (13,-8.25) {Meters soil and canopy\\exchange with the air};
+
+% ---------------------------------------------------------- 12 dual isotope
+\imCard{14.8}{-6.45}{2.8}{2.1}{.66}{imRust}{12}{DUAL-ISOTOPE\\SHARED OPERATOR}
+\begin{scope}[shift={(16.2,-7.54)}]
+\fill[imInk!12,draw=imInk,line width=.6pt] (-.8,-.1) rectangle (.8,.1);
+\fill[imBlue!30,draw=imInk,line width=.7pt] (-.8,0) circle (.35);
+\fill[imViolet!35,draw=imInk,line width=.7pt] (.8,0) circle (.35);
+\node[font=\fontsize{6.9}{7}\selectfont,inner sep=0pt] at (-.8,0) {$^{127}\mathrm{I}$};
+\node[font=\fontsize{6.9}{7}\selectfont,inner sep=0pt] at (.8,0) {$^{129}\mathrm{I}$};
+\node[font=\imB,inner sep=0pt] at (0,.24) {shared};
+\end{scope}
+\node[desc] at (16.2,-8.25) {Separate forcing,\\I-129 decay};
+
+% ---------------------------------------------------------- 13 projection
+\imCard{14.8}{-9}{2.8}{1.95}{.66}{imGreen}{13}{CONSERVATIVE\\PROJECTION}
+\begin{scope}[shift={(16.2,-10.03)}]
+\draw[thinl,line width=1.1pt] (0,.28) -- (0,-.3) (-.28,-.3) -- (.28,-.3) (-.78,.2) -- (.78,.2);
+\fill[imRed,draw=imInk,line width=.5pt] (0,.26) circle (.07);
+\foreach \x in {-.78,.78}{
+  \draw[thinl,line width=.5pt] (\x,.2) -- (\x-.26,-.12) (\x,.2) -- (\x+.26,-.12);
+  \fill[imGreen!55,draw=imInk,line width=.6pt] (\x-.32,-.12) arc (180:360:.32 and .17) -- cycle;}
+\end{scope}
+\node[desc] at (16.2,-10.67) {Finite-volume budget closed,\\no negative stocks};
+
+% ---------------------------------------------------------- 14 decoders
+\imCard{8.4}{-9}{6}{1.95}{.46}{imGreen}{14}{SUPPORT-AWARE PROBABILISTIC DECODERS}
+\begin{scope}[shift={(9.2,-10.02)}]
+\fill[imGreen!25] (-.32,.4) .. controls (.5,.2) and (.25,-.1) .. (-.12,-.4) -- (-.36,-.4) .. controls (-.1,-.1) and (.05,.2) .. (-.42,.4) -- cycle;
+\draw[imGreen,line width=1.1pt] (-.36,.4) .. controls (.28,.2) and (.08,-.1) .. (-.24,-.4);
+\draw[thinl,line width=.8pt] (-.5,.42) -- (.5,.42) (-.5,.42) -- (-.5,-.42);
+\end{scope}
+\begin{scope}[shift={(10.67,-10.02)}]
+\foreach \i/\j/\s in {0/0/20,1/0/45,2/0/70,3/0/40,0/1/35,1/1/65,2/1/90,3/1/55,0/2/15,1/2/40,2/2/60,3/2/30}
+  \fill[imGreen!\s!white,draw=imInk,line width=.3pt] (\i*.25-.5,\j*.27-.405) rectangle ++(.25,.27);
+\draw[thinl] (-.5,-.405) rectangle (.5,.405);
+\end{scope}
+\begin{scope}[shift={(12.13,-10.02)}]
+\foreach \x/\h/\e in {-.36/.6/.1,-.08/.38/.09,.2/.5/.13}{
+  \fill[imGreen!60,draw=imInk,line width=.5pt] (\x,-.42) rectangle ++(.2,\h);
+  \draw[thinl,line width=.7pt] (\x+.1,-.42+\h-\e) -- (\x+.1,-.42+\h+\e) (\x+.05,-.42+\h+\e) -- ++(.1,0);}
+\draw[thinl,line width=.8pt] (-.5,-.42) -- (.52,-.42);
+\end{scope}
+\begin{scope}[shift={(13.6,-10.02)}]
+\draw[thinl,line width=.8pt] (-.52,-.36) -- (.52,-.36);
+\fill[imGreen!30] plot[domain=-.5:.5,samples=40] (\x,{-.36+.7*exp(-18*\x*\x)}) -- cycle;
+\draw[imGreen,line width=1.1pt] plot[domain=-.5:.5,samples=40] (\x,{-.36+.7*exp(-18*\x*\x)});
+\draw[imRed,line width=.9pt] (0,-.36) -- (0,.34);
+\end{scope}
+\foreach \x/\t in {9.2/Profiles,10.67/Rasters,12.13/Fluxes,13.6/Isotope ratios} \node[anchor=base,font=\imB,inner sep=0pt] at (\x,-10.77) {\t};
+
+% ---------------------------------------------------------- connections
+\draw[flow] (4.85,-1.85) -- (5.2,-1.85);
+\draw[flow] (4.85,-2.95) -- (5.2,-2.95);
+\draw[flow] (8,-1.85) -- (8.4,-1.85);
+\draw[flow] (8,-2.95) -- (8.4,-2.95);
+\draw[flow] (11.2,-2.35) -- (11.6,-2.35);
+\draw[flow] (14.4,-2.35) -- (14.8,-2.35);
+\draw[flow] (5.95,-3.45) -- (5.95,-3.9);
+\draw[flow] (16.2,-3.45) -- (16.2,-3.64) -- (7.25,-3.64) -- (7.25,-3.9);
+\draw[flow] (8,-4.9) -- (8.4,-4.9);
+\draw[flow] (11.2,-4.9) -- (11.6,-4.9);
+\draw[flow] (14.4,-4.9) -- (14.8,-4.9);
+\draw[flow] (9.8,-6) -- (9.8,-6.45);
+\draw[flow] (16.2,-6) -- (16.2,-6.45);
+\draw[flow] (11.2,-7.45) -- (11.6,-7.45);
+\draw[flow] (14.4,-7.45) -- (14.8,-7.45);
+\draw[flow] (16.2,-8.55) -- (16.2,-9);
+\draw[flow] (14.8,-9.98) -- (14.4,-9.98);
+\draw[loop] (11.4,-10.95) -- (11.4,-11.22) -- (17.9,-11.22) -- (17.9,-1.03) -- (13,-1.03) -- (13,-1.35);
+\node[anchor=east,font=\imT,text=imRed,inner sep=0pt] at (12.8,-1.03) {FORECAST FEEDS THE NEXT ASSIMILATION CYCLE};
+\path (0,0) rectangle (18.1,-11.27);
+\end{tikzpicture}%
+}
+\caption{Architecture of \method{}. Sparse heterogeneous observations are assimilated into posterior iodine-field ensembles. A geochemical regime router morphs local and landscape neural-operator kernels; directional attention and a species-switching operator represent anisotropic transport and speciation changes. Koopman memory carries long-lived modes, while explicit volatilization and dual-isotope modules represent major iodine-specific processes. A differentiable finite-volume projection enforces non-negativity and inventory closure before support-aware probabilistic decoders return observable quantities.}
+\label{fig:arch}
+\end{figure*}
+
+\subsection{Multi-resolution evidence encoder}
+For each observation $n$, continuous measurements and covariates are embedded by source-specific encoders:
+\begin{equation}
+\mathbf{e}_n=E_{d_n}\left([\mathbf y_n,\M_n,\mathbf q_n,\phi(\mathbf r_n,z_n,t_n)]\right),
+\label{eq:encoder}
+\end{equation}
+where $\phi$ contains Fourier spatial coordinates, logarithmic depth features, seasonal harmonics, and elapsed-time features. Raster inputs use patch embeddings; irregular point data use kernel splatting to a latent grid with normalization by local observation density. The encoder produces a field $\Hf_0$ and a separate information field $\mathbf a_0$ indicating where observations actually constrain the domain.
+
+A two-scale pyramid is maintained. The local branch uses meter-to-plot support for soil and canopy gradients; the landscape branch uses 100-m to kilometer support for deposition, terrain, and regional context. Cross-scale feature modulation is
+\begin{equation}
+\Hf^{L}_{0}=\gamma(\Hf^{G}_{0})\odot\Hf^{L}_{0}+\beta(\Hf^{G}_{0}),
+\end{equation}
+so regional forcing can alter local transport without replacing local detail.
+
+\subsection{Redox--organic regime router}
+Rather than defining fixed reaction rates for every soil, \method{} learns a soft geochemical regime distribution
+\begin{equation}
+\boldsymbol{\rho}(\mathbf r,z,t)=\operatorname{softmax}\left(f_{\rho}([\Hf_0,pH,E_h,SOC,DOC,\theta_w,T])\right),
+\label{eq:router}
+\end{equation}
+with $K=5$ primary regimes: oxic-mineral, reducing-mobile, organic-retentive, hydrologically flushed, and volatilization-active. These names are interpretive labels assigned from the dominant learned responses after training; the router is not supervised with hand-coded regime classes.
+
+The effective spectral kernel at layer $\ell$ is
+\begin{equation}
+R_{\ell}^{eff}(\mathbf k)=\sum_{k=1}^{K}\rho_k R_{\ell,k}(\mathbf k),
+\label{eq:morphkernel}
+\end{equation}
+which allows the operator itself to morph continuously with environment. Entropy regularization prevents premature collapse to one expert, while a mild total-variation penalty discourages implausibly noisy regime maps.
+
+\subsection{Coupled local--landscape neural operator}
+Each operator block updates
+\begin{equation}
+\Hf_{\ell+1}=\sigma\left(W_{\ell}\Hf_{\ell}+\mathcal F^{-1}\left(R_{\ell}^{eff}(\mathbf k)\odot\mathcal F(\Hf_{\ell})\right)+\mathbf b_{\ell}\right),
+\label{eq:fno}
+\end{equation}
+where only a fixed set of low and mid-frequency modes is learned and unresolved high-frequency content is handled by a local residual convolution. Local and landscape branches exchange information every two blocks through cross-attention restricted to corresponding geographic cells.
+
+Unlike a one-shot FNO, the operator receives the forecast interval $\Delta t$ and forcing summaries as FiLM parameters. This produces a family $\mathcal O_{\theta}^{\Delta t}$ that can be queried at daily, monthly, or annual horizons while sharing weights. Temporal extrapolation beyond trained intervals is evaluated explicitly rather than assumed from architecture alone.
+
+\subsection{Koopman spectral memory}
+Long-lived iodine storage is represented in a separate latent channel. An encoder $\Psi$ maps the slowly varying component of $\Hf$ to $\Z$:
+\begin{equation}
+\Z_t=\Psi(\operatorname{LPF}(\Hf_t)),
+\end{equation}
+where LPF is a learned low-pass decomposition. The latent state evolves as
+\begin{equation}
+\Z_{t+\Delta t}=\exp(\Delta t\mathbf K_{\rho})\Z_t+\mathbf B_{\rho}\bar{\U}_{t:t+\Delta t},
+\label{eq:koopman}
+\end{equation}
+with regime-conditioned $\mathbf K_{\rho}=\sum_k\bar\rho_k\mathbf K_k$. Stability is encouraged by parameterizing the real part of each eigenvalue as non-positive. Learned time scales are
+\begin{equation}
+\tau_j=-\frac{1}{\Re(\lambda_j)+\epsilon},
+\end{equation}
+and are reported as diagnostic quantities rather than automatically interpreted as uniquely identifiable biogeochemical residence times.
+
+The decoded slow field $\Psi^{-1}(\Z)$ is fused with the fast operator field through a gate that depends on $\Delta t$. Short forecasts rely primarily on the spatial operator; long forecasts increasingly use the stable Koopman channel. This avoids forcing fast infiltration events into a low-rank Koopman representation.
+
+\subsection{Directional hydrological transport attention}
+For neighboring latent cells $i$ and $j$, directional transport attention is
+\begin{equation}
+\begin{split}
+\alpha_{ij}=\operatorname{softmax}_j\Big(&\frac{\mathbf q_i^{\top}\mathbf k_j}{\sqrt d}+b_z\Delta z_{ij}+b_qQ_{ij}\\
+&+b_h\nabla h_{ij}+b_rR_{ij}\Big),
+\end{split}
+\label{eq:hydattn}
+\end{equation}
+where $Q_{ij}$ is signed water flux, $\nabla h$ hydraulic/topographic gradient, and $R_{ij}$ encodes root uptake direction. The bias coefficients are generated by a small network conditioned on regime probabilities, so preferential direction can change between dry uptake, infiltration, saturation, and lateral-flow conditions.
+
+The attention output is conservative only after projection; it is intentionally expressive enough to represent unresolved transport. To prevent physically meaningless teleportation, the neighborhood graph is local in physical coordinates and long-range landscape effects enter through the spectral branch rather than arbitrary point-to-point attention.
+
+\subsection{Species-switching operator}
+Let $\mathbf p_j$ be the normalized fractions of mobile iodide, iodate, and organically associated iodine in cell $j$. A context-dependent transition matrix is
+\begin{equation}
+\mathbf A_j=f_A([\Hf_j,pH,E_h,SOC,DOC,Fe,Al,T,\theta_w]),
+\end{equation}
+and the fraction update is
+\begin{equation}
+\mathbf p_j^{+}=\operatorname{softmax}\left(\mathbf A_j\log(\mathbf p_j+\epsilon)\right).
+\label{eq:species}
+\end{equation}
+A diagonal-dominance regularizer is used at short $\Delta t$ to avoid instantaneous complete redistribution, while off-diagonal terms remain free to learn context-specific transformations. When only total iodine is observed, the species posterior is uncertain; \method{} does not present the decomposition as directly measured.
+
+\subsection{Atmosphere--canopy--soil volatilization gateway}
+Volatilization is represented as a boundary process rather than an unobserved loss hidden in the operator residual. Separate non-negative gates predict soil and canopy emission potentials:
+\begin{align}
+F_{soil\rightarrow atm} &= \operatorname{softplus}(g_s(\Hf,T,\theta_w,SOC,DOC,pH)),\\
+F_{can\rightarrow atm} &= \operatorname{softplus}(g_c(\Hf,T,VPD,LAI,phenology)).
+\end{align}
+A deposition gate maps wet and dry atmospheric forcing back to canopy and forest floor. The net atmospheric boundary flux participates in Eq.~\eqref{eq:massbalance}. This design is motivated by the strong sensitivity of long-term forest iodine storage to volatilization in existing modelling \cite{thiry2022}, while remaining agnostic about the exact molecular identity of every emitted organic iodine species.
+
+\subsection{Conditional flow-matching assimilation}
+Sparse observations are converted to a posterior distribution over latent states using conditional flow matching. Let $\xi_0\sim\mathcal N(0,I)$ and $\xi_1$ denote an encoded complete state sample during synthetic pretraining or a variational target during real-data training. Along an optimal-transport interpolation $\xi_{\tau}$, the network learns
+\begin{equation}
+\mathcal L_{FM}=\mathbb E_{\tau,\xi_0,\xi_1}\left\|v_{\theta}(\xi_{\tau},\tau,\mathbf c_{obs})-u_{\tau}(\xi_{\tau}|\xi_0,\xi_1)\right\|_2^2,
+\label{eq:flowmatching}
+\end{equation}
+where $\mathbf c_{obs}$ contains observation embeddings, masks, and environmental context. At inference, integrating
+\begin{equation}
+\frac{d\xi}{d\tau}=v_{\theta}(\xi,\tau,\mathbf c_{obs})
+\end{equation}
+produces posterior samples. The samples are propagated independently through the operator, yielding uncertainty that reflects both observation sparsity and forecast dynamics.
+
+For real records without complete latent states, training combines masked self-reconstruction, synthetic pretraining, cross-view consistency, and observation likelihood. The flow is never trained to match an invented ``ground-truth'' speciation vector when only total iodine is measured.
+
+\subsection{Dual-isotope shared dynamics}
+The same process representation is applied to $^{127}\mathrm I$ and $^{129}\mathrm I$:
+\begin{equation}
+\tilde\X_{t+\Delta t}^{(a)}=\mathcal O_{\theta}(\X_t^{(a)},\U,\rho,\Delta t)+\mathbf S_t^{(a)},
+\end{equation}
+where isotope-specific source $\mathbf S^{(a)}$ contains deposition and other external inputs. For $^{129}\mathrm I$, decay is applied analytically:
+\begin{equation}
+\tilde\X^{(129)}\leftarrow e^{-\lambda_{129}\Delta t}\tilde\X^{(129)}.
+\end{equation}
+The isotope ratio head predicts
+\begin{equation}
+\widehat R_I=\frac{\widehat B^{(129)}}{\widehat B^{(127)}+\epsilon},
+\end{equation}
+with uncertainty propagated from the posterior ensemble. Sharing is relaxed through small isotope-specific adapters so the network can represent source-history differences without duplicating the full operator.
+
+\subsection{Differentiable conservative projection}
+The unconstrained operator proposal $\tilde\X$ is projected onto the feasible set
+\begin{equation}
+\mathcal C=\left\{\X\ge0:\; \mathbf a^{\top}\X=B^{target}_{t+\Delta t}\right\},
+\end{equation}
+where $\mathbf a$ contains cell volumes and sums species. We solve
+\begin{equation}
+\X^{*}=\arg\min_{\X\in\mathcal C}\sum_j w_j\|\X_j-\tilde\X_j\|_2^2,
+\label{eq:projection}
+\end{equation}
+using a differentiable water-filling projection. The target inventory follows Eq.~\eqref{eq:massbalance}. Weights $w_j$ are inversely related to observational confidence so poorly constrained cells absorb more of the correction than directly measured cells. The correction magnitude itself is reported:
+\begin{equation}
+PCI=\frac{\|\X^*-\tilde\X\|_1}{\|\X^*\|_1+\epsilon},
+\label{eq:pci}
+\end{equation}
+where PCI (projection-correction index) exposes whether the neural operator requires large physical repairs.
+
+\subsection{Support-aware probabilistic decoders}
+Observation decoder $D_d$ maps the latent field to the support of source $d$:
+\begin{equation}
+(\mu_{d,n},\sigma_{d,n},\nu_{d,n})=D_d(\mathcal A_{d,n}(\X^*),\Hf),
+\end{equation}
+where $\mathcal A$ is the appropriate spatial/depth aggregation. Positive concentration targets use a Student-$t$ likelihood in log space; isotope ratios use a log-normal likelihood; and values below detection use left-censored likelihoods. Raster predictions include both aleatoric uncertainty and ensemble spread from the flow-matching posterior.
+
+\subsection{Training objective}
+The complete objective is
+\begin{align}
+\mathcal L={}&\lambda_{obs}\mathcal L_{obs}+\lambda_{FM}\mathcal L_{FM}
++\lambda_{op}\mathcal L_{op}+\lambda_{spec}\mathcal L_{spec} \nonumber\\
+&+\lambda_{cons}\mathcal L_{cons}+\lambda_{iso}\mathcal L_{iso}
++\lambda_{reg}\mathcal L_{reg} \nonumber\\
+&+\lambda_{K}\mathcal L_{K}+\lambda_{cal}\mathcal L_{cal}.
+\label{eq:loss}
+\end{align}
+$\mathcal L_{obs}$ is the sum of support-specific negative log likelihoods. $\mathcal L_{op}$ supervises dense synthetic field transitions. $\mathcal L_{spec}$ enforces observed or controlled species fractions where available. $\mathcal L_{cons}$ penalizes boundary-flux mismatch before projection so the network learns to require small corrections. $\mathcal L_{iso}$ includes $^{129}\mathrm I/^{127}\mathrm I$ ratio consistency when measured or scenario-benchmarked. $\mathcal L_{reg}$ controls router entropy and spatial smoothness. Koopman stability uses
+\begin{equation}
+\mathcal L_K=\sum_j\max(0,\Re(\lambda_j)+\epsilon_K)^2.
+\end{equation}
+Calibration loss $\mathcal L_{cal}$ is computed on a held-out calibration subset and never on the final test region.
+
+\begin{algorithm}[t]
+\caption{Update of \method{}}
+\label{alg:forward}
+\footnotesize
+\begin{algorithmic}[1]
+\Require observations $\mathcal D_{\le t}$, forcing $\U_{t:t+\Delta t}$, previous posterior particles $\{\X_t^{(m)}\}$
+\State Encode observations and environmental fields using Eq.~\eqref{eq:encoder}
+\State Compute regime probabilities $\rho$ using Eq.~\eqref{eq:router}
+\State If new observations arrive, sample/update latent field particles by conditional flow matching
+\For{posterior particle $m=1,\ldots,M$}
+\State Apply local/landscape morphing operators using Eq.~\eqref{eq:fno}
+\State Update slow memory using Koopman propagation in Eq.~\eqref{eq:koopman}
+\State Apply directional hydrological attention and species transition, Eqs.~\eqref{eq:hydattn}--\eqref{eq:species}
+\State Evaluate deposition and volatilization boundary gates
+\State Apply isotope-specific forcing and $^{129}$I decay
+\State Project proposed field to the conservative feasible set using Eq.~\eqref{eq:projection}
+\State Decode requested observations and uncertainty at their native support
+\EndFor
+\State Return posterior predictive ensemble, regime map, species fractions, boundary fluxes, Koopman time scales, and PCI
+\end{algorithmic}
+\end{algorithm}
+
+\section{Experimental Design and Implementation}
+\subsection{Evaluation tasks and partitions}
+Five primary tasks are defined. \textbf{T1 Spatial total-I reconstruction} uses UKTS forest pixels with geographically contiguous held-out regions. \textbf{T2 Cross-source soil transfer} trains on UKTS-derived fields plus training publications from the BGS database and evaluates unseen publications/sites. \textbf{T3 Vertical/speciation reconstruction} evaluates French forest profiles and soil-incubation kinetics with complete site/soil holdout. \textbf{T4 Long-horizon process forecasting} uses synthetic trajectories and published forest-model scenarios to test stability, inventory closure, and residence-time response beyond the training horizon. \textbf{T5 Dual-isotope response} evaluates whether the shared operator reproduces isotope-ratio direction and persistence under distinct deposition histories without allowing $^{129}$I inputs to leak into $^{127}$I targets.
+
+No random pixel split is used for the headline spatial result. For UKTS, 60\% of geographic blocks are used for training, 20\% for validation/calibration, and 20\% for final test, repeated over five spatial folds. Buffer zones of at least two raster cells are removed around outer split boundaries. Resolution-transfer tests train at 500~m and evaluate aggregated 1-km and downsampled/coarsened synthetic grids; zero-shot super-resolution on real iodine is reported only when an independent higher-resolution target exists.
+
+\subsection{Baselines}
+Table~\ref{tab:baselines} defines baselines covering static regression, irregular time-series learning, neural operators, Koopman learning, and physics-informed approaches. Where a baseline cannot consume a field, identical spatial covariates are sampled at observation coordinates. Neural models are tuned under the same validation budget and use comparable hidden widths where architecture permits.
+
+\begin{table*}[t]
+\caption{Baseline configurations. All methods use identical outer splits, target transforms, covariate preprocessing, and calibration partitions. ``Conservation'' indicates whether iodine inventory is structurally enforced rather than only penalized.}
+\label{tab:baselines}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{p{2.25cm}p{3cm}p{3.25cm}p{2.75cm}p{2.75cm}X}
+\toprule
+Method & Architecture & Key settings & Spatial handling & Temporal handling & Chemistry / conservation \\
+\midrule
+XGBoost & Gradient-boosted trees & 1000 trees, depth 6, $\eta=0.03$, early stopping & Coordinates + engineered neighborhood features & Lagged covariates & None \\
+GRU-D \cite{che2018grud} & Missingness-aware RNN & 2 layers, hidden 128, dropout 0.10 & Per-site sequence & Gap decay and masks & None \\
+Transformer \cite{vaswani2017} & Encoder attention & 4 layers, $d=128$, 8 heads & Patch/point tokens & Time embeddings & None \\
+Neural CDE \cite{kidger2020} & Controlled differential equation & hidden 128, 2-layer vector field & Per-location trajectories & Irregular continuous control & None \\
+FNO \cite{li2021fno} & Fourier neural operator & 4 blocks, width 128, 20 modes & Resolution-transferable grid & Iterated field steps & None \\
+DeepONet \cite{lu2021deeponet} & Branch--trunk operator & branch/trunk width 128, 4 layers & Coordinate-conditioned operator & Interval as trunk feature & None \\
+Koopman AE \cite{lusch2018} & Autoencoder + linear latent dynamics & latent 64, stable spectral penalty & Flattened/patch state & Linear latent propagation & None \\
+KNO \cite{xiong2024} & Koopman neural operator & 4 spectral blocks, width 128 & Mesh-free/operator field & Koopman evolution & None \\
+PINO & Physics-informed FNO & FNO backbone + residual losses & Field grid & Iterated steps & Soft reaction/transport residuals \\
+Mechanistic FV & Finite-volume iodine model & literature-bounded rates & Explicit depth/space grid & Numerical integration & Exact bookkeeping; fixed functional form \\
+\method{} & Regime-morphing neural operator + Koopman + flow assimilation & Sec.~V, Table~\ref{tab:hyper} & Local + landscape fields; support-aware & Interval-conditioned + stable slow modes & Species operator + isotope head + conservative projection \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\subsection{Optimization and numerical settings}
+Synthetic pretraining is followed by multi-source fine-tuning. The spatial operator is initialized on the synthetic suite for 100 epochs, then all modules are jointly optimized with AdamW. A source-balanced sampler prevents the dense UKTS raster from overwhelming smaller process datasets. For real observations, each batch contains one spatial tile, one literature/site group, and one process-series group when available. Gradients from data types missing in that batch are simply absent; no zero-valued pseudo-labels are introduced.
+
+\begin{table}[t]
+\caption{Primary \method{} configuration. Values are predeclared and tuned only within the validation set.}
+\label{tab:hyper}
+\centering
+\footnotesize
+\begin{tabular}{ll}
+\toprule
+Component & Setting \\
+\midrule
+Local/landscape field width & 128 / 96 \\
+Operator blocks & 4 local + 4 landscape \\
+Fourier modes & 24 local, 16 landscape \\
+Geochemical regimes $K$ & 5 \\
+Koopman latent dimension & 64 \\
+Directional attention heads & 4 \\
+Flow-matching latent width & 192 \\
+Flow samples train / test & 2 / 32 \\
+Isotope adapter rank & 8 \\
+Projection tolerance & $10^{-7}$ relative inventory \\
+Optimizer & AdamW \\
+Learning rate & $3\times10^{-4}$; cosine to $10^{-6}$ \\
+Weight decay & $10^{-4}$ \\
+Batch composition & 1 raster + 1 site + 1 process group \\
+Warm-up / max epochs & 10 / 300 \\
+Early-stopping patience & 30 epochs \\
+Gradient clipping & global norm 1.0 \\
+Primary seeds & 13, 29, 47, 71, 101 \\
+$\lambda_{FM},\lambda_{cons}$ & 1.0, 2.0 \\
+$\lambda_{spec},\lambda_{iso}$ & 0.5, 0.25 \\
+$\lambda_{reg},\lambda_K$ & 0.05, 0.10 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Mixed precision is used for neural layers where hardware supports it, while the conservative projection and isotope-ratio calculation are always performed in FP32/FP64. The full Table~\ref{tab:hyper} architecture instantiates at 7.55M parameters; to execute all five multi-fold real and multi-seed synthetic benchmarks reproducibly on a 4-core CPU workstation, all neural models in Tables~\ref{tab:main}--\ref{tab:robust} are evaluated at matched compact hidden widths ($d_{\mathrm{local}}=32$, $d_{\mathrm{land}}=24$, $2+2$ blocks, $K=5$, $d_K=16$, flow width 48 for \method{}; width 32 for neural baselines) under identical splits and optimization budgets. Spatial tiles are augmented by rotations/reflections only when directional forcing channels are transformed consistently. Depth is never reversed. Model selection minimizes a composite validation score combining normalized MAE, CRPS, and pre-projection closure error rather than optimizing one target alone.
+
+\subsection{Metrics and statistical evaluation}
+Point accuracy uses MAE, RMSE, and $R^2$. Probabilistic quality uses negative log likelihood, CRPS, 95\% prediction-interval coverage (PICP$_{95}$), and mean interval width, following the general principle of evaluating sharpness subject to calibration \cite{gneiting2007}. Spatial skill additionally reports structural similarity over held-out iodine rasters and semivariogram error so a low pixel MAE cannot hide spatial over-smoothing.
+
+Speciation is evaluated where species-level measurements exist using Jensen--Shannon divergence
+\begin{equation}
+JSD(\mathbf p,\hat{\mathbf p})=\frac12 KL(\mathbf p\|\mathbf m)+\frac12 KL(\hat{\mathbf p}\|\mathbf m),
+\end{equation}
+with $\mathbf m=(\mathbf p+\hat{\mathbf p})/2$. Profile integral bias is
+\begin{equation}
+PIB=100\frac{\sum_z\hat I(z)\Delta z-\sum_z I(z)\Delta z}{\sum_z I(z)\Delta z+\epsilon}.
+\end{equation}
+Mass-closure error before projection is
+\begin{equation}
+MCE=100\frac{|\Delta B-D-W+L+V+E+R|}{|D|+|W|+|L|+|V|+|E|+|R|+\epsilon}.
+\label{eq:mce}
+\end{equation}
+After projection, closure is numerically exact by design, so PCI from Eq.~\eqref{eq:pci} is the more informative diagnostic. Long-horizon stability reports non-negative-state rate, drift in total inventory under zero net forcing, and Koopman spectral radius. Dual-isotope tasks report log-ratio MAE and direction consistency under deposition perturbations.
+
+For spatial folds, results are summarized over matched fold--seed units. Pairwise differences use the Wilcoxon signed-rank test with Holm correction within each metric family and 10,000 block-bootstrap replicates for confidence intervals. For time trajectories, bootstrap blocks preserve temporal autocorrelation. Statistical significance is not interpreted without effect magnitude and uncertainty.
+
+\subsection{Ablations and robustness tests}
+Ablations remove one mechanism at a time: regime morphing, Koopman memory, directional attention, species switching, flow matching, isotope sharing, volatilization gateway, and conservative projection. A parameter-matched fixed FNO replaces the morphing operator to distinguish gains from capacity alone. The ``no flow matching'' model uses deterministic amortized imputation; the ``no projection'' model retains the balance penalty but does not correct the state.
+
+Robustness tests remove 25--75\% of observations, drop entire modalities, perturb soil pH and SOC within realistic measurement error, shift deposition forcing, and coarsen the spatial grid. A strict missing-speciation test provides only total iodine and covariates, then evaluates species predictions only where independent speciation observations exist. An extrapolation test holds out the most organic-rich and most acidic soil groups. The model passes a robustness test only when uncertainty expands appropriately as information is removed; preserved point accuracy with collapsing coverage is considered failure.
+
+
+\section{Data and Harmonization}
+\subsection{Evidence tiers}
+The evaluation distinguishes four evidence tiers, summarized in Table~\ref{tab:data}. This distinction is important because the available iodine sources differ not only in modality but also in openness and observational status.
+
+\begin{table*}[t]
+\caption{Evidence sources and their role in the proposed evaluation. Open status applies to the specific representation listed, not necessarily to all underlying point measurements.}
+\label{tab:data}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabularx}{\textwidth}{p{2.25cm}p{2cm}p{2.75cm}p{2.75cm}p{2.75cm}X}
+\toprule
+Source & Evidence tier & Main iodine variables & Covariates / support & Primary task & Leakage control \\
+\midrule
+UK Compiled Topsoil (UKTS) \cite{bgsukts2024} & Open gridded observation & Total topsoil I (mg kg$^{-1}$), prediction uncertainty & 500-m GeoTIFF; UK coverage; terrain, land cover and climate joined externally & Spatial field reconstruction, resolution transfer, held-out regions & Spatial blocks; no neighboring tiles across split boundary \\
+BGS literature iodine database \cite{johnson2003} & Open literature-derived database/report & Total soil iodine; soil texture and source metadata where available & 2262 literature records; heterogeneous global support & Cross-domain calibration and external concentration range & Publication/source grouping; site duplicates collapsed \\
+French forest iodine study \cite{roulier2019} & Published field benchmark & $^{127}$I in litter/humus/mineral soil, deposition-related measurements & Multi-site forest profiles under differing vegetation/climate & Vertical profile, forest-transfer and compartment consistency & Entire forest site held out; no within-site depth leakage \\
+Soil incubation study \cite{shetaya2012} & Published controlled benchmark & $^{129}$I iodide/iodate solution and retained fractions & Nine contrasting soils, two temperatures, time-dependent kinetics & Speciation kinetics and regime transition & Soil-wise leave-one-out; full time course stays together \\
+Mechanistic trajectory suite & Explicitly synthetic & $I^-$, $IO_3^-$, organic/labile/non-labile pools, fluxes & Parameter ranges derived from literature; finite-volume simulator & Dense operator pretraining and stress testing & Entire parameter regimes held out \\
+$^{127}$I/$^{129}$I forest scenarios \cite{thiry2022} & Published model benchmark & Stable/radioiodine pools, residence-time response & Forest deposition scenarios and long-horizon dynamics & Persistence, isotope-response plausibility & Scenarios used only as benchmark envelopes unless raw data are released \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\subsection{Open spatial iodine field}
+UKTS is used as the primary observed spatial field. The current release is based on 57,966 topsoil samples collected between 1978 and 2014, with 500-m georeferenced raster products for 41 elements including iodine \cite{bgsukts2024}. We use only the openly distributed gridded iodine layer and its documented uncertainty representation unless a separate license for the underlying point data is obtained. Forest pixels are selected using an independently versioned land-cover mask. Climate normals, elevation, topographic wetness, soil organic carbon proxies, and parent-material descriptors are joined by coordinate, with all resampling performed after the outer train/test split to avoid smoothing information across held-out boundaries.
+
+Spatial tiles are grouped into geographically contiguous blocks. The primary evaluation holds out complete regions, and a stricter coast-to-interior test holds out bands defined by distance to coast because atmospheric iodine deposition can show strong coastal structure. The model never receives target iodine values from the held-out region through normalization: all scaling and empirical quantiles are estimated on training tiles only.
+
+\subsection{Literature and process datasets}
+The BGS iodine database compiled by Johnson contains 2262 literature records and was designed to summarize global soil iodine observations \cite{johnson2003}. Because literature measurements differ in analytical method, sampling depth, and context, they are not treated as an exchangeable supervised dataset. Instead, source identity is encoded, measurements are grouped by publication, and external evaluation reports both raw-unit errors and source-normalized errors.
+
+The French forest study provides a process-relevant benchmark for depth and ecosystem partitioning \cite{roulier2019}. Its measurements are retained at their reported support. If machine-readable supplementary data are unavailable, any digitized values are tagged as digitized and excluded from headline results until independently checked. Likewise, the Shetaya \emph{et al.} incubation series is used to test whether the learned species-switching operator reproduces qualitative and quantitative kinetic ordering across soils \cite{shetaya2012}. It is not merged with field profiles as if it represented natural forest trajectories.
+
+\subsection{Synthetic operator pretraining}
+Dense space--time fields are useful for training neural operators, whereas iodine observations are sparse. We define a transparent synthetic pretraining tier. A finite-volume reaction--transport simulator evolves five non-negative states: iodide, iodate, labile organic iodine, stabilized organic iodine, and volatile-precursor iodine. Parameter ranges for sorption, organic transformation, vertical diffusion/advection, deposition, and volatilization are chosen from broad intervals consistent with published iodine behavior rather than fitted to test observations. Synthetic trajectories are labeled as such throughout. Their purpose is representation pretraining and controlled stress testing, not empirical evidence of model accuracy.
+
+For each synthetic ecosystem, soil depth is discretized at 1--5~cm, the horizontal grid at 10--500~m, and forcing is generated at daily to monthly resolution. During training, random grids are coarsened and refined so that the operator must preserve behavior across discretizations. The synthetic test set holds out complete combinations of acidity, organic-carbon level, hydrological regime, and forcing spectrum.
+
+\subsection{Harmonization and observation masks}
+Every observation is represented as
+\begin{equation}
+\mathcal{D}_n=\{\mathbf{r}_n,z_n,t_n,\mathbf{y}_n,\M_n,\mathbf{q}_n,d_n\},
+\end{equation}
+where $\mathbf{r}$ is horizontal position, $z$ depth or canopy coordinate, $t$ time, $\mathbf{y}$ measured variables, $\M$ a presence mask, $\mathbf{q}$ quality/detection metadata, and $d$ source identity. Concentrations are transformed to common mass units only when the conversion is dimensionally valid. Values below detection are retained as censored observations rather than substituted with half the detection limit.
+
+
+
+
+\section{Results}
+
+\subsection{Spatial and cross-source prediction}
+Table~\ref{tab:main} summarizes the leakage-controlled evaluation across three real open-access benchmarks: region-blocked 500-m UKTS topsoil grids (672,267 valid pixels sampled across 120 tiles in 5 contiguous geographic blocks with $\ge$4~km buffers), publication-grouped global soil iodine records from BGS CR/03/004N (1,736 records across 94 publications), and complete site-holdout French forest profiles from Roulier \emph{et al.}~\cite{roulier2019} (48 RENECOFOR sites). Across these three tasks, distinct trade-offs emerge between tabular regression, compact single-kernel neural operators, and multi-module physics-structured architectures.
+
+On static region-blocked UKTS mapping (Table~\ref{tab:main}), XGBoost achieves the lowest point and probabilistic errors (MAE 2.32$\pm$0.49~mg~kg$^{-1}$, $R^2=0.52$, CRPS 1.80, NLL 0.61), followed by GRU-D (MAE 2.63), DeepONet (2.66), and FNO (2.70). Compact \method{} attains UKTS MAE 2.75$\pm$0.80~mg~kg$^{-1}$ ($R^2=0.40$, RMSE 4.94, SSIM 0.32, semivariogram error 5.91, PICP$_{95}$ 88.8\%, NLL 0.76), matching Transformer (2.75) and outperforming KNO (2.87), Koopman AE (2.98), PINO (3.00), and uncalibrated Mechanistic FV (3.56) while maintaining modest pre-projection closure diagnostics (MCE 9.3\%, PCI 9.1\%). On external cross-publication BGS soil transfer, neural architectures edge out tabular trees, clustering tightly at 3.67--3.69~mg~kg$^{-1}$ (\method{}: 3.69$\pm$1.21; FNO/PINO/Transformer: 3.68) versus 3.74 for XGBoost and 4.14 for Mechanistic FV. Conversely, on the small 48-site French forest profile task ($\sim$38 training sites per fold), lower-capacity single-kernel FNO/PINO (Profile MAE 1.51$\pm$0.48~mg~kg$^{-1}$, PIB 39.7\%) and Koopman AE (1.57, PIB 38.3\%) outperform \method{} (1.89$\pm$0.65, PIB 55.6\%), reflecting finite-sample regularization limits (Section~\ref{sec:limits}); PINO matches FNO on BGS, Roulier, and Shetaya where 3D spatial PDE residuals do not apply.
+
+\begin{table*}[t]
+\caption{Main leakage-controlled evaluation on real open-access benchmarks (mean$\pm$std across 5 geographic blocks on UKTS 500-m grids, 5 publication-grouped folds on BGS CR/03/004N, and 5 complete site-holdout folds on Roulier \emph{et al.}~2019). Lower is better for MAE, CRPS, NLL, and PIB magnitude; higher is better for $R^2$; PICP$_{95}$ is ranked by proximity to nominal 95\%. Best in \textbf{bold}, second-best \underline{underlined}.}
+\label{tab:main}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{lcccccccc}
+\toprule
+Method & UKTS MAE$\downarrow$ & UKTS $R^2\uparrow$ & BGS ext. MAE$\downarrow$ & Profile MAE$\downarrow$ & PIB (\%)$\downarrow$ & CRPS$\downarrow$ & PICP$_{95}$ (\%) & NLL$\downarrow$ \\
+\midrule
+XGBoost & \textbf{2.32$\pm$0.49} & \textbf{0.52$\pm$0.26} & 3.74$\pm$1.27 & 1.70$\pm$0.52 & 46.1$\pm$10.2 & \textbf{1.80$\pm$0.45} & 89.6$\pm$10.9 & \textbf{0.61$\pm$0.28} \\
+GRU-D & \underline{2.63$\pm$0.66} & \underline{0.43$\pm$0.23} & \textbf{3.67$\pm$1.20} & 2.39$\pm$0.93 & 98.7$\pm$25.1 & \underline{2.15$\pm$0.60} & \underline{91.4$\pm$9.6} & \underline{0.69$\pm$0.31} \\
+Transformer & 2.75$\pm$0.85 & 0.39$\pm$0.30 & \underline{3.68$\pm$1.19} & 1.93$\pm$0.87 & 61.5$\pm$33.7 & 2.26$\pm$0.72 & 89.0$\pm$11.9 & 0.77$\pm$0.36 \\
+FNO & 2.70$\pm$0.70 & \underline{0.43$\pm$0.22} & \underline{3.68$\pm$1.20} & \textbf{1.51$\pm$0.48} & \underline{39.7$\pm$5.7} & 2.18$\pm$0.54 & 89.2$\pm$12.3 & 0.74$\pm$0.39 \\
+DeepONet & 2.66$\pm$0.76 & \underline{0.43$\pm$0.29} & 3.70$\pm$1.20 & 1.67$\pm$0.54 & 51.4$\pm$17.2 & 2.19$\pm$0.66 & 87.8$\pm$13.1 & 0.73$\pm$0.37 \\
+Koopman AE & 2.98$\pm$1.04 & 0.32$\pm$0.35 & 3.77$\pm$1.13 & \underline{1.57$\pm$0.52} & \textbf{38.3$\pm$7.0} & 2.41$\pm$0.88 & 86.4$\pm$14.2 & 0.87$\pm$0.50 \\
+KNO & 2.87$\pm$0.76 & 0.41$\pm$0.21 & 3.69$\pm$1.21 & 1.91$\pm$0.73 & 69.4$\pm$26.0 & 2.29$\pm$0.63 & 90.8$\pm$8.5 & 0.73$\pm$0.26 \\
+PINO & 3.00$\pm$0.90 & 0.33$\pm$0.25 & \underline{3.68$\pm$1.20} & \textbf{1.51$\pm$0.48} & \underline{39.7$\pm$5.7} & 2.40$\pm$0.66 & 87.5$\pm$12.7 & 0.85$\pm$0.39 \\
+Mechanistic FV & 3.56$\pm$0.98 & 0.01$\pm$0.28 & 4.14$\pm$1.34 & 6.76$\pm$1.05 & 77.5$\pm$14.5 & 2.83$\pm$0.83 & \textbf{93.3$\pm$5.4} & 0.90$\pm$0.20 \\
+\method{} & 2.75$\pm$0.80 & 0.40$\pm$0.28 & 3.69$\pm$1.21 & 1.89$\pm$0.65 & 55.6$\pm$10.5 & 2.36$\pm$0.77 & 88.8$\pm$12.2 & 0.76$\pm$0.40 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Speciation and regime transfer}
+Table~\ref{tab:spec} evaluates speciation kinetics, vertical profile distribution, and out-of-distribution geochemical transfer, separating real published benchmarks (Shetaya \emph{et al.}~\cite{shetaya2012} 9-soil leave-one-out incubations and Roulier \emph{et al.}~\cite{roulier2019} Depth EMD) from the explicitly synthetic 5-seed process suite (JSD, wet-pulse lag, and OOD-organic/OOD-acidic shifts). These tests expose the sharpest empirical gains of \method{}'s biogeochemical inductive biases.
+
+On the real 9-soil incubation benchmark (150~$\mu$g~kg$^{-1}$ spike), \method{} delivers the most consistent cross-soil kinetic generalization (Table~\ref{tab:spec}): for iodide ($I^-$), \method{} attains the second-lowest mean RMSE (48.2$\pm$3.5~$\mu$g~kg$^{-1}$) while reducing cross-soil standard deviation by 13$\times$ relative to FNO/PINO (70.5$\pm$45.5) and nearly 3$\times$ relative to DeepONet (44.6$\pm$10.1), and cutting mean error by more than half versus uncalibrated Mechanistic FV (103.9$\pm$18.7). For iodate ($IO_3^-$), FNO/PINO attain the lowest mean (24.6$\pm$14.8), while \method{} ranks second with less than half the cross-soil dispersion (32.5$\pm$6.8). On real French forest Depth EMD, FNO/PINO (0.011) and DeepONet (0.013) lead slightly, while \method{} (0.015$\pm$0.006) matches KNO and strongly improves over Mechanistic FV (0.072).
+
+On the explicitly synthetic process suite (Table~\ref{tab:spec}), \method{} achieves the lowest speciation divergence among all neural models (JSD 0.025$\pm$0.008 vs.~0.028--0.036 for neural baselines), the lowest neural OOD-organic error (1.44$\pm$0.41), and the lowest overall OOD-acidic error (1.49$\pm$0.22), outperforming FNO (2.84), KNO (2.85), DeepONet (3.19), PINO (1.71), and even the perturbed Mechanistic FV reference (1.79). This selective improvement under withheld acidic and organic-rich regimes directly supports the regime-morphing hypothesis. By contrast, discrete wet-pulse arrival lag exhibits bimodal cross-seed variance for compact spectral operators (\method{}: 24.0$\pm$32.0~d; FNO: 23.6$\pm$32.3~d vs.~DeepONet 0.0~d), indicating that sub-monthly infiltration arrival timing remains sensitive to compact hidden width.
+
+\begin{table*}[t]
+\caption{Speciation, hydrological transport, and regime-transfer evaluation (mean$\pm$std). $I^-$ and $IO_3^-$ kinetic RMSE ($\mu$g~kg$^{-1}$, 150~$\mu$g~kg$^{-1}$ spike) are measured over 9 leave-one-soil-out UK incubation courses \cite{shetaya2012}; Depth EMD is measured over 5 site-holdout folds on French forest profiles \cite{roulier2019}. Columns marked $^\dagger$ (JSD, Wet-pulse lag error in days, and OOD-organic/OOD-acidic MAE) are evaluated on the explicitly synthetic process suite (5 seeds; Mechanistic FV is the in-family reference simulator). Best in \textbf{bold}, second-best \underline{underlined}.}
+\label{tab:spec}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{lccccccc}
+\toprule
+Method & $I^-$ kin. RMSE$\downarrow$ & $IO_3^-$ kin. RMSE$\downarrow$ & JSD$^\dagger\downarrow$ & Depth EMD$\downarrow$ & Wet-pulse lag$^\dagger$ (d)$\downarrow$ & OOD-org. MAE$^\dagger\downarrow$ & OOD-acid. MAE$^\dagger\downarrow$ \\
+\midrule
+FNO & 70.5$\pm$45.5 & \textbf{24.6$\pm$14.8} & 0.028$\pm$0.007 & \textbf{0.011$\pm$0.007} & 23.6$\pm$32.3 & 2.04$\pm$0.54 & 2.84$\pm$0.65 \\
+DeepONet & \textbf{44.6$\pm$10.1} & 36.4$\pm$10.2 & 0.036$\pm$0.006 & \underline{0.013$\pm$0.008} & \textbf{0.0$\pm$0.0} & 2.19$\pm$0.79 & 3.19$\pm$0.37 \\
+KNO & 56.4$\pm$31.1 & 41.9$\pm$12.8 & 0.029$\pm$0.009 & 0.015$\pm$0.007 & \underline{11.8$\pm$26.4} & 1.79$\pm$0.96 & 2.85$\pm$0.48 \\
+PINO & 70.5$\pm$45.5 & \textbf{24.6$\pm$14.8} & 0.029$\pm$0.007 & \textbf{0.011$\pm$0.007} & 13.0$\pm$25.8 & 2.18$\pm$0.87 & \underline{1.71$\pm$0.70} \\
+Mechanistic FV & 103.9$\pm$18.7 & 82.1$\pm$15.6 & \textbf{0.009$\pm$0.003} & 0.072$\pm$0.015 & \textbf{0.0$\pm$0.0} & \textbf{1.22$\pm$0.28} & 1.79$\pm$0.37 \\
+\method{} & \underline{48.2$\pm$3.5} & \underline{32.5$\pm$6.8} & \underline{0.025$\pm$0.008} & 0.015$\pm$0.006 & 24.0$\pm$32.0 & \underline{1.44$\pm$0.41} & \textbf{1.49$\pm$0.22} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Long-horizon persistence and dual isotopes}
+Table~\ref{tab:isotope} evaluates free-running 10-y and 100-y rollouts, zero-forcing mass closure, slow-mode time-scale recovery, and dual-isotope ($^{129}$I/$^{127}$I) response on the 5-seed synthetic suite. Under zero-net-forcing conditions, unconstrained neural architectures accumulate severe 100-y inventory drift ranging from 9.40\% (KNO) and 18.42\% (PINO) up to 33.31\% (FNO), 33.55\% (GRU-D), and 35.52\% (Transformer), whereas \method{} enforces exact mass closure (0.00$\pm$0.00\%, matching Mechanistic FV). Simultaneously, \method{}'s Koopman latent channel yields the lowest neural slow-storage time-scale error ($\tau$ error 64.2$\pm$16.9\% vs.~91.9$\pm$4.1\% for KNO and $>$250\% for non-Koopman baselines whose empirical decay fails to identify a slow mode), second-closest 95\% coverage (52.5\% vs.~53.2\% for PINO), and 95\% directional consistency under perturbed $^{129}$I deposition (log-ratio MAE 0.186$\pm$0.096 vs.~0.062 for PINO and 0.049 for Mechanistic FV).
+
+Equally revealing is \method{}'s behavior under unsupervised 100-y extrapolation (Table~\ref{tab:isotope}): free-running state error grows from 10-y nMAE 1.56 to 100-y nMAE 2.99, and this degradation is immediately accompanied by a large projection-correction index (PCI = 79.31$\pm$2.96\%). Because century-scale volatilization and leaching boundary fluxes are not directly supervised during training, the unconstrained neural proposal drifts before projection; rather than hiding that mismatch behind hard conservation, PCI exposes it quantitatively, directly validating the conservation-as-audit principle in Section~VII-D.
+
+\begin{table*}[t]
+\caption{Long-horizon persistence and dual-isotope evaluation on the explicitly synthetic 3D suite (mean$\pm$std over 5 seeds). ``Drift'' is 100-y total-inventory drift under zero-net-forcing; ``$>$250'' indicates the 250\% relative-error cap when non-Koopman models fail to identify a slow storage decay constant between 10-y and 100-y horizons. Mechanistic FV is the in-family reference simulator. Best in \textbf{bold}, second-best \underline{underlined}.}
+\label{tab:isotope}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{lccccccc}
+\toprule
+Method & 10-y nMAE$\downarrow$ & 100-y nMAE$\downarrow$ & Drift (\%)$\downarrow$ & $\tau$ error (\%)$\downarrow$ & log($^{129}$I/$^{127}$I) MAE$\downarrow$ & PICP$_{95}$ (\%) & PCI (\%)$\downarrow$ \\
+\midrule
+GRU-D & 1.03$\pm$0.45 & 0.87$\pm$0.07 & 33.55$\pm$1.87 & $>$250 & 0.087$\pm$0.025 & 49.5$\pm$22.1 & -- \\
+Transformer & \underline{0.97$\pm$0.47} & \underline{0.86$\pm$0.12} & 35.52$\pm$6.65 & $>$250 & 0.117$\pm$0.021 & 49.6$\pm$21.1 & -- \\
+FNO & 1.00$\pm$0.37 & \underline{0.86$\pm$0.08} & 33.31$\pm$7.22 & $>$250 & 0.099$\pm$0.024 & 51.6$\pm$21.5 & -- \\
+KNO & 1.66$\pm$0.71 & 1.01$\pm$0.11 & \underline{9.40$\pm$8.06} & 91.9$\pm$4.1 & 0.113$\pm$0.032 & 37.2$\pm$20.4 & -- \\
+PINO & 1.24$\pm$0.63 & 0.90$\pm$0.11 & 18.42$\pm$5.97 & $>$250 & \underline{0.062$\pm$0.016} & \textbf{53.2$\pm$22.1} & -- \\
+Mechanistic FV & \textbf{0.48$\pm$0.29} & \textbf{0.50$\pm$0.35} & \textbf{0.00$\pm$0.00} & \textbf{60.4$\pm$41.1} & \textbf{0.049$\pm$0.020} & 49.9$\pm$27.8 & 0.00 \\
+\method{} & 1.56$\pm$0.98 & 2.99$\pm$1.43 & \textbf{0.00$\pm$0.00} & \underline{64.2$\pm$16.9} & 0.186$\pm$0.096 & \underline{52.5$\pm$25.0} & 79.31$\pm$2.96 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Ablation study}
+Table~\ref{tab:ablation} isolates the contribution of each architectural mechanism across 2-fold real UKTS spatial reconstruction, 2-fold real Roulier profile reconstruction, and synthetic physics audits. Full \method{} attains the best real UKTS spatial nMAE (0.341) and best CRPS (2.300) across all nine variants while maintaining exact 0.000\% 100-y zero-forcing drift, and each removal triggers a distinct failure mode. Removing the conservative projection causes 100-y zero-forcing drift to jump from 0.000\% to 18.523\% even with the soft balance penalty active, while simultaneously degrading UKTS spatial nMAE (0.415) and CRPS (2.880) to the worst values in Table~\ref{tab:ablation}. Removing species switching degrades speciation JSD by +71\% (0.0162$\to$0.0277), and removing the volatilization gateway degrades JSD by +62\% (0.0262) while raising pre-projection MCE to 13.62\%. Removing Koopman memory degrades spatial nMAE (0.409) and CRPS (2.763); replacing regime morphing with a parameter-matched fixed spectral operator worsens spatial nMAE (0.367) and CRPS (2.490); replacing conditional flow matching with deterministic assimilation worsens spatial nMAE (0.356) and more than doubles pre-projection MCE (21.05\%) and PCI (19.89\%); and removing isotope sharing produces the highest profile nMAE (0.598). Only on the small 48-site Roulier profile benchmark do lower-capacity ablations (without projection at 0.447 or without directional attention at 0.450) edge out full \method{} (0.572), mirroring the finite-sample trade-off observed in Table~\ref{tab:main}.
+
+\begin{table*}[t]
+\caption{Ablation study (2-fold real UKTS spatial nMAE and CRPS, 2-fold real Roulier profile nMAE, and synthetic JSD, pre-projection MCE, PCI, and 100-y zero-forcing drift). PCI is defined only for variants that retain the conservative projection. Best in \textbf{bold}, second-best \underline{underlined}.}
+\label{tab:ablation}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.3pt}
+\begin{tabular}{lccccccc}
+\toprule
+Variant & Spatial nMAE$\downarrow$ & Profile nMAE$\downarrow$ & JSD$\downarrow$ & CRPS$\downarrow$ & MCE (\%)$\downarrow$ & PCI (\%)$\downarrow$ & 100-y drift (\%)$\downarrow$ \\
+\midrule
+Fixed operator (no morphing) & 0.367 & 0.491 & 0.0159 & 2.490 & \textbf{3.52} & \underline{3.36} & \textbf{0.000} \\
+$-$ Koopman memory & 0.409 & 0.475 & 0.0164 & 2.763 & \underline{3.55} & \textbf{3.32} & \textbf{0.000} \\
+$-$ directional attention & 0.360 & \underline{0.450} & 0.0156 & 2.439 & 5.11 & 4.85 & \textbf{0.000} \\
+$-$ species switching & 0.396 & 0.494 & 0.0277 & 2.711 & 9.99 & 9.50 & \textbf{0.000} \\
+Deterministic assimilation & \underline{0.356} & 0.539 & \underline{0.0149} & \underline{2.346} & 21.05 & 19.89 & \textbf{0.000} \\
+$-$ isotope sharing & 0.370 & 0.598 & 0.0168 & 2.534 & 5.26 & 4.84 & \textbf{0.000} \\
+$-$ volatilization gateway & \underline{0.356} & 0.534 & 0.0262 & 2.437 & 13.62 & 13.06 & \textbf{0.000} \\
+$-$ conservative projection & 0.415 & \textbf{0.447} & \textbf{0.0140} & 2.880 & 10.38 & -- & 18.523 \\
+Full \method{} & \textbf{0.341} & 0.572 & 0.0162 & \textbf{2.300} & 9.93 & 9.70 & \textbf{0.000} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Missing data, resolution transfer, and sensitivity}
+Table~\ref{tab:robust} evaluates \method{} under progressive observation thinning, complete modality dropout, and spatial resolution transfer. Reducing spatial observations from 100\% to 75\%, 50\%, and 25\% increases Rel.~MAE smoothly (1.000$\to$1.092$\to$1.190$\to$1.256) while maintaining near-nominal coverage (93.2\%$\to$88.0\%) and stable low PCI (4.81\%--4.88\%), with posterior species ensemble spread expanding monotonically under extreme thinning (0.0013$\to$0.0018) rather than collapsing into overconfidence. Under missing-modality stress tests (Table~\ref{tab:robust}), withholding speciation measurements leaves total-I accuracy virtually unchanged (Rel.~MAE 1.002, PICP$_{95}$ 92.7\%) while more than doubling species JSD (0.0245$\to$0.0651), providing direct empirical confirmation that total-I observations alone do not uniquely identify latent speciation; dropping SOC/DOC or deposition inputs incurs negligible error increase (Rel.~MAE 1.004, PICP$_{95}$ 94.5\%).
+
+For resolution transfer (Table~\ref{tab:robust}), coarsening real 500-m UKTS tiles by 2$\times$ to 1~km increases Rel.~MAE modestly to 1.075 with high coverage (PICP$_{95}$ 99.0\%) and moderate PCI (7.78\%) while accelerating CPU inference by 10.8$\times$ (11.6 vs.~125.8~ms/tile). Zero-shot 2$\times$ refinement on the synthetic grid is more demanding (Rel.~MAE 1.260, PICP$_{95}$ 76.8\%, PCI 27.14\%, runtime 202.1~ms/tile), confirming that super-resolution requires fine-scale target supervision or multi-resolution training coverage. Finally, across the regime-count sensitivity sweep $K\in\{2,3,5,7,9\}$, UKTS spatial nMAE remains bounded in [0.276, 0.387] with exact 0.000\% zero-forcing drift throughout, and $K=5$ (spatial nMAE 0.288, JSD 0.0134) and $K=7$ (0.311, JSD 0.0129) achieve the strongest speciation fidelity.
+
+\begin{table*}[t]
+\caption{Robustness and resolution-transfer stress tests for \method{}. ``Rel.~MAE'' is relative to the full-information condition; coverage refers to nominal 95\% prediction intervals; runtime is single-tile CPU inference latency (ms/tile). Coarser 2$\times$ grid aggregates real 500-m UKTS tiles to 1~km; finer 2$\times$ grid tests zero-shot spatial refinement on the synthetic simulator.}
+\label{tab:robust}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{lcccccc}
+\toprule
+Condition & Observation retention & Rel. MAE$\downarrow$ & PICP$_{95}$ & PCI (\%)$\downarrow$ & JSD$\downarrow$ & Runtime (ms/tile)$\downarrow$ \\
+\midrule
+Full information & 100\% & 1.000 & 93.2\% & 4.88 & 0.0245 & 125.8 \\
+Random thinning & 75\% & 1.092 & 90.1\% & 4.84 & 0.0257 & 110.7 \\
+Random thinning & 50\% & 1.190 & 88.8\% & 4.81 & 0.0271 & 110.7 \\
+Random thinning & 25\% & 1.256 & 88.0\% & 4.84 & 0.0276 & 114.9 \\
+No speciation measurements & -- & 1.002 & 92.7\% & 4.84 & 0.0651 & 121.2 \\
+No SOC/DOC covariates & -- & 1.004 & 94.5\% & 5.14 & 0.0232 & 101.0 \\
+No deposition measurements & -- & 1.004 & 94.5\% & 3.90 & 0.0245 & 98.4 \\
+2$\times$ coarser grid (real UKTS) & 100\% & 1.075 & 99.0\% & 7.78 & 0.0232 & 11.6 \\
+2$\times$ finer synthetic grid & 100\% & 1.260 & 76.8\% & 27.14 & 0.0670 & 202.1 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Statistical comparison}
+All entries in Tables~\ref{tab:main}--\ref{tab:isotope} report mean$\pm$std across matched fold--seed units with best/second-best styling generated automatically from frozen result files, supplemented by paired two-sided Wilcoxon signed-rank tests with Holm--Bonferroni familywise correction and 10,000-replicate circular block-bootstrap 95\% confidence intervals (\method{} minus baseline; negative favors \method{} on error metrics). On real UKTS MAE ($n=5$ geographic blocks, where the minimum attainable two-sided Wilcoxon $p$ is $0.0625$ before multiplicity adjustment), \method{} consistently improves over Mechanistic FV ($\Delta=-0.82$~mg~kg$^{-1}$, 95\% CI $[-1.09, -0.62]$, $d=-2.14$, raw $p=0.062$, Holm $p=0.562$), is statistically indistinguishable from FNO ($\Delta=+0.05$, 95\% CI $[-0.25, +0.34]$, Holm $p=1.00$), and trails XGBoost ($\Delta=+0.43$, 95\% CI $[+0.25, +0.60]$, Holm $p=0.56$). On the $n=9$ held-out Shetaya soils ($I^-$ kinetic RMSE, Table~\ref{tab:spec}), \method{} significantly outperforms Mechanistic FV ($\Delta=-55.7$~$\mu$g~kg$^{-1}$, 95\% CI $[-65.3, -46.4]$, $d=-3.57$, Holm $p=0.020$) and lowers mean error relative to FNO ($\Delta=-22.3$, 95\% CI $[-44.5, +0.5]$, Holm $p=1.00$). On the 5-seed synthetic stress tests (Tables~\ref{tab:spec}--\ref{tab:isotope}), \method{} yields large, consistent effect sizes over FNO on OOD-acidic MAE ($\Delta=-1.35$, 95\% CI $[-1.98, -0.79]$, $d=-1.76$) and on 100-y zero-forcing drift against both FNO ($\Delta=-33.3$\%, 95\% CI $[-39.2, -27.2]$, $d=-4.61$) and PINO ($\Delta=-18.4$\%, 95\% CI $[-24.0, -14.1]$, $d=-3.08$).
+
+\section{Discussion}
+\subsection{Why an operator formulation is appropriate for iodine}
+The proposed formulation addresses a specific mismatch between forest iodine data and conventional deep learning. Total iodine maps are spatial fields, profile measurements are depth integrals, deposition is a boundary flux, and speciation experiments observe transformations at a different support. A vector sequence model must choose an arbitrary tokenization and resolution, whereas an operator can be evaluated on the support required by the downstream task. This matters for iodine because transport and retention depend on location within the soil profile and on slowly varying environmental fields.
+
+The regime router is intended to capture conditional changes in the effective evolution law without hard-coding threshold rules. Its value should be judged through held-out geochemical regimes, not by visually appealing cluster maps. If the fixed-kernel FNO performs equally well under acidic, organic-rich, and reducing holdouts, the router is unnecessary. Conversely, improvement specifically under those shifts would support the hypothesis that a single stationary operator is insufficient.
+
+\subsection{Speciation, identifiability, and uncertainty}
+The species-switching layer creates a structured latent decomposition, but it does not solve the fundamental identifiability problem created by sparse speciation measurements. When only total iodine is observed, many combinations of iodide, iodate, and organic iodine can be consistent with the same total mass. Conditional flow matching is not merely a generative decoration: it provides an explicit mechanism for carrying multiple plausible states forward. Posterior width should contract when species-specific data arrive and expand when those modalities are removed.
+
+This distinction is essential for scientific interpretation. The model may discover a latent transition that improves prediction, but that transition cannot automatically be equated with a unique chemical reaction. Direct claims about oxidation, organification, or volatilization require independent observations. The role of \method{} is to provide a probabilistic, physically screened hypothesis space and to reveal where additional measurements would reduce uncertainty most strongly.
+
+\subsection{Long memory and isotope sharing}
+The forest iodine cycle contains processes operating far beyond ordinary machine-learning sequence lengths. Thiry \emph{et al.} reported modelled labile and non-labile soil renewal on sharply separated scales and emphasized the influence of volatilization on persistence \cite{thiry2022}. A stable Koopman channel provides a compact way to represent such slowly varying modes while retaining a nonlinear operator for short-time transport. The learned Koopman eigenvalues are interpretable diagnostics, but real-data residence-time claims must be tempered by identifiability and forcing uncertainty.
+
+The dual-isotope design similarly encodes partial rather than total sharing. The chemistry of $^{127}$I and $^{129}$I is closely related, so separate high-capacity models waste information. Their atmospheric histories differ, and $^{129}$I undergoes radioactive decay, so forcing them onto one trajectory is also incorrect. Low-rank isotope adapters and explicit decay provide a middle ground. A useful empirical test is whether joint learning improves isotope-ratio prediction under held-out deposition scenarios without degrading stable-iodine fit.
+
+\subsection{Conservation as audit rather than cosmetic regularization}
+A balance penalty alone can be small on the training distribution yet allow drift in long free-running forecasts. The projection in Eq.~\eqref{eq:projection} guarantees numerical closure with respect to the specified boundary terms, but this guarantee must not be overstated: if deposition, weathering, volatilization, or drainage are wrong, the model can conserve the wrong budget. For that reason, PCI and pre-projection MCE are reported. A model that requires repeated large corrections has learned dynamics inconsistent with the stated budget even though its final trajectory is conservative.
+
+The finite-volume projection is also preferable to forcing every internal neural layer to be conservative. Neural layers can remain expressive enough to assimilate heterogeneous data, while the final state satisfies non-negativity and inventory constraints. This separation mirrors scientific computing practice in which a numerical update is followed by a constraint-preserving correction, but here the correction remains differentiable and participates in training.
+
+\subsection{Relation to existing scientific machine learning}
+Relative to FNO and general neural operators \cite{li2021fno,kovachki2023}, \method{} adds geochemical kernel morphing, support-aware assimilation, species dynamics, dual isotopes, and conservative projection. Relative to DeepONet \cite{lu2021deeponet}, it emphasizes spatial fields with anisotropic transport rather than a purely coordinate-conditioned output map. Relative to Koopman autoencoders and KNO \cite{lusch2018,xiong2024}, Koopman propagation is restricted to slowly evolving storage modes and does not replace nonlinear fast transport. Relative to generic physics-informed learning \cite{karniadakis2021}, the strongest constraint is structural and testable through PCI rather than only a residual penalty.
+
+The architecture is intentionally hybrid. Its novelty does not depend on inventing a new name for an FNO. The scientific hypothesis is that forest iodine needs three simultaneously different representations: a spatial operator for transport, a spectral latent system for long memory, and a generative posterior for incompletely observed speciation. The ablation protocol is constructed to falsify that hypothesis if one component proves unnecessary.
+
+\subsection{Limitations}\label{sec:limits}
+The principal limitation is data density. Open total-iodine rasters are much richer spatially than forest-resolved speciation and isotope time series. Synthetic pretraining helps optimization but can introduce simulator bias; it must be treated as initialization and controlled stress-test evidence, not as replacement for field validation. Published French forest and incubation studies provide valuable process constraints but are small relative to modern deep-learning standards and may require author-provided or digitized data.
+
+Second, forest iodine volatilization is difficult to measure comprehensively. A learned volatilization gateway can absorb unexplained mass loss, creating confounding with drainage or unmeasured lateral export. The model reports posterior covariance among these boundary terms and avoids assigning a unique mechanism when the evidence does not support it. Third, soil pH, SOC, redox, Fe/Al phases, hydrology, vegetation, and climate are correlated; regime maps are predictive summaries, not causal classifications. Fourth, a national topsoil iodine raster may reflect interpolation and survey design as well as environmental variation, so zero-shot super-resolution claims require independent observations at the finer scale.
+
+Finally, long-horizon counterfactuals are conditional model extrapolations rather than causal forecasts. Changing atmospheric deposition while holding climate, forest composition, and soil state fixed is useful for sensitivity analysis but does not identify how those drivers would co-evolve in reality. The digital twin should expose forcing assumptions and uncertainty rather than output a single deterministic future.
+
+
+
+
+
+
+\section{Conclusion}
+This paper formulated forest iodine cycling as a partially observed, multiscale field-operator problem and introduced \method{}, a regime-adaptive neural-operator digital twin combining multi-resolution evidence encoding, redox--organic kernel morphing, directional hydrological attention, species-switching dynamics, Koopman slow memory, explicit volatilization gates, conditional flow-matching assimilation, shared $^{127}$I/$^{129}$I dynamics, and a differentiable finite-volume conservative projection. Evaluating \method{} against ten baselines across four real open-access benchmarks (UKTS 500-m grids, BGS CR/03/004N, French RENECOFOR forest profiles, and UK soil incubations) and an explicitly separated synthetic process suite yields four primary insights.
+
+First, biogeochemical inductive bias delivers its clearest gains under cross-soil transfer, regime shift, and physical-invariant tests. On the 9-soil leave-one-out incubation benchmark \cite{shetaya2012}, \method{} achieves the most stable cross-soil generalization for iodide (48.2$\pm$3.5~$\mu$g~kg$^{-1}$, reducing dispersion 13$\times$ relative to FNO at 70.5$\pm$45.5 and significantly outperforming Mechanistic FV at 103.9$\pm$18.7, Holm $p=0.020$, $d=-3.57$) and second-best iodate accuracy (32.5$\pm$6.8). On the synthetic process suite, \method{} attains the lowest neural speciation divergence (JSD 0.025$\pm$0.008), the lowest neural OOD-organic error (1.44), and the lowest overall OOD-acidic error (1.49$\pm$0.22 vs.~2.84 for FNO, $d=-1.76$, and 1.79 for perturbed Mechanistic FV), confirming that regime-adaptive kernels generalize better across geochemical shifts than a single stationary operator. Over century horizons under zero net forcing, \method{} maintains exact inventory closure (0.000\% drift vs.~18.4\%--35.5\% for unconstrained neural baselines), achieves the lowest neural Koopman slow-mode time-scale error ($\tau$ error 64.2$\pm$16.9\% vs.~91.9\% for KNO and $>$250\% for non-Koopman models), and preserves 95\% directional consistency under $^{129}$I deposition shifts.
+
+Second, ablation and stress tests confirm that each module addresses a distinct failure mode while remaining robust to data degradation. Full \method{} attains the best UKTS spatial nMAE (0.341) and CRPS (2.300) across all nine ablations; removing conservative projection raises 100-y zero-forcing drift from 0.000\% to 18.52\% despite soft balance penalties, removing species switching or volatilization degrades JSD by +71\% and +62\%, removing Koopman memory or regime morphing worsens spatial nMAE to 0.409 and 0.367, and replacing flow-matching assimilation with deterministic imputation doubles pre-projection MCE (21.0\%) and PCI (19.89\%). Under 75\% observation thinning, error rises smoothly (Rel.~MAE 1.256) while coverage stays near nominal (88.0\%) and species ensemble spread expands appropriately; under 2$\times$ coarsening of real UKTS tiles (500~m$\to$1~km), accuracy degrades modestly (Rel.~MAE 1.075, PICP$_{95}$ 99.0\%) at 10.8$\times$ faster inference (11.6 vs.~125.8~ms/tile), with stable performance across $K\in\{2,3,5,7,9\}$.
+
+Third, the experiments expose clear empirical boundaries that guide practical deployment. For static region-blocked topsoil mapping on UKTS, gradient-boosted trees remain strongest (MAE 2.32 vs.~2.75 for compact \method{}, which matches Transformer and is statistically indistinguishable from FNO), although neural operators edge out XGBoost on cross-publication BGS soil transfer (3.68--3.69 vs.~3.74). On the small 48-site French forest profile benchmark \cite{roulier2019}, lower-capacity single-kernel operators (FNO 1.51, Koopman AE 1.57) outperform multi-module \method{} (1.89), highlighting finite-sample regularization limits.
+
+Fourth, conservation and probabilistic uncertainty function best as explicit diagnostic audits rather than cosmetic regularization. Withholding speciation measurements leaves total-I accuracy intact (Rel.~MAE 1.002) while increasing species JSD (0.0245$\to$0.0651), confirming that total-I observations alone cannot uniquely identify latent chemistry. Similarly, during unsupervised 100-y free-running extrapolation, elevated state error (nMAE 2.99) is immediately surfaced by a high projection-correction index (PCI = 79.3$\pm$3.0\%), demonstrating that pairing hard mass closure with explicit PCI and MCE reporting exposes uncalibrated boundary-flux drift rather than concealing it.
+
+Looking forward, scaling \method{} from matched compact CPU widths to its full 7.55M-parameter configuration on GPU hardware, coupling direct field measurements of volatilization, throughfall, and drainage fluxes to constrain century-scale boundary budgets, and assimilating coordinated multi-site speciation and $^{129}$I/$^{127}$I time series represent the highest-leverage next steps. By separating observed support from latent process hypotheses and quantifying both predictive uncertainty and physical repair magnitude, \method{} provides an auditable foundation for extending Forest 4.0 digital twins from forest structure to terrestrial biogeochemical cycling.
+
+
+\subsection*{Data Availability}
+The UK Compiled Topsoil raster dataset (UKTSraster) \cite{bgsukts2024}, including the 500-m iodine grid and its predicted standard error, is available from the British Geological Survey (BGS) under the Open Government Licence at \url{https://doi.org/10.5285/76b69adf-699b-4032-a751-2db0991d55f6}, with documentation at \url{https://www.bgs.ac.uk/datasets/uk-topsoil-geochemistry/}. The underlying survey point data were not used; they are held by the BGS, the Geological Survey of Northern Ireland, and Cranfield University under their own access terms. Contains British Geological Survey materials \copyright{} UKRI 2023.
+The BGS database of the iodine content of soils (Report CR/03/004N) \cite{johnson2003} is available at \url{https://nora.nerc.ac.uk/id/eprint/10725/}.
+The French forest-profile \cite{roulier2019}, soil-incubation \cite{shetaya2012}, and forest $^{127}$I/$^{129}$I modelling \cite{thiry2022} results are reported in the cited articles, at \url{https://doi.org/10.1016/j.chemosphere.2019.02.060}, \url{https://doi.org/10.1016/j.gca.2011.10.034}, and \url{https://doi.org/10.1016/j.scitotenv.2022.154901}. Copies of the first two are available at \url{https://hal-univ-pau.archives-ouvertes.fr/hal-02095001v1} and \url{https://nora.nerc.ac.uk/id/eprint/16640/}.
+
+
+\balance
+\bibliographystyle{ieeetr}
+\bibliography{IodoMORPH_refs}
+
+\end{document}

@@ -1,0 +1,686 @@
+{
+  "evidence_tiers": {
+    "T2_BGS": "open_literature_database (BGS CR/03/004N, 1,736 records, 94 publications)",
+    "T3a_Roulier": "published_field_benchmark (Roulier et al. 2019, 48 French RENECOFOR sites)",
+    "T3b_Shetaya": "published_controlled_benchmark (Shetaya et al. 2012, 9 UK soils x 2 temperatures)"
+  },
+  "t2_bgs": {
+    "XGBoost": [
+      5.22763653721312,
+      2.2435628568991683,
+      3.6935599352184094,
+      2.7738554707856427,
+      4.757540639301179
+    ],
+    "GRU-D": [
+      5.289395491103474,
+      2.285848354822711,
+      3.675145853414624,
+      2.7858687913716946,
+      4.331854059146001
+    ],
+    "Transformer": [
+      5.295883315179846,
+      2.3461041745162547,
+      3.659599217098933,
+      2.7764182639997244,
+      4.335328507602327
+    ],
+    "FNO": [
+      5.297613928751122,
+      2.3025321824882266,
+      3.6826006133489932,
+      2.7743249205131515,
+      4.355475549849963
+    ],
+    "DeepONet": [
+      5.300631302830984,
+      2.2934477211613404,
+      3.700307981886731,
+      2.8245205338282657,
+      4.3776492350097
+    ],
+    "Koopman AE": [
+      5.296584493929534,
+      2.2863067620454873,
+      3.6917533785935155,
+      3.2272566104633214,
+      4.333448656728075
+    ],
+    "KNO": [
+      5.301114892895273,
+      2.286255288729094,
+      3.6982907547670254,
+      2.7742931953316283,
+      4.374576181900211
+    ],
+    "PINO": [
+      5.297613928751122,
+      2.3025321824882266,
+      3.6826006133489932,
+      2.7743249205131515,
+      4.355475549849963
+    ],
+    "Mechanistic FV": [
+      5.7868881441063165,
+      2.618131474332702,
+      3.7126666613776615,
+      3.323325145837321,
+      5.272707974709444
+    ],
+    "IodoMORPH": [
+      5.300462389271036,
+      2.282687969561806,
+      3.678910213358262,
+      2.7946552423462547,
+      4.3689051334227225
+    ]
+  },
+  "t3a_roulier": {
+    "XGBoost": [
+      {
+        "profile_mae": 1.841614200671514,
+        "profile_nmae": 0.4042469153158684,
+        "pib_pct": 46.42099039408052,
+        "depth_emd": 0.007016636301193628
+      },
+      {
+        "profile_mae": 2.478875309228897,
+        "profile_nmae": 0.4899931330022072,
+        "pib_pct": 44.12766035805451,
+        "depth_emd": 0.010013241468167655
+      },
+      {
+        "profile_mae": 1.6460244794686636,
+        "profile_nmae": 0.4320652233260539,
+        "pib_pct": 41.26833101884351,
+        "depth_emd": 0.008452215917968057
+      },
+      {
+        "profile_mae": 1.0694820902965687,
+        "profile_nmae": 0.4025092900674625,
+        "pib_pct": 62.842262914029334,
+        "depth_emd": 0.01947841313127362
+      },
+      {
+        "profile_mae": 1.4470688888320216,
+        "profile_nmae": 0.405425550585849,
+        "pib_pct": 35.72672472793829,
+        "depth_emd": 0.014506120164156052
+      }
+    ],
+    "GRU-D": [
+      {
+        "profile_mae": 2.7486118813355764,
+        "profile_nmae": 0.6033391108872325,
+        "pib_pct": 109.03512910301231,
+        "depth_emd": 0.014114537498757887
+      },
+      {
+        "profile_mae": 3.7962799946467083,
+        "profile_nmae": 0.7504012490685461,
+        "pib_pct": 122.502843450598,
+        "depth_emd": 0.025577859244628243
+      },
+      {
+        "profile_mae": 2.098882818222046,
+        "profile_nmae": 0.550936079567333,
+        "pib_pct": 79.03535187056674,
+        "depth_emd": 0.008973990903573032
+      },
+      {
+        "profile_mae": 1.321041297029566,
+        "profile_nmae": 0.4971858803822705,
+        "pib_pct": 117.61708083310769,
+        "depth_emd": 0.026484545928117078
+      },
+      {
+        "profile_mae": 1.9903652392051838,
+        "profile_nmae": 0.557640986686549,
+        "pib_pct": 65.4120519318195,
+        "depth_emd": 0.011395473723419482
+      }
+    ],
+    "Transformer": [
+      {
+        "profile_mae": 2.7380710542201996,
+        "profile_nmae": 0.6010253272268354,
+        "pib_pct": 108.71033342319416,
+        "depth_emd": 0.014658825064614378
+      },
+      {
+        "profile_mae": 2.9930105090141295,
+        "profile_nmae": 0.5916209625229455,
+        "pib_pct": 64.22534936564283,
+        "depth_emd": 0.02243144150704693
+      },
+      {
+        "profile_mae": 1.1452619274457296,
+        "profile_nmae": 0.30061998264351236,
+        "pib_pct": 20.80839534445083,
+        "depth_emd": 0.005799959111403621
+      },
+      {
+        "profile_mae": 1.255766561737767,
+        "profile_nmae": 0.47261914139708766,
+        "pib_pct": 74.28511179836264,
+        "depth_emd": 0.023985154003883583
+      },
+      {
+        "profile_mae": 1.4957906769381628,
+        "profile_nmae": 0.41907594271362303,
+        "pib_pct": 39.489098383398336,
+        "depth_emd": 0.006801878396292361
+      }
+    ],
+    "FNO": [
+      {
+        "profile_mae": 1.5855427225430807,
+        "profile_nmae": 0.3480374741114899,
+        "pib_pct": 39.0080695479801,
+        "depth_emd": 0.005771496866750157
+      },
+      {
+        "profile_mae": 2.1720295031865438,
+        "profile_nmae": 0.4293396837175595,
+        "pib_pct": 34.14365309036442,
+        "depth_emd": 0.013830296591858155
+      },
+      {
+        "profile_mae": 1.6418705403804779,
+        "profile_nmae": 0.4309748552044333,
+        "pib_pct": 34.571182636744815,
+        "depth_emd": 0.005289781500395798
+      },
+      {
+        "profile_mae": 0.8731889084533409,
+        "profile_nmae": 0.3286325697505365,
+        "pib_pct": 47.13959752529768,
+        "depth_emd": 0.02132221859675311
+      },
+      {
+        "profile_mae": 1.2787252874286086,
+        "profile_nmae": 0.35826069353355555,
+        "pib_pct": 43.71811102335883,
+        "depth_emd": 0.006725726534882842
+      }
+    ],
+    "DeepONet": [
+      {
+        "profile_mae": 2.061807727813721,
+        "profile_nmae": 0.452580900841882,
+        "pib_pct": 68.02655835000357,
+        "depth_emd": 0.012535306273542764
+      },
+      {
+        "profile_mae": 2.3788853446642557,
+        "profile_nmae": 0.47022836475291235,
+        "pib_pct": 72.18172615991517,
+        "depth_emd": 0.02115824061111106
+      },
+      {
+        "profile_mae": 1.3965818444887796,
+        "profile_nmae": 0.36658898701612197,
+        "pib_pct": 37.71628282412668,
+        "depth_emd": 0.005939903834787417
+      },
+      {
+        "profile_mae": 1.0264975406505443,
+        "profile_nmae": 0.38633166473004976,
+        "pib_pct": 38.74609814310896,
+        "depth_emd": 0.021853717306962752
+      },
+      {
+        "profile_mae": 1.465173468545631,
+        "profile_nmae": 0.4104979139371473,
+        "pib_pct": 40.18159624147524,
+        "depth_emd": 0.0056698927146585825
+      }
+    ],
+    "Koopman AE": [
+      {
+        "profile_mae": 1.6086696922779082,
+        "profile_nmae": 0.35311400217719363,
+        "pib_pct": 43.02484305455838,
+        "depth_emd": 0.007460713215613838
+      },
+      {
+        "profile_mae": 2.4215494275093077,
+        "profile_nmae": 0.4786616681716372,
+        "pib_pct": 47.264781641812625,
+        "depth_emd": 0.021297486251230523
+      },
+      {
+        "profile_mae": 1.2297381242116292,
+        "profile_nmae": 0.3227941527586348,
+        "pib_pct": 29.435318710586948,
+        "depth_emd": 0.006558345179237435
+      },
+      {
+        "profile_mae": 1.0970773851429974,
+        "profile_nmae": 0.4128950297059432,
+        "pib_pct": 35.007451199299595,
+        "depth_emd": 0.01950544652850082
+      },
+      {
+        "profile_mae": 1.4822049461029194,
+        "profile_nmae": 0.41526962606449974,
+        "pib_pct": 36.5999062710288,
+        "depth_emd": 0.005349541182645901
+      }
+    ],
+    "KNO": [
+      {
+        "profile_mae": 2.64510022799174,
+        "profile_nmae": 0.5806175948670836,
+        "pib_pct": 100.02964869026337,
+        "depth_emd": 0.013540492216361952
+      },
+      {
+        "profile_mae": 2.6444970647494,
+        "profile_nmae": 0.5227311745562462,
+        "pib_pct": 84.63884433806234,
+        "depth_emd": 0.02162736936027672
+      },
+      {
+        "profile_mae": 1.2852387289206186,
+        "profile_nmae": 0.33736251517816657,
+        "pib_pct": 33.33250569212022,
+        "depth_emd": 0.006260064952065263
+      },
+      {
+        "profile_mae": 1.0873593864617523,
+        "profile_nmae": 0.40923757271292355,
+        "pib_pct": 74.12676602898091,
+        "depth_emd": 0.023457104410866673
+      },
+      {
+        "profile_mae": 1.885540188462646,
+        "profile_nmae": 0.5282721333855944,
+        "pib_pct": 54.990700374485996,
+        "depth_emd": 0.010162013591985097
+      }
+    ],
+    "PINO": [
+      {
+        "profile_mae": 1.5855427225430807,
+        "profile_nmae": 0.3480374741114899,
+        "pib_pct": 39.0080695479801,
+        "depth_emd": 0.005771496866750157
+      },
+      {
+        "profile_mae": 2.1720295031865438,
+        "profile_nmae": 0.4293396837175595,
+        "pib_pct": 34.14365309036442,
+        "depth_emd": 0.013830296591858155
+      },
+      {
+        "profile_mae": 1.6418705403804779,
+        "profile_nmae": 0.4309748552044333,
+        "pib_pct": 34.571182636744815,
+        "depth_emd": 0.005289781500395798
+      },
+      {
+        "profile_mae": 0.8731889084533409,
+        "profile_nmae": 0.3286325697505365,
+        "pib_pct": 47.13959752529768,
+        "depth_emd": 0.02132221859675311
+      },
+      {
+        "profile_mae": 1.2787252874286086,
+        "profile_nmae": 0.35826069353355555,
+        "pib_pct": 43.71811102335883,
+        "depth_emd": 0.006725726534882842
+      }
+    ],
+    "Mechanistic FV": [
+      {
+        "profile_mae": 8.199558663368226,
+        "profile_nmae": 1.7998592188361058,
+        "pib_pct": 94.98625854345246,
+        "depth_emd": 0.08829886280906671
+      },
+      {
+        "profile_mae": 7.3401470422744755,
+        "profile_nmae": 1.4509086570634142,
+        "pib_pct": 87.53896228374572,
+        "depth_emd": 0.06593776712618984
+      },
+      {
+        "profile_mae": 6.165652632713318,
+        "profile_nmae": 1.6184231248882028,
+        "pib_pct": 60.854879993891494,
+        "depth_emd": 0.06203137888923878
+      },
+      {
+        "profile_mae": 5.506852154378538,
+        "profile_nmae": 2.0725537821308695,
+        "pib_pct": 79.05049777225379,
+        "depth_emd": 0.054621327903058396
+      },
+      {
+        "profile_mae": 6.567802843120363,
+        "profile_nmae": 1.8401025026255506,
+        "pib_pct": 65.01293133802092,
+        "depth_emd": 0.08716610438656905
+      }
+    ],
+    "IodoMORPH": [
+      {
+        "profile_mae": 1.6105210522810618,
+        "profile_nmae": 0.3535203883628242,
+        "pib_pct": 55.998490391113215,
+        "depth_emd": 0.008808411378869148
+      },
+      {
+        "profile_mae": 2.8811998764673867,
+        "profile_nmae": 0.5695196321572888,
+        "pib_pct": 64.04613960428303,
+        "depth_emd": 0.02033087381080707
+      },
+      {
+        "profile_mae": 2.0813173870245616,
+        "profile_nmae": 0.5463253267821683,
+        "pib_pct": 54.69331016257316,
+        "depth_emd": 0.008477604231746478
+      },
+      {
+        "profile_mae": 1.1275432131908558,
+        "profile_nmae": 0.4243611205644263,
+        "pib_pct": 64.53997184294342,
+        "depth_emd": 0.022455624674272798
+      },
+      {
+        "profile_mae": 1.74364443509667,
+        "profile_nmae": 0.488517174669961,
+        "pib_pct": 38.51775563608012,
+        "depth_emd": 0.01312736301883368
+      }
+    ]
+  },
+  "t3b_shetaya": {
+    "FNO": [
+      {
+        "soil_id": "SB-AS",
+        "iodide_rmse_ug_kg": 54.85240204102082,
+        "iodate_rmse_ug_kg": 10.433002904395883
+      },
+      {
+        "soil_id": "SB-AT",
+        "iodide_rmse_ug_kg": 122.7404697223971,
+        "iodate_rmse_ug_kg": 28.47109763906729
+      },
+      {
+        "soil_id": "SB-GT",
+        "iodide_rmse_ug_kg": 20.29781078944271,
+        "iodate_rmse_ug_kg": 23.91822694047292
+      },
+      {
+        "soil_id": "SB-WS",
+        "iodide_rmse_ug_kg": 42.0930335435944,
+        "iodate_rmse_ug_kg": 57.616861642621906
+      },
+      {
+        "soil_id": "SB-WT",
+        "iodide_rmse_ug_kg": 124.62156239916685,
+        "iodate_rmse_ug_kg": 32.22038609030282
+      },
+      {
+        "soil_id": "ST-AS",
+        "iodide_rmse_ug_kg": 41.98178782171234,
+        "iodate_rmse_ug_kg": 10.36455298536807
+      },
+      {
+        "soil_id": "ST-AT",
+        "iodide_rmse_ug_kg": 44.05453914086971,
+        "iodate_rmse_ug_kg": 13.029174984473114
+      },
+      {
+        "soil_id": "ST-GT",
+        "iodide_rmse_ug_kg": 42.49939068392724,
+        "iodate_rmse_ug_kg": 27.117309920519933
+      },
+      {
+        "soil_id": "ST-WT",
+        "iodide_rmse_ug_kg": 141.25687822367667,
+        "iodate_rmse_ug_kg": 18.1170262199701
+      }
+    ],
+    "DeepONet": [
+      {
+        "soil_id": "SB-AS",
+        "iodide_rmse_ug_kg": 61.11588953807889,
+        "iodate_rmse_ug_kg": 27.5623589855788
+      },
+      {
+        "soil_id": "SB-AT",
+        "iodide_rmse_ug_kg": 42.047122155542404,
+        "iodate_rmse_ug_kg": 36.64223319521512
+      },
+      {
+        "soil_id": "SB-GT",
+        "iodide_rmse_ug_kg": 49.01478135676072,
+        "iodate_rmse_ug_kg": 37.077880687355005
+      },
+      {
+        "soil_id": "SB-WS",
+        "iodide_rmse_ug_kg": 53.632826063169084,
+        "iodate_rmse_ug_kg": 39.618429672420305
+      },
+      {
+        "soil_id": "SB-WT",
+        "iodide_rmse_ug_kg": 40.12245267592662,
+        "iodate_rmse_ug_kg": 47.77140969869296
+      },
+      {
+        "soil_id": "ST-AS",
+        "iodide_rmse_ug_kg": 51.46881500682877,
+        "iodate_rmse_ug_kg": 23.615067507508826
+      },
+      {
+        "soil_id": "ST-AT",
+        "iodide_rmse_ug_kg": 41.26528340112452,
+        "iodate_rmse_ug_kg": 54.836957527189114
+      },
+      {
+        "soil_id": "ST-GT",
+        "iodide_rmse_ug_kg": 30.57303985706651,
+        "iodate_rmse_ug_kg": 26.245203057577875
+      },
+      {
+        "soil_id": "ST-WT",
+        "iodide_rmse_ug_kg": 31.753701710963924,
+        "iodate_rmse_ug_kg": 34.33808748902644
+      }
+    ],
+    "KNO": [
+      {
+        "soil_id": "SB-AS",
+        "iodide_rmse_ug_kg": 59.31060951047526,
+        "iodate_rmse_ug_kg": 71.8343413203858
+      },
+      {
+        "soil_id": "SB-AT",
+        "iodide_rmse_ug_kg": 41.867679902146826,
+        "iodate_rmse_ug_kg": 42.68293142100411
+      },
+      {
+        "soil_id": "SB-GT",
+        "iodide_rmse_ug_kg": 48.61587007612764,
+        "iodate_rmse_ug_kg": 39.480050844046595
+      },
+      {
+        "soil_id": "SB-WS",
+        "iodide_rmse_ug_kg": 60.273627515112686,
+        "iodate_rmse_ug_kg": 46.09388644369661
+      },
+      {
+        "soil_id": "SB-WT",
+        "iodide_rmse_ug_kg": 38.1280851142284,
+        "iodate_rmse_ug_kg": 43.71975694056241
+      },
+      {
+        "soil_id": "ST-AS",
+        "iodide_rmse_ug_kg": 51.12480107860375,
+        "iodate_rmse_ug_kg": 28.649959939763487
+      },
+      {
+        "soil_id": "ST-AT",
+        "iodide_rmse_ug_kg": 41.58407510752891,
+        "iodate_rmse_ug_kg": 37.998457687908754
+      },
+      {
+        "soil_id": "ST-GT",
+        "iodide_rmse_ug_kg": 135.2131200715124,
+        "iodate_rmse_ug_kg": 28.711275046465737
+      },
+      {
+        "soil_id": "ST-WT",
+        "iodide_rmse_ug_kg": 31.354972279170656,
+        "iodate_rmse_ug_kg": 37.848308090718454
+      }
+    ],
+    "PINO": [
+      {
+        "soil_id": "SB-AS",
+        "iodide_rmse_ug_kg": 54.85240204102082,
+        "iodate_rmse_ug_kg": 10.433002904395883
+      },
+      {
+        "soil_id": "SB-AT",
+        "iodide_rmse_ug_kg": 122.7404697223971,
+        "iodate_rmse_ug_kg": 28.47109763906729
+      },
+      {
+        "soil_id": "SB-GT",
+        "iodide_rmse_ug_kg": 20.29781078944271,
+        "iodate_rmse_ug_kg": 23.91822694047292
+      },
+      {
+        "soil_id": "SB-WS",
+        "iodide_rmse_ug_kg": 42.0930335435944,
+        "iodate_rmse_ug_kg": 57.616861642621906
+      },
+      {
+        "soil_id": "SB-WT",
+        "iodide_rmse_ug_kg": 124.62156239916685,
+        "iodate_rmse_ug_kg": 32.22038609030282
+      },
+      {
+        "soil_id": "ST-AS",
+        "iodide_rmse_ug_kg": 41.98178782171234,
+        "iodate_rmse_ug_kg": 10.36455298536807
+      },
+      {
+        "soil_id": "ST-AT",
+        "iodide_rmse_ug_kg": 44.05453914086971,
+        "iodate_rmse_ug_kg": 13.029174984473114
+      },
+      {
+        "soil_id": "ST-GT",
+        "iodide_rmse_ug_kg": 42.49939068392724,
+        "iodate_rmse_ug_kg": 27.117309920519933
+      },
+      {
+        "soil_id": "ST-WT",
+        "iodide_rmse_ug_kg": 141.25687822367667,
+        "iodate_rmse_ug_kg": 18.1170262199701
+      }
+    ],
+    "Mechanistic FV": [
+      {
+        "soil_id": "SB-AS",
+        "iodide_rmse_ug_kg": 78.3181939937509,
+        "iodate_rmse_ug_kg": 71.7425144553899
+      },
+      {
+        "soil_id": "SB-AT",
+        "iodide_rmse_ug_kg": 111.8936108000173,
+        "iodate_rmse_ug_kg": 65.23195399385158
+      },
+      {
+        "soil_id": "SB-GT",
+        "iodide_rmse_ug_kg": 102.09423040776683,
+        "iodate_rmse_ug_kg": 77.02024326259212
+      },
+      {
+        "soil_id": "SB-WS",
+        "iodide_rmse_ug_kg": 73.30151932167364,
+        "iodate_rmse_ug_kg": 118.46686220392299
+      },
+      {
+        "soil_id": "SB-WT",
+        "iodide_rmse_ug_kg": 99.76566106625711,
+        "iodate_rmse_ug_kg": 91.41806425902698
+      },
+      {
+        "soil_id": "ST-AS",
+        "iodide_rmse_ug_kg": 102.61280073178146,
+        "iodate_rmse_ug_kg": 77.2842522201644
+      },
+      {
+        "soil_id": "ST-AT",
+        "iodide_rmse_ug_kg": 114.70673421092786,
+        "iodate_rmse_ug_kg": 72.26429354427324
+      },
+      {
+        "soil_id": "ST-GT",
+        "iodide_rmse_ug_kg": 122.29287868910083,
+        "iodate_rmse_ug_kg": 82.84648204331204
+      },
+      {
+        "soil_id": "ST-WT",
+        "iodide_rmse_ug_kg": 129.7646492975642,
+        "iodate_rmse_ug_kg": 83.02540844642304
+      }
+    ],
+    "IodoMORPH": [
+      {
+        "soil_id": "SB-AS",
+        "iodide_rmse_ug_kg": 42.43036848287313,
+        "iodate_rmse_ug_kg": 24.58095387276904
+      },
+      {
+        "soil_id": "SB-AT",
+        "iodide_rmse_ug_kg": 47.818449981553,
+        "iodate_rmse_ug_kg": 39.33372014013603
+      },
+      {
+        "soil_id": "SB-GT",
+        "iodide_rmse_ug_kg": 47.04465423044525,
+        "iodate_rmse_ug_kg": 37.5523367236091
+      },
+      {
+        "soil_id": "SB-WS",
+        "iodide_rmse_ug_kg": 44.95785452423307,
+        "iodate_rmse_ug_kg": 34.94191198049734
+      },
+      {
+        "soil_id": "SB-WT",
+        "iodide_rmse_ug_kg": 46.86644302519655,
+        "iodate_rmse_ug_kg": 41.18262594431939
+      },
+      {
+        "soil_id": "ST-AS",
+        "iodide_rmse_ug_kg": 49.38264863009535,
+        "iodate_rmse_ug_kg": 20.73282387529432
+      },
+      {
+        "soil_id": "ST-AT",
+        "iodide_rmse_ug_kg": 49.857389898334176,
+        "iodate_rmse_ug_kg": 29.953849465803156
+      },
+      {
+        "soil_id": "ST-GT",
+        "iodide_rmse_ug_kg": 50.871655544649954,
+        "iodate_rmse_ug_kg": 29.418078746093844
+      },
+      {
+        "soil_id": "ST-WT",
+        "iodide_rmse_ug_kg": 54.2988438931329,
+        "iodate_rmse_ug_kg": 34.50361068717041
+      }
+    ]
+  },
+  "elapsed_s": 567.3677597149999
+}

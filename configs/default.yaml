@@ -1,0 +1,63 @@
+# Primary IodoMORPH configuration (Table II of the study)
+model:
+  d_local: 128
+  d_landscape: 96
+  n_local_blocks: 4
+  n_landscape_blocks: 4
+  local_modes: 24
+  landscape_modes: 16
+  n_regimes: 5
+  koopman_dim: 64
+  hydro_heads: 4
+  flow_width: 192
+  flow_samples_train: 2
+  flow_samples_test: 32
+  flow_ode_steps: 10
+  isotope_adapter_rank: 8
+  projection_tol: 1.0e-7
+  # Ablation flags (all true for Full IodoMORPH)
+  use_regime_morphing: true
+  use_koopman: true
+  use_directional_attention: true
+  use_species_switching: true
+  use_flow_matching: true
+  use_isotope_sharing: true
+  use_volatilization_gateway: true
+  use_conservative_projection: true
+
+training:
+  optimizer: adamw
+  lr: 3.0e-4
+  min_lr: 1.0e-6
+  weight_decay: 1.0e-4
+  pretrain_epochs: 100
+  warmup_epochs: 10
+  max_epochs: 300
+  patience: 30
+  grad_clip_norm: 1.0
+  use_amp: true
+  primary_seeds: [13, 29, 47, 71, 101]
+  loss_weights:
+    obs: 1.0
+    fm: 1.0
+    op: 1.0
+    spec: 0.5
+    cons: 2.0
+    iso: 0.25
+    reg: 0.05
+    koopman: 0.10
+    cal: 0.10
+    diag_dom: 0.05
+  koopman_stability_eps: 1.0e-4
+  router_tv_weight: 0.1
+
+evaluation:
+  n_spatial_folds: 5
+  buffer_cells: 2
+  bootstrap_replicates: 10000
+  confidence_level: 0.95
+  sensitivity:
+    n_regimes: [2, 3, 5, 7, 9]
+    local_modes: [8, 16, 24, 32]
+    koopman_dim: [16, 32, 64, 128]
+    flow_samples_test: [4, 8, 16, 32, 64]

@@ -1,0 +1,687 @@
+{
+  "evidence_tier": "explicitly_synthetic (Mechanistic FV process & isotope suite, 5 primary seeds)",
+  "seeds": [
+    13,
+    29,
+    47,
+    71,
+    101
+  ],
+  "spec_syn": {
+    "GRU-D": [
+      {
+        "jsd": 0.045973651988399485,
+        "wet_pulse_lag_days": 59.0,
+        "ood_organic_mae": 1.1386282667517662,
+        "ood_acidic_mae": 2.407808007672429
+      },
+      {
+        "jsd": 0.028365312901552666,
+        "wet_pulse_lag_days": 59.0,
+        "ood_organic_mae": 1.1834373082965612,
+        "ood_acidic_mae": 3.110057031735778
+      },
+      {
+        "jsd": 0.03664203988007545,
+        "wet_pulse_lag_days": 6.0,
+        "ood_organic_mae": 2.2753164246678352,
+        "ood_acidic_mae": 3.485702631995082
+      },
+      {
+        "jsd": 0.027743139880134274,
+        "wet_pulse_lag_days": 0.0,
+        "ood_organic_mae": 1.1933101154863834,
+        "ood_acidic_mae": 2.723727907985449
+      },
+      {
+        "jsd": 0.03254346107521961,
+        "wet_pulse_lag_days": 59.0,
+        "ood_organic_mae": 1.2568538468331099,
+        "ood_acidic_mae": 2.3493286538869143
+      }
+    ],
+    "Transformer": [
+      {
+        "jsd": 0.04196750109256674,
+        "wet_pulse_lag_days": 0.0,
+        "ood_organic_mae": 2.3165667690336704,
+        "ood_acidic_mae": 3.358100177720189
+      },
+      {
+        "jsd": 0.028656793035271605,
+        "wet_pulse_lag_days": 0.0,
+        "ood_organic_mae": 2.5912066493183374,
+        "ood_acidic_mae": 3.110251557081938
+      },
+      {
+        "jsd": 0.050106110782972814,
+        "wet_pulse_lag_days": 0.0,
+        "ood_organic_mae": 1.9047193564474583,
+        "ood_acidic_mae": 2.7672256138175726
+      },
+      {
+        "jsd": 0.033329229090851925,
+        "wet_pulse_lag_days": 0.0,
+        "ood_organic_mae": 1.3110675513744354,
+        "ood_acidic_mae": 3.2272348441183567
+      },
+      {
+        "jsd": 0.04743153282244584,
+        "wet_pulse_lag_days": 59.0,
+        "ood_organic_mae": 1.3060416784137487,
+        "ood_acidic_mae": 2.1166819594800472
+      }
+    ],
+    "FNO": [
+      {
+        "jsd": 0.03607594455825571,
+        "wet_pulse_lag_days": 0.0,
+        "ood_organic_mae": 2.9072624463588,
+        "ood_acidic_mae": 3.7460302375257015
+      },
+      {
+        "jsd": 0.021788757175610112,
+        "wet_pulse_lag_days": 0.0,
+        "ood_organic_mae": 1.555921083316207,
+        "ood_acidic_mae": 3.17732036113739
+      },
+      {
+        "jsd": 0.03484147498370486,
+        "wet_pulse_lag_days": 0.0,
+        "ood_organic_mae": 2.0805686842650175,
+        "ood_acidic_mae": 2.2651636209338903
+      },
+      {
+        "jsd": 0.020300070581631045,
+        "wet_pulse_lag_days": 59.0,
+        "ood_organic_mae": 1.6082980409264565,
+        "ood_acidic_mae": 2.178055576980114
+      },
+      {
+        "jsd": 0.025132564520276308,
+        "wet_pulse_lag_days": 59.0,
+        "ood_organic_mae": 2.067534651607275,
+        "ood_acidic_mae": 2.8187079951167107
+      }
+    ],
+    "DeepONet": [
+      {
+        "jsd": 0.04295710580308464,
+        "wet_pulse_lag_days": 0.0,
+        "ood_organic_mae": 2.2669132463634014,
+        "ood_acidic_mae": 3.4892442282289267
+      },
+      {
+        "jsd": 0.030864887787918877,
+        "wet_pulse_lag_days": 0.0,
+        "ood_organic_mae": 1.2465067133307457,
+        "ood_acidic_mae": 3.118339827284217
+      },
+      {
+        "jsd": 0.04140197764422096,
+        "wet_pulse_lag_days": 0.0,
+        "ood_organic_mae": 2.656080488115549,
+        "ood_acidic_mae": 3.6367185208946466
+      },
+      {
+        "jsd": 0.030373202803452865,
+        "wet_pulse_lag_days": 0.0,
+        "ood_organic_mae": 1.5765403248369694,
+        "ood_acidic_mae": 2.9332233536988497
+      },
+      {
+        "jsd": 0.03195309657176229,
+        "wet_pulse_lag_days": 0.0,
+        "ood_organic_mae": 3.194941645488143,
+        "ood_acidic_mae": 2.748202981427312
+      }
+    ],
+    "KNO": [
+      {
+        "jsd": 0.040965378566153884,
+        "wet_pulse_lag_days": 0.0,
+        "ood_organic_mae": 1.740882009267807,
+        "ood_acidic_mae": 2.8735866099596024
+      },
+      {
+        "jsd": 0.019821549688323694,
+        "wet_pulse_lag_days": 0.0,
+        "ood_organic_mae": 1.215290792286396,
+        "ood_acidic_mae": 2.7409144081175327
+      },
+      {
+        "jsd": 0.03685346385505806,
+        "wet_pulse_lag_days": 59.0,
+        "ood_organic_mae": 3.4416876044124365,
+        "ood_acidic_mae": 3.55303655564785
+      },
+      {
+        "jsd": 0.024757324141811976,
+        "wet_pulse_lag_days": 0.0,
+        "ood_organic_mae": 1.0775444023311138,
+        "ood_acidic_mae": 2.8897791616618633
+      },
+      {
+        "jsd": 0.02216123037645741,
+        "wet_pulse_lag_days": 0.0,
+        "ood_organic_mae": 1.46951356343925,
+        "ood_acidic_mae": 2.1954829692840576
+      }
+    ],
+    "PINO": [
+      {
+        "jsd": 0.04006594049335061,
+        "wet_pulse_lag_days": 0.0,
+        "ood_organic_mae": 1.6656833179295063,
+        "ood_acidic_mae": 1.1695893928408623
+      },
+      {
+        "jsd": 0.02406567207234184,
+        "wet_pulse_lag_days": 0.0,
+        "ood_organic_mae": 3.593600442633033,
+        "ood_acidic_mae": 2.9324322752654552
+      },
+      {
+        "jsd": 0.029271230800764672,
+        "wet_pulse_lag_days": 0.0,
+        "ood_organic_mae": 1.6201889514923096,
+        "ood_acidic_mae": 1.4342136811465025
+      },
+      {
+        "jsd": 0.022416663562962805,
+        "wet_pulse_lag_days": 6.0,
+        "ood_organic_mae": 2.4547465443611145,
+        "ood_acidic_mae": 1.4165658950805664
+      },
+      {
+        "jsd": 0.027452726380108133,
+        "wet_pulse_lag_days": 59.0,
+        "ood_organic_mae": 1.5619553290307522,
+        "ood_acidic_mae": 1.6218316107988358
+      }
+    ],
+    "Mechanistic FV": [
+      {
+        "jsd": 0.008737171219251447,
+        "wet_pulse_lag_days": 0.0,
+        "ood_organic_mae": 1.0624987985938787,
+        "ood_acidic_mae": 1.5340318940579891
+      },
+      {
+        "jsd": 0.005934666440556099,
+        "wet_pulse_lag_days": 0.0,
+        "ood_organic_mae": 0.9839556217193604,
+        "ood_acidic_mae": 1.9058146104216576
+      },
+      {
+        "jsd": 0.013527761523789998,
+        "wet_pulse_lag_days": 0.0,
+        "ood_organic_mae": 1.6870538052171469,
+        "ood_acidic_mae": 2.152471289038658
+      },
+      {
+        "jsd": 0.005492651252812464,
+        "wet_pulse_lag_days": 0.0,
+        "ood_organic_mae": 1.2339126579463482,
+        "ood_acidic_mae": 2.0855391453951597
+      },
+      {
+        "jsd": 0.010115327836800955,
+        "wet_pulse_lag_days": 0.0,
+        "ood_organic_mae": 1.1344921104609966,
+        "ood_acidic_mae": 1.2911775298416615
+      }
+    ],
+    "IodoMORPH": [
+      {
+        "jsd": 0.034883059670417764,
+        "wet_pulse_lag_days": 59.0,
+        "ood_organic_mae": 1.0426949970424175,
+        "ood_acidic_mae": 1.1655713710933924
+      },
+      {
+        "jsd": 0.015565538000204831,
+        "wet_pulse_lag_days": 0.0,
+        "ood_organic_mae": 1.5040239449590445,
+        "ood_acidic_mae": 1.594813846051693
+      },
+      {
+        "jsd": 0.01959635221431547,
+        "wet_pulse_lag_days": 0.0,
+        "ood_organic_mae": 2.0083381608128548,
+        "ood_acidic_mae": 1.4195845033973455
+      },
+      {
+        "jsd": 0.02738744078895566,
+        "wet_pulse_lag_days": 59.0,
+        "ood_organic_mae": 1.049842968583107,
+        "ood_acidic_mae": 1.4971918761730194
+      },
+      {
+        "jsd": 0.02932636619679577,
+        "wet_pulse_lag_days": 2.0,
+        "ood_organic_mae": 1.59537573158741,
+        "ood_acidic_mae": 1.759524341672659
+      }
+    ]
+  },
+  "isotope_long": {
+    "GRU-D": [
+      {
+        "nmae_10y": 1.8303729187570204,
+        "nmae_100y": 0.9757645196349775,
+        "drift_100y_pct": 34.0773581980817,
+        "tau_error_pct": 250.0,
+        "log_iso_ratio_mae": 0.08500406556426265,
+        "iso_dir_consistency": 1.0,
+        "picp_95": 16.145833333333332,
+        "pci_pct": null
+      },
+      {
+        "nmae_10y": 0.8068583645666617,
+        "nmae_100y": 0.8289727924124165,
+        "drift_100y_pct": 32.260841327247945,
+        "tau_error_pct": 250.0,
+        "log_iso_ratio_mae": 0.061573961916881914,
+        "iso_dir_consistency": 1.0,
+        "picp_95": 75.52083333333333,
+        "pci_pct": null
+      },
+      {
+        "nmae_10y": 0.844260362944885,
+        "nmae_100y": 0.8494792781728376,
+        "drift_100y_pct": 34.90725219148171,
+        "tau_error_pct": 250.0,
+        "log_iso_ratio_mae": 0.12432340483661963,
+        "iso_dir_consistency": 0.75,
+        "picp_95": 45.833333333333336,
+        "pci_pct": null
+      },
+      {
+        "nmae_10y": 0.8617199545645171,
+        "nmae_100y": 0.897131958959673,
+        "drift_100y_pct": 31.009367580831025,
+        "tau_error_pct": 250.0,
+        "log_iso_ratio_mae": 0.06864729969299455,
+        "iso_dir_consistency": 1.0,
+        "picp_95": 48.4375,
+        "pci_pct": null
+      },
+      {
+        "nmae_10y": 0.8123887499387755,
+        "nmae_100y": 0.7836468718124076,
+        "drift_100y_pct": 35.49563420408885,
+        "tau_error_pct": 250.0,
+        "log_iso_ratio_mae": 0.09679432440238289,
+        "iso_dir_consistency": 0.75,
+        "picp_95": 61.458333333333336,
+        "pci_pct": null
+      }
+    ],
+    "Transformer": [
+      {
+        "nmae_10y": 1.7906646298598126,
+        "nmae_100y": 1.0464061209517241,
+        "drift_100y_pct": 32.594321165794106,
+        "tau_error_pct": 250.0,
+        "log_iso_ratio_mae": 0.10213623275131223,
+        "iso_dir_consistency": 1.0,
+        "picp_95": 16.145833333333332,
+        "pci_pct": null
+      },
+      {
+        "nmae_10y": 0.6384480798417378,
+        "nmae_100y": 0.8058269250233541,
+        "drift_100y_pct": 45.26333030229612,
+        "tau_error_pct": 250.0,
+        "log_iso_ratio_mae": 0.09891390064539085,
+        "iso_dir_consistency": 1.0,
+        "picp_95": 71.875,
+        "pci_pct": null
+      },
+      {
+        "nmae_10y": 0.7595731110078446,
+        "nmae_100y": 0.827706677987603,
+        "drift_100y_pct": 39.06376949657399,
+        "tau_error_pct": 250.0,
+        "log_iso_ratio_mae": 0.150716536513393,
+        "iso_dir_consistency": 0.75,
+        "picp_95": 44.791666666666664,
+        "pci_pct": null
+      },
+      {
+        "nmae_10y": 0.8510735479876574,
+        "nmae_100y": 0.8984247923592642,
+        "drift_100y_pct": 32.242424419747465,
+        "tau_error_pct": 250.0,
+        "log_iso_ratio_mae": 0.11280150884795992,
+        "iso_dir_consistency": 1.0,
+        "picp_95": 55.208333333333336,
+        "pci_pct": null
+      },
+      {
+        "nmae_10y": 0.8175866834004375,
+        "nmae_100y": 0.741984262721326,
+        "drift_100y_pct": 28.450865024908097,
+        "tau_error_pct": 250.0,
+        "log_iso_ratio_mae": 0.11924199676417424,
+        "iso_dir_consistency": 0.75,
+        "picp_95": 59.895833333333336,
+        "pci_pct": null
+      }
+    ],
+    "FNO": [
+      {
+        "nmae_10y": 1.649200036208395,
+        "nmae_100y": 0.9509917913366269,
+        "drift_100y_pct": 38.472078922029816,
+        "tau_error_pct": 250.0,
+        "log_iso_ratio_mae": 0.11691687590924993,
+        "iso_dir_consistency": 1.0,
+        "picp_95": 17.1875,
+        "pci_pct": null
+      },
+      {
+        "nmae_10y": 0.7294264707583134,
+        "nmae_100y": 0.8135710374095314,
+        "drift_100y_pct": 41.30930001325246,
+        "tau_error_pct": 250.0,
+        "log_iso_ratio_mae": 0.08458675874998478,
+        "iso_dir_consistency": 1.0,
+        "picp_95": 72.91666666666667,
+        "pci_pct": null
+      },
+      {
+        "nmae_10y": 0.8905907576363173,
+        "nmae_100y": 0.8673876627771083,
+        "drift_100y_pct": 33.763592815970554,
+        "tau_error_pct": 250.0,
+        "log_iso_ratio_mae": 0.12234886187572724,
+        "iso_dir_consistency": 0.75,
+        "picp_95": 50.520833333333336,
+        "pci_pct": null
+      },
+      {
+        "nmae_10y": 0.9233826891964494,
+        "nmae_100y": 0.9062387497591612,
+        "drift_100y_pct": 22.956662991983606,
+        "tau_error_pct": 250.0,
+        "log_iso_ratio_mae": 0.06548740619143778,
+        "iso_dir_consistency": 1.0,
+        "picp_95": 51.041666666666664,
+        "pci_pct": null
+      },
+      {
+        "nmae_10y": 0.7967165606540899,
+        "nmae_100y": 0.7573965648061184,
+        "drift_100y_pct": 30.050334216216843,
+        "tau_error_pct": 250.0,
+        "log_iso_ratio_mae": 0.10459525130562308,
+        "iso_dir_consistency": 0.75,
+        "picp_95": 66.14583333333333,
+        "pci_pct": null
+      }
+    ],
+    "DeepONet": [
+      {
+        "nmae_10y": 1.5917069026294042,
+        "nmae_100y": 0.9399648282850296,
+        "drift_100y_pct": 41.913951481901854,
+        "tau_error_pct": 250.0,
+        "log_iso_ratio_mae": 0.13183652569761162,
+        "iso_dir_consistency": 1.0,
+        "picp_95": 16.145833333333332,
+        "pci_pct": null
+      },
+      {
+        "nmae_10y": 0.7945681162912847,
+        "nmae_100y": 0.8348981406546104,
+        "drift_100y_pct": 37.32677268272655,
+        "tau_error_pct": 250.0,
+        "log_iso_ratio_mae": 0.08024011179488777,
+        "iso_dir_consistency": 1.0,
+        "picp_95": 71.875,
+        "pci_pct": null
+      },
+      {
+        "nmae_10y": 0.7842593045257873,
+        "nmae_100y": 0.8357609807128927,
+        "drift_100y_pct": 35.97238335772074,
+        "tau_error_pct": 250.0,
+        "log_iso_ratio_mae": 0.1508263390099548,
+        "iso_dir_consistency": 0.75,
+        "picp_95": 44.270833333333336,
+        "pci_pct": null
+      },
+      {
+        "nmae_10y": 0.845136842614605,
+        "nmae_100y": 0.890866091369202,
+        "drift_100y_pct": 26.361725934619717,
+        "tau_error_pct": 250.0,
+        "log_iso_ratio_mae": 0.061088881878063606,
+        "iso_dir_consistency": 1.0,
+        "picp_95": 50.0,
+        "pci_pct": null
+      },
+      {
+        "nmae_10y": 0.7546054214906385,
+        "nmae_100y": 0.7718572312903401,
+        "drift_100y_pct": 40.439347748254306,
+        "tau_error_pct": 250.0,
+        "log_iso_ratio_mae": 0.12684554714691154,
+        "iso_dir_consistency": 0.75,
+        "picp_95": 66.14583333333333,
+        "pci_pct": null
+      }
+    ],
+    "KNO": [
+      {
+        "nmae_10y": 2.8757116900005926,
+        "nmae_100y": 1.1992262269258729,
+        "drift_100y_pct": 4.470416809660061,
+        "tau_error_pct": 92.15645445880904,
+        "log_iso_ratio_mae": 0.1538222524113142,
+        "iso_dir_consistency": 1.0,
+        "picp_95": 3.6458333333333335,
+        "pci_pct": null
+      },
+      {
+        "nmae_10y": 1.3792687028972341,
+        "nmae_100y": 0.9951267504985432,
+        "drift_100y_pct": 5.749765852120642,
+        "tau_error_pct": 94.83284422869241,
+        "log_iso_ratio_mae": 0.08746083419582262,
+        "iso_dir_consistency": 1.0,
+        "picp_95": 58.854166666666664,
+        "pci_pct": null
+      },
+      {
+        "nmae_10y": 1.4243666786452776,
+        "nmae_100y": 0.9610144432451063,
+        "drift_100y_pct": 13.141554227504761,
+        "tau_error_pct": 85.95416879248539,
+        "log_iso_ratio_mae": 0.1109785558473525,
+        "iso_dir_consistency": 1.0,
+        "picp_95": 37.5,
+        "pci_pct": null
+      },
+      {
+        "nmae_10y": 1.0167007293348902,
+        "nmae_100y": 0.9257799424988621,
+        "drift_100y_pct": 21.728371745188394,
+        "tau_error_pct": 96.41572832234255,
+        "log_iso_ratio_mae": 0.07835671993603444,
+        "iso_dir_consistency": 1.0,
+        "picp_95": 45.3125,
+        "pci_pct": null
+      },
+      {
+        "nmae_10y": 1.596895920759301,
+        "nmae_100y": 0.9911225469825234,
+        "drift_100y_pct": 1.8895358961482918,
+        "tau_error_pct": 90.23017979436598,
+        "log_iso_ratio_mae": 0.13525962406695524,
+        "iso_dir_consistency": 0.75,
+        "picp_95": 40.625,
+        "pci_pct": null
+      }
+    ],
+    "PINO": [
+      {
+        "nmae_10y": 2.3611924209638055,
+        "nmae_100y": 1.0690785448203857,
+        "drift_100y_pct": 18.64436744650621,
+        "tau_error_pct": 250.0,
+        "log_iso_ratio_mae": 0.04596143530762109,
+        "iso_dir_consistency": 1.0,
+        "picp_95": 16.145833333333332,
+        "pci_pct": null
+      },
+      {
+        "nmae_10y": 0.7903742437617285,
+        "nmae_100y": 0.8116829445562049,
+        "drift_100y_pct": 27.575584258442706,
+        "tau_error_pct": 250.0,
+        "log_iso_ratio_mae": 0.048204473197443254,
+        "iso_dir_consistency": 1.0,
+        "picp_95": 75.52083333333333,
+        "pci_pct": null
+      },
+      {
+        "nmae_10y": 1.0439399040768318,
+        "nmae_100y": 0.8857735955078669,
+        "drift_100y_pct": 19.65113800078674,
+        "tau_error_pct": 250.0,
+        "log_iso_ratio_mae": 0.0779727855984198,
+        "iso_dir_consistency": 1.0,
+        "picp_95": 58.333333333333336,
+        "pci_pct": null
+      },
+      {
+        "nmae_10y": 0.9953661570747396,
+        "nmae_100y": 0.919950515771284,
+        "drift_100y_pct": 12.335080051449246,
+        "tau_error_pct": 250.0,
+        "log_iso_ratio_mae": 0.059576843301373694,
+        "iso_dir_consistency": 1.0,
+        "picp_95": 55.208333333333336,
+        "pci_pct": null
+      },
+      {
+        "nmae_10y": 1.0277276285539105,
+        "nmae_100y": 0.7905499323311647,
+        "drift_100y_pct": 13.90580178463027,
+        "tau_error_pct": 250.0,
+        "log_iso_ratio_mae": 0.08011750942713947,
+        "iso_dir_consistency": 0.75,
+        "picp_95": 60.9375,
+        "pci_pct": null
+      }
+    ],
+    "Mechanistic FV": [
+      {
+        "nmae_10y": 0.9906255083318571,
+        "nmae_100y": 1.1151931904515127,
+        "drift_100y_pct": 7.37960370730408e-06,
+        "tau_error_pct": 45.56062103057199,
+        "log_iso_ratio_mae": 0.03677726685158822,
+        "iso_dir_consistency": 0.75,
+        "picp_95": 4.6875,
+        "pci_pct": 0.0
+      },
+      {
+        "nmae_10y": 0.32548517719850245,
+        "nmae_100y": 0.3474359603205532,
+        "drift_100y_pct": 3.7072610264825826e-06,
+        "tau_error_pct": 17.735422644860936,
+        "log_iso_ratio_mae": 0.02425322659824858,
+        "iso_dir_consistency": 1.0,
+        "picp_95": 54.6875,
+        "pci_pct": 0.0
+      },
+      {
+        "nmae_10y": 0.3780019401313231,
+        "nmae_100y": 0.4250252215303411,
+        "drift_100y_pct": 0.0,
+        "tau_error_pct": 126.08279725067007,
+        "log_iso_ratio_mae": 0.07189536654175532,
+        "iso_dir_consistency": 0.75,
+        "picp_95": 53.125,
+        "pci_pct": 0.0
+      },
+      {
+        "nmae_10y": 0.3591457938288998,
+        "nmae_100y": 0.2981624355580573,
+        "drift_100y_pct": 3.691691350103983e-06,
+        "tau_error_pct": 42.64692040845194,
+        "log_iso_ratio_mae": 0.045001634527153445,
+        "iso_dir_consistency": 1.0,
+        "picp_95": 81.25,
+        "pci_pct": 0.0
+      },
+      {
+        "nmae_10y": 0.35064726157994136,
+        "nmae_100y": 0.31495132967896566,
+        "drift_100y_pct": 3.7032646609696214e-06,
+        "tau_error_pct": 69.8243987280227,
+        "log_iso_ratio_mae": 0.06584217427853756,
+        "iso_dir_consistency": 0.75,
+        "picp_95": 55.729166666666664,
+        "pci_pct": 0.0
+      }
+    ],
+    "IodoMORPH": [
+      {
+        "nmae_10y": 3.2893389170305922,
+        "nmae_100y": 5.47803356427213,
+        "drift_100y_pct": 3.673974311659359e-06,
+        "tau_error_pct": 60.58743791218103,
+        "log_iso_ratio_mae": 0.22302390205482225,
+        "iso_dir_consistency": 1.0,
+        "picp_95": 12.5,
+        "pci_pct": 79.7277569770813
+      },
+      {
+        "nmae_10y": 1.1088969681701315,
+        "nmae_100y": 2.9098415869199226,
+        "drift_100y_pct": 7.420766084097962e-06,
+        "tau_error_pct": 81.16570887400569,
+        "log_iso_ratio_mae": 0.10037226646599406,
+        "iso_dir_consistency": 1.0,
+        "picp_95": 78.64583333333333,
+        "pci_pct": 83.52965712547302
+      },
+      {
+        "nmae_10y": 0.9139744694726281,
+        "nmae_100y": 2.1885665371726524,
+        "drift_100y_pct": 0.0,
+        "tau_error_pct": 45.10589416140652,
+        "log_iso_ratio_mae": 0.0673763993089459,
+        "iso_dir_consistency": 1.0,
+        "picp_95": 59.895833333333336,
+        "pci_pct": 79.22654151916504
+      },
+      {
+        "nmae_10y": 1.208767817909332,
+        "nmae_100y": 2.3929122257118194,
+        "drift_100y_pct": 0.0,
+        "tau_error_pct": 82.27158926294284,
+        "log_iso_ratio_mae": 0.2647312937263968,
+        "iso_dir_consistency": 1.0,
+        "picp_95": 47.395833333333336,
+        "pci_pct": 78.85470589001973
+      },
+      {
+        "nmae_10y": 1.2767156501612016,
+        "nmae_100y": 1.9924544425934536,
+        "drift_100y_pct": 0.0,
+        "tau_error_pct": 52.052715401498936,
+        "log_iso_ratio_mae": 0.27664819337128577,
+        "iso_dir_consistency": 0.75,
+        "picp_95": 64.0625,
+        "pci_pct": 75.20704865455627
+      }
+    ]
+  },
+  "elapsed_s": 561.2978931350003
+}

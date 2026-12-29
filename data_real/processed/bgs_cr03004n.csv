@@ -1,0 +1,1737 @@
+publication,ref_id,iodine_mg_kg,min_mg_kg,max_mg_kg,n_samples,year,location,country
+BGS_Ref_177,177,44.9,,,1.0,1999.0,Rokkasho/Aomori,Japan
+BGS_Ref_177,177,32.6,,,1.0,1999.0,Mito/Ibaraki,Japan
+BGS_Ref_177,177,2.08,,,1.0,1999.0,Nakakanbaragun/NiiJapan,Unknown
+BGS_Ref_177,177,1.32,,,1.0,1999.0,Kumagaya/SaitamaJapan,Unknown
+BGS_Ref_177,177,26.0,,,1.0,1999.0,Shiojiri/Nagano,Japan
+BGS_Ref_177,177,2.76,,,1.0,1999.0,Koriyama/FukushimJapan,Unknown
+BGS_Ref_177,177,1.64,,,1.0,1999.0,Oomagari/Akita,Japan
+BGS_Ref_177,177,11.8,,,1.0,1999.0,Takayama/Gifu,Japan
+BGS_Ref_177,177,1.93,,,1.0,1999.0,Mito/Ibaraki,Japan
+BGS_Ref_179,179,2.0,0.8,,1.0,1999.0,Waldhof,Germany
+BGS_Ref_179,179,2.0,1.0,,1.0,1999.0,Horgenzell,Germany
+BGS_Ref_179,179,0.4,,,1.0,1999.0,Tann,Germany
+BGS_Ref_179,179,4.0,1.0,,6.5,1999.0,Brotjacklriegel,Germany
+BGS_Ref_179,179,2.0,1.9,,1.9,1999.0,Wissingen,Germany
+BGS_Ref_179,179,2.0,2.6,,4.6,1999.0,Bad Mergentheim,Germany
+BGS_Ref_219,219,7.0,5.6,,30.0,1996.0,Precambrian,ShieldCanada
+BGS_Ref_259,259,9.2,5.4,,14.9,1994.0,Barton Pits,UK
+BGS_Ref_259,259,11.2,7.9,,17.5,1994.0,Five Barrows,northUK
+BGS_Ref_305,305,4.7,,,1.0,1984.0,?,Unknown
+BGS_Ref_305,305,3.7,,,1.0,1984.0,?,Unknown
+BGS_Ref_305,305,3.9,,,1.0,1984.0,?,Unknown
+BGS_Ref_305,305,5.5,,,1.0,1984.0,?,Unknown
+BGS_Ref_305,305,22.7,,,1.0,1984.0,?,Unknown
+BGS_Ref_305,305,2.8,,,1.0,1984.0,?,Unknown
+BGS_Ref_305,305,1.9,,,1.0,1984.0,?,Unknown
+BGS_Ref_453,453,3.0,3.18,,3.73,1989.0,North Derbyshire,UK
+BGS_Ref_453,453,2.48,,,1.0,1989.0,North Derbyshire,UK
+BGS_Ref_466,466,11.0,,,1.0,1976.0,Armenia (cited in,USSR
+BGS_Ref_466,466,3.6,,,1.0,1976.0,Armenia (cited in,USSR
+BGS_Ref_466,466,4.3,,,1.0,1976.0,Armenia (cited in,USSR
+BGS_Ref_466,466,3.5,,,1.0,1976.0,Armenia (cited in,USSR
+BGS_Ref_468,468,1.5,1.5,,3.9,1979.0,Shap (cited in,#529)UK
+BGS_Ref_469,469,11.36,,,1.0,1935.0,"Westphalia,",Germany
+BGS_Ref_469,469,3.2,,,1.0,1935.0,"Westphalia,",Germany
+BGS_Ref_469,469,2.0,1.95,,4.01,1935.0,"Westphalia,",Germany
+BGS_Ref_469,469,4.5,,,1.0,1935.0,"Westphalia,",HellwegGermany
+BGS_Ref_469,469,2.0,4.79,,7.78,1935.0,"Westphalia,",HeesenGermany
+BGS_Ref_469,469,4.9,,,1.0,1935.0,"Westphalia,",Germany
+BGS_Ref_469,469,4.615,4.555,4.675,2.0,1935.0,"Westphalia,",Germany
+BGS_Ref_469,469,2.0,3.52,,3.65,1935.0,"Westphalia,",HeggenGermany
+BGS_Ref_469,469,2.05,,,1.0,1935.0,"Westphalia,",Germany
+BGS_Ref_469,469,2.4,,,1.0,1935.0,"Westphalia,",WrexenGermany
+BGS_Ref_469,469,14.25,,,1.0,1935.0,"Westphalia,",LienenGermany
+BGS_Ref_469,469,2.0,3.11,,4.44,1935.0,"Westphalia,",BimbergGermany
+BGS_Ref_469,469,2.0,1.505,,1.79,1935.0,"Westphalia, Börste",Germany
+BGS_Ref_469,469,3.128,2.83,3.425,2.0,1935.0,"Westphalia,",Germany
+BGS_Ref_469,469,3.083,2.98,3.185,2.0,1935.0,"Westphalia, Geist",Germany
+BGS_Ref_469,469,8.725,5.5,12.88,8.0,1935.0,"Westphalia,",Germany
+BGS_Ref_469,469,6.0,1.73,,3.09,1935.0,"Westphalia, Deuz",Germany
+BGS_Ref_469,469,1.558,1.46,1.655,2.0,1935.0,"Westphalia, Lintel",Germany
+BGS_Ref_469,469,9.21,,,1.0,1935.0,"Westphalia,",Germany
+BGS_Ref_469,469,5.52,,,1.0,1935.0,"Westphalia,",Germany
+BGS_Ref_469,469,2.0,2.515,,2.57,1935.0,"Westphalia,",RüthenGermany
+BGS_Ref_469,469,1.88,,,1.0,1935.0,"Westphalia,",SprakelGermany
+BGS_Ref_469,469,8.575,,,1.0,1935.0,"Westphalia,",Germany
+BGS_Ref_469,469,7.12,,,1.0,1935.0,"Westphalia,",UentropGermany
+BGS_Ref_469,469,5.76,,,1.0,1935.0,"Westphalia, Olpe",Germany
+BGS_Ref_471,471,0.4,,,1.0,1930.0,"Nuremberg,",Germany
+BGS_Ref_471,471,4.0,8.5,,13.3,1930.0,Schleswig-HolstienGermany,Unknown
+BGS_Ref_471,471,1.3,,,1.0,1930.0,"Rostock, Polchow",Germany
+BGS_Ref_471,471,0.6,,,1.0,1930.0,"Rostock, Biestow",Germany
+BGS_Ref_471,471,3.5,,,1.0,1930.0,"Nuremberg, Gut",Germany
+BGS_Ref_482,482,1.212,,,1.0,1929.0,Fauerbach,Germany
+BGS_Ref_482,482,1.345,,,1.0,1929.0,Breungeshain,Germany
+BGS_Ref_482,482,8.344,,,1.0,1929.0,Daxweiler,Germany
+BGS_Ref_482,482,1.144,,,1.0,1929.0,Fauerbach,Germany
+BGS_Ref_482,482,4.981,3.904,5.924,5.0,1929.0,Hausen,Germany
+BGS_Ref_482,482,4.846,,,1.0,1929.0,Seibersbach,Germany
+BGS_Ref_482,482,3.231,,,1.0,1929.0,Hausen,Germany
+BGS_Ref_482,482,2.698,,,1.0,1929.0,Hausen,Germany
+BGS_Ref_482,482,1.481,,,1.0,1929.0,Fauerbach,Germany
+BGS_Ref_506,506,1.0,,,1.0,1924.0,Binn,Switzerland
+BGS_Ref_506,506,5.95,,,1.0,1924.0,Kinzigpasshöhe,Switzerland
+BGS_Ref_506,506,2.2,,,1.0,1924.0,Locality,unspecifiedSwitzerland
+BGS_Ref_506,506,6.4,,,1.0,1924.0,La Chaux-de-FondsSwitzerland,Unknown
+BGS_Ref_515,515,6.0,3.4,,5.6,1959.0,Coastal Valencia,Spain
+BGS_Ref_526,526,3.7,,,1.0,1970.0,Moldavia (cited in,USSR
+BGS_Ref_526,526,1.5,1.5,,3.2,1970.0,Moldavia (cited in,USSR
+BGS_Ref_526,526,0.85,,,1.0,1970.0,Moldavia (cited in,USSR
+BGS_Ref_529,529,16.5,,,44.0,1980.0,Coed-y-Brenin,UK
+BGS_Ref_529,529,2.0,,,1.0,1980.0,Toulouse,France
+BGS_Ref_177,177,8.3,,,2.0,1999.0,Imaichi/Tochigi,Japan
+BGS_Ref_177,177,47.9,,,3.0,1999.0,Imaichi/Tochigi,Japan
+BGS_Ref_177,177,1.46,,,1.0,1999.0,Gamougun/Shiga,Japan
+BGS_Ref_177,177,0.92,,,1.0,1999.0,Kashihara/Nara,Japan
+BGS_Ref_177,177,24.2,,,1.0,1999.0,Kimotukigun/KagoshJapan,Unknown
+BGS_Ref_177,177,33.0,,,1.0,1999.0,Kawasaki/KanagawaJapan,Unknown
+BGS_Ref_177,177,11.3,,,1.0,1999.0,Toyohashi/Aichi,Japan
+BGS_Ref_177,177,0.63,,,1.0,1999.0,Kumagaya/Saitama,Japan
+BGS_Ref_177,177,2.8,,,1.0,1999.0,Fukuyama/HiroshimJapan,Unknown
+BGS_Ref_179,179,2.0,2.7,,3.6,1999.0,Penzberg,Germany
+BGS_Ref_179,179,2.8,,,1.0,1999.0,Schauinsland,Germany
+BGS_Ref_179,179,2.0,3.1,,5.1,1999.0,Laichingen,Germany
+BGS_Ref_179,179,2.0,1.3,,1.8,1999.0,Tarmstedt,Germany
+BGS_Ref_179,179,4.0,2.0,,2.7,1999.0,Deuselbach,Germany
+BGS_Ref_179,179,2.0,0.9,,1.6,1999.0,Westerland/HumtrupGermany,Unknown
+BGS_Ref_259,259,3.2,1.2,,4.9,1994.0,Fyldon Common,UK
+BGS_Ref_259,259,8.6,2.9,13.8,1.0,1994.0,Great CoombesheadUK,Unknown
+BGS_Ref_259,259,4.4,2.2,,6.9,1994.0,Five Barrows south,UK
+BGS_Ref_305,305,0.32,,,1.0,1984.0,?,Unknown
+BGS_Ref_305,305,5.2,,,1.0,1984.0,?,Unknown
+BGS_Ref_305,305,4.6,,,1.0,1984.0,?,Unknown
+BGS_Ref_305,305,20.4,,,1.0,1984.0,?,Unknown
+BGS_Ref_305,305,1.1,,,1.0,1984.0,?,Unknown
+BGS_Ref_305,305,6.4,,,1.0,1984.0,?,Unknown
+BGS_Ref_453,453,6.58,2.58,9.54,11.0,1989.0,North Derbyshire,UK
+BGS_Ref_453,453,4.16,2.32,8.53,7.0,1989.0,North Derbyshire,UK
+BGS_Ref_453,453,2.42,1.88,3.04,5.0,1989.0,North Derbyshire,UK
+BGS_Ref_466,466,3.1,,,1.0,1976.0,Armenia (cited in,USSR
+BGS_Ref_466,466,3.9,,,1.0,1976.0,Armenia (cited in,USSR
+BGS_Ref_466,466,6.4,,,1.0,1976.0,Armenia (cited in,USSR
+BGS_Ref_466,466,2.6,,,1.0,1976.0,Armenia (cited in,USSR
+BGS_Ref_469,469,12.24,,,1.0,1935.0,"Westphalia,",Germany
+BGS_Ref_469,469,0.88,,,1.0,1935.0,"Westphalia, Iburg",Germany
+BGS_Ref_469,469,2.338,2.315,2.36,2.0,1935.0,"Westphalia,",Germany
+BGS_Ref_469,469,16.355,4.0,29.5,6.0,1935.0,"Westphalia,",Germany
+BGS_Ref_469,469,3.215,2.57,3.86,2.0,1935.0,"Westphalia,",Germany
+BGS_Ref_469,469,3.6,,,1.0,1935.0,"Westphalia,",HerfordGermany
+BGS_Ref_469,469,19.2,,,1.0,1935.0,"Westphalia,",Germany
+BGS_Ref_469,469,3.05,,,1.0,1935.0,"Westphalia, Siegen",Germany
+BGS_Ref_469,469,4.165,3.35,4.98,2.0,1935.0,"Westphalia, Hövel",Germany
+BGS_Ref_469,469,2.278,2.18,2.375,2.0,1935.0,"Westphalia,",Germany
+BGS_Ref_469,469,2.988,2.8,3.175,2.0,1935.0,"Westphalia, Wüllen",Germany
+BGS_Ref_469,469,3.5,,,1.0,1935.0,"Westphalia,",Germany
+BGS_Ref_469,469,3.61,3.31,3.91,2.0,1935.0,"Westphalia,",Germany
+BGS_Ref_469,469,3.885,3.69,4.08,2.0,1935.0,"Westphalia,",Germany
+BGS_Ref_469,469,4.785,4.03,5.54,2.0,1935.0,"Westphalia,",Germany
+BGS_Ref_469,469,10.45,,,1.0,1935.0,"Westphalia, Hagen",Germany
+BGS_Ref_469,469,5.93,,,1.0,1935.0,"Westphalia,",Germany
+BGS_Ref_469,469,3.548,3.225,3.87,2.0,1935.0,"Westphalia, Brakel",Germany
+BGS_Ref_469,469,4.8,,,1.0,1935.0,"Westphalia,",Germany
+BGS_Ref_469,469,3.85,,,1.0,1935.0,"Westphalia,",Germany
+BGS_Ref_469,469,4.475,4.39,4.56,2.0,1935.0,"Westphalia,",Germany
+BGS_Ref_469,469,2.6,2.15,3.05,2.0,1935.0,"Westphalia,",Germany
+BGS_Ref_469,469,8.525,7.696,9.09,2.0,1935.0,"Westphalia,",Germany
+BGS_Ref_469,469,6.4,,,1.0,1935.0,"Westphalia, Olpe",Germany
+BGS_Ref_469,469,3.75,3.54,3.96,2.0,1935.0,"Westphalia,",Germany
+BGS_Ref_469,469,3.76,2.43,5.98,6.0,1935.0,"Westphalia, Sprakel",Germany
+BGS_Ref_469,469,3.1,3.06,3.14,2.0,1935.0,"Westphalia,",Germany
+BGS_Ref_471,471,0.35,,,1.0,1930.0,"Nuremberg,",Germany
+BGS_Ref_471,471,0.81,0.76,0.86,2.0,1930.0,Zoppot,Germany
+BGS_Ref_471,471,1.7,,,1.0,1930.0,"Rostock, Polchow",Germany
+BGS_Ref_471,471,0.8,,,1.0,1930.0,"Rostock, Biestow",Germany
+BGS_Ref_482,482,2.491,2.289,2.693,4.0,1929.0,Försterei,ForstgartenGermany
+BGS_Ref_482,482,1.345,,,1.0,1929.0,Daxweiler,Germany
+BGS_Ref_482,482,1.539,,,1.0,1929.0,holzhausen bei,Germany
+BGS_Ref_482,482,0.807,0.807,0.807,2.0,1929.0,Fauerbach,Germany
+BGS_Ref_482,482,2.693,,,1.0,1929.0,Münster,Germany
+BGS_Ref_482,482,1.75,,,1.0,1929.0,Hausen,Germany
+BGS_Ref_482,482,2.424,,,1.0,1929.0,Hausen,Germany
+BGS_Ref_482,482,1.592,,,1.0,1929.0,Hausen,Germany
+BGS_Ref_506,506,1.32,,,1.0,1924.0,Eggishorn,Switzerland
+BGS_Ref_506,506,3.15,,,1.0,1924.0,Gaisspfad,Switzerland
+BGS_Ref_506,506,1.7,,,1.0,1924.0,Schächental,Switzerland
+BGS_Ref_506,506,1.57,,,1.0,1924.0,Berne,Switzerland
+BGS_Ref_515,515,8.2,4.8,12.45,1.0,1959.0,Valencia,Spain
+BGS_Ref_521,521,1.5899999999999999,0.82,2.36,1.0,1975.0,N. Tartar (cited in,USSR
+BGS_Ref_526,526,3.0,,,1.0,1970.0,Moldavia (cited in,USSR
+BGS_Ref_526,526,2.0,,,1.0,1970.0,Moldavia (cited in,USSR
+BGS_Ref_529,529,3.5,,,1.0,1980.0,"Arreau, S France",France
+BGS_Ref_529,529,1.5,,,1.0,1980.0,"Bosost, N Spain",Spain
+BGS_Ref_529,529,5.0,,,1.0,1980.0,"Solihull, central",UK
+BGS_Ref_529,529,4.0,,,1.0,1980.0,"Zarauz, NW Spain",Spain
+BGS_Ref_529,529,64.0,2.0,,51.0,1980.0,"Van, near LlanidloesUK",Unknown
+BGS_Ref_529,529,3.0,,,1.0,1980.0,"Selles, NE Spain",Spain
+BGS_Ref_529,529,80.0,2.5,,149.0,1980.0,"East of Glog Fach,",UK
+BGS_Ref_529,529,150.0,,,1.0,1980.0,"Roscoff, NW",FranceFrance
+BGS_Ref_537,537,16.0,2.8,,7.6,1976.0,Eastern Norway,Norway
+BGS_Ref_546,546,6.41,,,1.0,1941.0,South Carolina:,USA
+BGS_Ref_546,546,9.26,,,1.0,1941.0,South Carolina:,USA
+BGS_Ref_546,546,9.62,,,1.0,1941.0,South Carolina:,USA
+BGS_Ref_546,546,3.09,,,1.0,1941.0,South Carolina:,USA
+BGS_Ref_546,546,1.83,,,1.0,1941.0,South Carolina:,USA
+BGS_Ref_546,546,4.03,,,1.0,1941.0,South Carolina:,USA
+BGS_Ref_546,546,4.17,,,1.0,1941.0,South Carolina:,USA
+BGS_Ref_546,546,5.16,,,1.0,1941.0,South Carolina:,USA
+BGS_Ref_546,546,1.65,,,1.0,1941.0,South Carolina:,USA
+BGS_Ref_546,546,2.35,,,1.0,1941.0,South Carolina:,USA
+BGS_Ref_546,546,2.13,,,1.0,1941.0,South Carolina:,USA
+BGS_Ref_546,546,8.93,,,1.0,1941.0,South Carolina:,USA
+BGS_Ref_546,546,7.14,,,1.0,1941.0,South Carolina:,USA
+BGS_Ref_546,546,10.91,,,1.0,1941.0,South Carolina:,USA
+BGS_Ref_546,546,11.36,,,1.0,1941.0,South Carolina:,USA
+BGS_Ref_546,546,4.9,,,1.0,1941.0,South Carolina:,USA
+BGS_Ref_546,546,3.85,,,1.0,1941.0,South Carolina:,USA
+BGS_Ref_546,546,7.69,,,1.0,1941.0,South Carolina:,USA
+BGS_Ref_546,546,6.06,,,1.0,1941.0,South Carolina:,USA
+BGS_Ref_546,546,8.55,,,1.0,1941.0,South Carolina:,USA
+BGS_Ref_546,546,8.2,,,1.0,1941.0,South Carolina:,USA
+BGS_Ref_546,546,5.43,,,1.0,1941.0,South Carolina:,USA
+BGS_Ref_546,546,4.43,,,1.0,1941.0,South Carolina:,USA
+BGS_Ref_546,546,6.15,,,1.0,1941.0,South Carolina:,USA
+BGS_Ref_546,546,3.75,,,1.0,1941.0,South Carolina:,USA
+BGS_Ref_546,546,9.52,,,1.0,1941.0,South Carolina:,USA
+BGS_Ref_546,546,3.12,,,1.0,1941.0,South Carolina:,USA
+BGS_Ref_546,546,9.09,,,1.0,1941.0,South Carolina:,USA
+BGS_Ref_546,546,3.21,,,1.0,1941.0,South Carolina:,USA
+BGS_Ref_546,546,3.38,,,1.0,1941.0,South Carolina:,USA
+BGS_Ref_546,546,11.63,,,1.0,1941.0,South Carolina:,USA
+BGS_Ref_546,546,7.94,,,1.0,1941.0,South Carolina:,USA
+BGS_Ref_546,546,14.49,,,1.0,1941.0,South Carolina:,USA
+BGS_Ref_546,546,11.9,,,1.0,1941.0,South Carolina:,USA
+BGS_Ref_551,551,2.3,,,1.0,1951.0,New Jersey:,USA
+BGS_Ref_551,551,5.2,,,1.0,1951.0,New Jersey:,USA
+BGS_Ref_551,551,3.9,,,1.0,1951.0,New Jersey:,USA
+BGS_Ref_551,551,5.4,,,1.0,1951.0,New Jersey:,USA
+BGS_Ref_551,551,2.8,,,1.0,1951.0,New Jersey: Coastal,USA
+BGS_Ref_551,551,5.6,,,1.0,1951.0,New Jersey:,USA
+BGS_Ref_551,551,6.7,,,1.0,1951.0,New Jersey: Coastal,USA
+BGS_Ref_551,551,7.1,,,1.0,1951.0,New Jersey: Coastal,USA
+BGS_Ref_551,551,4.5,,,1.0,1951.0,New Jersey:,USA
+BGS_Ref_551,551,3.6,,,1.0,1951.0,New Jersey: Coastal,USA
+BGS_Ref_551,551,1.7,,,1.0,1951.0,New Jersey: Coastal,USA
+BGS_Ref_551,551,1.5,,,1.0,1951.0,New Jersey: Coastal,USA
+BGS_Ref_551,551,4.8,,,1.0,1951.0,New Jersey: Coastal,USA
+BGS_Ref_551,551,3.7,,,1.0,1951.0,New Jersey:,USA
+BGS_Ref_551,551,6.2,,,1.0,1951.0,New Jersey:,USA
+BGS_Ref_557,557,6.7,,,1.0,1969.0,Sverdlovsk (cited,in USSR
+BGS_Ref_557,557,2.6,,,1.0,1969.0,Sverdlovsk (cited,in USSR
+BGS_Ref_564,564,3.8,,,1.0,1970.0,Armenia (cited in,USSR
+BGS_Ref_565,565,5.18,,,1.0,1970.0,Central Yakutia,USSR
+BGS_Ref_565,565,2.43,,,1.0,1970.0,Central Yakutia,USSR
+BGS_Ref_565,565,0.73,,,1.0,1970.0,Central Yakutia,USSR
+BGS_Ref_570,570,0.4,0.4,,3.2,1969.0,Zeya-Bureya Plain,USSR
+BGS_Ref_573,573,20.85,,,1.0,1927.0,Franzensbad,Czechoslovakia
+BGS_Ref_573,573,16.83,,,1.0,1927.0,Normandy,France
+BGS_Ref_587,587,24.3,,,1.0,1973.0,"Arthur Rickwood,",UK
+BGS_Ref_587,587,4.8,,,1.0,1973.0,"Auchincruive, Ayr",UK
+BGS_Ref_587,587,2.8,,,1.0,1973.0,"Mossend, Ayr",UK
+BGS_Ref_587,587,11.6,,,1.0,1973.0,"High Mowthorpe,",UK
+BGS_Ref_587,587,10.1,,,1.0,1973.0,"Easthill, KincardineUK",Unknown
+BGS_Ref_587,587,2.8,,,1.0,1973.0,"Gleadthorpe,",UK
+BGS_Ref_587,587,2.7,,,1.0,1973.0,"Rosemaund,",UK
+BGS_Ref_587,587,9.7,,,1.0,1973.0,"Bridgets, HampshireUK",Unknown
+BGS_Ref_587,587,3.4,,,1.0,1973.0,"Fairfield, LancashireUK",Unknown
+BGS_Ref_587,587,7.5,,,1.0,1973.0,"Drayton,",UK
+BGS_Ref_587,587,5.5,,,1.0,1973.0,"Boxwood,",UK
+BGS_Ref_587,587,10.8,,,1.0,1973.0,"Liscombe, SomersetUK",Unknown
+BGS_Ref_590,590,132.0,0.5,,98.2,1979.0,Unknown,UK
+BGS_Ref_591,591,22.6,,,1.0,1981.0,SU 505828 (UK,GridUK
+BGS_Ref_591,591,1.5,,,1.0,1981.0,SU 813377 (UK,GridUK
+BGS_Ref_591,591,1.6,,,1.0,1981.0,SO 566477 (UK,GridUK
+BGS_Ref_591,591,5.1,,,1.0,1981.0,SK 333976 (UK,GridUK
+BGS_Ref_591,591,20.4,,,1.0,1981.0,NY 374039 (UK,UK
+BGS_Ref_591,591,11.6,,,1.0,1981.0,NY 294064 (UK,UK
+BGS_Ref_529,529,1.0,,,1.0,1980.0,N EnglandUK,Unknown
+BGS_Ref_529,529,1.0,,,1.0,1980.0,AndorraAndorra,Unknown
+BGS_Ref_529,529,1.0,,,1.0,1980.0,Spain Spain,Unknown
+BGS_Ref_529,529,1.0,,,1.0,1980.0,N UK,Unknown
+BGS_Ref_537,537,13.0,,5.4,16.6,1976.0,NorwayNorway,Unknown
+BGS_Ref_546,546,2.17,,,1.0,1941.0,Carolina: USA,Unknown
+BGS_Ref_546,546,5.17,,,1.0,1941.0,Carolina: USA,Unknown
+BGS_Ref_546,546,6.02,,,1.0,1941.0,Carolina: USA,Unknown
+BGS_Ref_546,546,6.06,,,1.0,1941.0,Carolina: USA,Unknown
+BGS_Ref_546,546,3.85,,,1.0,1941.0,Carolina: USA,Unknown
+BGS_Ref_546,546,7.78,,,1.0,1941.0,Carolina: USA,Unknown
+BGS_Ref_546,546,4.55,,,1.0,1941.0,Carolina: USA,Unknown
+BGS_Ref_546,546,4.63,,,1.0,1941.0,Carolina: USA,Unknown
+BGS_Ref_546,546,2.14,,,1.0,1941.0,Carolina: USA,Unknown
+BGS_Ref_546,546,1.5,,,1.0,1941.0,Carolina: USA,Unknown
+BGS_Ref_546,546,5.68,,,1.0,1941.0,Carolina: USA,Unknown
+BGS_Ref_546,546,2.38,,,1.0,1941.0,Carolina: USA,Unknown
+BGS_Ref_546,546,8.62,,,1.0,1941.0,Carolina: USA,Unknown
+BGS_Ref_546,546,14.29,,,1.0,1941.0,Carolina: USA,Unknown
+BGS_Ref_546,546,9.26,,,1.0,1941.0,Carolina: USA,Unknown
+BGS_Ref_546,546,40.0,,,1.0,1941.0,Carolina: USA,Unknown
+BGS_Ref_546,546,4.17,,,1.0,1941.0,Carolina: USA,Unknown
+BGS_Ref_546,546,8.13,,,1.0,1941.0,Carolina: USA,Unknown
+BGS_Ref_546,546,9.35,,,1.0,1941.0,Carolina: USA,Unknown
+BGS_Ref_546,546,4.95,,,1.0,1941.0,Carolina: USA,Unknown
+BGS_Ref_546,546,6.03,,,1.0,1941.0,Carolina: USA,Unknown
+BGS_Ref_546,546,2.19,,,1.0,1941.0,Carolina: USA,Unknown
+BGS_Ref_546,546,4.27,,,1.0,1941.0,Carolina: USA,Unknown
+BGS_Ref_546,546,6.99,,,1.0,1941.0,Carolina: USA,Unknown
+BGS_Ref_546,546,7.14,,,1.0,1941.0,Carolina: USA,Unknown
+BGS_Ref_546,546,9.17,,,1.0,1941.0,Carolina: USA,Unknown
+BGS_Ref_546,546,3.39,,,1.0,1941.0,Carolina: USA,Unknown
+BGS_Ref_546,546,8.06,,,1.0,1941.0,Carolina: USA,Unknown
+BGS_Ref_546,546,6.25,,,1.0,1941.0,Carolina: USA,Unknown
+BGS_Ref_546,546,10.4,,,1.0,1941.0,Carolina: USA,Unknown
+BGS_Ref_546,546,11.9,,,1.0,1941.0,Carolina: USA,Unknown
+BGS_Ref_546,546,13.51,,,1.0,1941.0,Carolina: USA,Unknown
+BGS_Ref_546,546,7.44,,,1.0,1941.0,Carolina: USA,Unknown
+BGS_Ref_546,546,9.57,,,1.0,1941.0,Carolina: USA,Unknown
+BGS_Ref_551,551,12.1,,,1.0,1951.0,USA,Unknown
+BGS_Ref_551,551,8.2,,,1.0,1951.0,USA,Unknown
+BGS_Ref_551,551,1.7,,,1.0,1951.0,USA,Unknown
+BGS_Ref_551,551,4.6,,,1.0,1951.0,USA,Unknown
+BGS_Ref_551,551,5.0,,,1.0,1951.0,USA,Unknown
+BGS_Ref_551,551,4.5,,,1.0,1951.0,USA,Unknown
+BGS_Ref_551,551,2.4,,,1.0,1951.0,USA,Unknown
+BGS_Ref_551,551,8.0,,,1.0,1951.0,US,Unknown
+BGS_Ref_551,551,4.7,,,1.0,1951.0,Coastal USA,Unknown
+BGS_Ref_551,551,3.1,,,1.0,1951.0,USA,Unknown
+BGS_Ref_551,551,2.2,,,1.0,1951.0,Coastal USA,Unknown
+BGS_Ref_551,551,4.0,,,1.0,1951.0,Coastal USA,Unknown
+BGS_Ref_551,551,10.1,,,1.0,1951.0,USA,Unknown
+BGS_Ref_551,551,4.9,,,1.0,1951.0,USA,Unknown
+BGS_Ref_551,551,1.2,,,1.0,1951.0,USA,Unknown
+BGS_Ref_551,551,1.6,,,1.0,1951.0,Coastal USA,Unknown
+BGS_Ref_557,557,2.8,,,1.0,1969.0,(cited in USSR,Unknown
+BGS_Ref_564,564,2.1,,,1.0,1970.0,(cited in USSR,Unknown
+BGS_Ref_565,565,2.16,,,1.0,1970.0,Yakutia USSR,Unknown
+BGS_Ref_565,565,1.83,,,1.0,1970.0,Yakutia USSR,Unknown
+BGS_Ref_565,565,1.32,,,1.0,1970.0,Yakutia USSR,Unknown
+BGS_Ref_565,565,3.15,,,1.0,1970.0,Yakutia USSR,Unknown
+BGS_Ref_573,573,17.563,,,1.0,1927.0,Poland,Unknown
+BGS_Ref_573,573,23.48,,,1.0,1927.0,area Italy,Unknown
+BGS_Ref_573,573,18.5,,18.2,19.27,1927.0,Trieste Italy,Unknown
+BGS_Ref_587,587,17.2,,,1.0,1973.0,Norfolk UK,Unknown
+BGS_Ref_587,587,13.3,,,1.0,1973.0,"Newton, UK",Unknown
+BGS_Ref_587,587,4.8,,,1.0,1973.0,Moray UK,Unknown
+BGS_Ref_587,587,36.9,,,1.0,1973.0,"Pitullie, UK",Unknown
+BGS_Ref_587,587,15.7,,,1.0,1973.0,UK,Unknown
+BGS_Ref_587,587,6.2,,,1.0,1973.0,UK,Unknown
+BGS_Ref_587,587,3.4,,,1.0,1973.0,Berkshire UK,Unknown
+BGS_Ref_587,587,2.7,,,1.0,1973.0,UK,Unknown
+BGS_Ref_587,587,27.6,,,1.0,1973.0,UK,Unknown
+BGS_Ref_587,587,21.1,,,1.0,1973.0,UK,Unknown
+BGS_Ref_587,587,12.2,,,1.0,1973.0,UK,Unknown
+BGS_Ref_588,588,2.2,,,1.0,1974.0,Berkshire UK,Unknown
+BGS_Ref_591,591,2.8,,,1.0,1981.0,(UK GridUK,Unknown
+BGS_Ref_591,591,0.5,,,1.0,1981.0,(UK GridUK,Unknown
+BGS_Ref_591,591,2.7,,,1.0,1981.0,(UK GridUK,Unknown
+BGS_Ref_591,591,11.8,,,1.0,1981.0,(UK GridUK,Unknown
+BGS_Ref_591,591,7.4,,,1.0,1981.0,(UK GridUK,Unknown
+BGS_Ref_591,591,15.8,,,1.0,1981.0,(UK UK,Unknown
+BGS_Ref_591,591,4.0,,,1.0,1981.0,(UK GridUK,Unknown
+BGS_Ref_591,591,2.1,,,1.0,1981.0,SP 964358 (UK,UK
+BGS_Ref_591,591,6.3,,,1.0,1981.0,SP 164553 (UK,UK
+BGS_Ref_591,591,2.5,,,1.0,1981.0,SK 593698 (UK,UK
+BGS_Ref_591,591,5.2,,,1.0,1981.0,SK 448301 (UK,GridUK
+BGS_Ref_591,591,5.6,,,1.0,1981.0,SU 822824 (UK,UK
+BGS_Ref_591,591,4.8,,,1.0,1981.0,SO 712183 (UK,GridUK
+BGS_Ref_591,591,12.3,,,1.0,1981.0,SS 883332 (UK,GridUK
+BGS_Ref_591,591,5.4,,,1.0,1981.0,SP 376095 (UK,GridUK
+BGS_Ref_591,591,12.2,,,1.0,1981.0,SN 277501 (UK,GridUK
+BGS_Ref_591,591,3.7,,,1.0,1981.0,SU 853443 (UK,GridUK
+BGS_Ref_591,591,8.7,,,1.0,1981.0,SE 218820 (UK,GridUK
+BGS_Ref_591,591,2.5,,,1.0,1981.0,SU 810830 (UK,GridUK
+BGS_Ref_591,591,19.5,,,1.0,1981.0,NY 294064 (UK,UK
+BGS_Ref_606,606,60.0,0.04,,6.6,1996.0,Angunawala,Sri Lanka
+BGS_Ref_694,694,92.0,0.12,,5.6,1987.0,Missouri,USA
+BGS_Ref_726,726,3.0,0.6,,1.5,1930.0,Otago: Wanaka,New Zealand
+BGS_Ref_762,762,23.0,0.16,,6.9,1984.0,"Kalinin, Vladimir",Russia
+BGS_Ref_918,918,36.0,,,1.0,1931.0,Savaii: Satupaitea,Pacific Islands
+BGS_Ref_918,918,7.2,,,1.0,1931.0,Savaii: Tuasivi,Pacific Islands
+BGS_Ref_918,918,3.8,,,1.0,1931.0,Blowening East,Australia
+BGS_Ref_918,918,0.7,,,1.0,1931.0,Bunbury,Australia
+BGS_Ref_918,918,2.4,,,1.0,1931.0,Freemantle,Australia
+BGS_Ref_918,918,4.1,,,1.0,1931.0,Upolu: Vailele,Pacific Islands
+BGS_Ref_918,918,5.3,,,1.0,1931.0,Kalgoorlie,Australia
+BGS_Ref_918,918,6.9,,,11.0,1931.0,Otago: Seacliff,New Zealand
+BGS_Ref_918,918,12.0,,,1.0,1931.0,Auckland Island,Pacific Islands
+BGS_Ref_918,918,10.3,,,1.0,1931.0,Campbell Islands,Pacific Islands
+BGS_Ref_918,918,25.2,,,1.0,1931.0,Goat Island,Pacific Islands
+BGS_Ref_918,918,35.1,,,1.0,1931.0,Savaii: Samatau,Pacific Islands
+BGS_Ref_918,918,2.4,,,1.0,1931.0,Otago: Waitai,New Zealand
+BGS_Ref_918,918,2.0,12.0,,14.4,1931.0,Antipodes Islands,Pacific Islands
+BGS_Ref_918,918,0.3,,,1.0,1931.0,Canterbury:,New Zealand
+BGS_Ref_930,930,0.4,,,1.0,1925.0,Auckland:,HerekinoNew Zealand
+BGS_Ref_930,930,0.8,,,1.0,1925.0,Auckland:,HikurangiNew Zealand
+BGS_Ref_930,930,0.4,,,1.0,1925.0,Auckland:,HukerenuiNew Zealand
+BGS_Ref_930,930,9.6,,,1.0,1925.0,Auckalnd: Kauri,New Zealand
+BGS_Ref_930,930,0.6,,,1.0,1925.0,Auckland:,New Zealand
+BGS_Ref_930,930,5.2,,,1.0,1925.0,Auckland:,New Zealand
+BGS_Ref_930,930,3.0,4.6,,6.2,1925.0,Auckland:,New Zealand
+BGS_Ref_930,930,3.0,1.0,,7.4,1925.0,Auckland:,HamiltonNew Zealand
+BGS_Ref_930,930,2.0,1.6,,2.0,1925.0,Auckland:,GisborneNew Zealand
+BGS_Ref_930,930,0.2,,,1.0,1925.0,Auckland:,DargavileNew Zealand
+BGS_Ref_930,930,2.3,,,1.0,1925.0,Auckland:,BelmontNew Zealand
+BGS_Ref_930,930,25.6,,,1.0,1925.0,Auckland: Auckland,New Zealand
+BGS_Ref_930,930,0.4,,,1.0,1925.0,Auckland:,New Zealand
+BGS_Ref_930,930,10.4,,,1.0,1925.0,Chatham Islands,Pacific Islands
+BGS_Ref_930,930,0.8,,,1.0,1925.0,Wellington:,New Zealand
+BGS_Ref_930,930,13.2,,,1.0,1925.0,Wellington:,New Zealand
+BGS_Ref_930,930,0.6,,,1.0,1925.0,Wellington:,New Zealand
+BGS_Ref_930,930,0.2,,,1.0,1925.0,Westland: Hokitika,New Zealand
+BGS_Ref_930,930,0.7,,,1.0,1925.0,Westland: Moana,New Zealand
+BGS_Ref_930,930,3.0,4.0,,18.0,1925.0,Otago: Dunedin,New Zealand
+BGS_Ref_930,930,17.0,1.2,,3.6,1925.0,Otago: Dunedin,New Zealand
+BGS_Ref_930,930,1.8,,,1.0,1925.0,Otago: Dunedin,New Zealand
+BGS_Ref_930,930,4.8,,,1.0,1925.0,Westland: Kumara,New Zealand
+BGS_Ref_930,930,0.1,,,1.0,1925.0,Otago: QueenstownNew,Zealand
+BGS_Ref_930,930,1.0,,,1.0,1925.0,Wellington:,FeildingNew Zealand
+BGS_Ref_930,930,0.4,,,1.0,1925.0,Wellington:,New Zealand
+BGS_Ref_930,930,7.8,,,1.0,1925.0,Wellington: Levin,New Zealand
+BGS_Ref_930,930,12.0,0.0,,1.0,1925.0,Wellington:,New Zealand
+BGS_Ref_930,930,0.6,,,1.0,1925.0,Southland: Stewart,New Zealand
+BGS_Ref_930,930,8.0,,,1.0,1925.0,Wellington:,OharuiNew Zealand
+BGS_Ref_930,930,0.4,,,1.0,1925.0,Wellington:,OharuiNew Zealand
+BGS_Ref_930,930,0.4,,,1.0,1925.0,Auckland:,DargavileNew Zealand
+BGS_Ref_930,930,22.4,,,1.0,1925.0,Auckland: Mercer,New Zealand
+BGS_Ref_930,930,2.4,,,1.0,1925.0,Otago: Oamaru,New Zealand
+BGS_Ref_930,930,0.2,,,1.0,1925.0,Otago: Matau,New Zealand
+BGS_Ref_930,930,0.6,,,1.0,1925.0,Otago: Maungatua,New Zealand
+BGS_Ref_930,930,2.0,1.4,,1.6,1925.0,Otago: Mosgiel,New Zealand
+BGS_Ref_930,930,0.6,,,1.0,1925.0,Otago: Mosgiel,New Zealand
+BGS_Ref_930,930,2.0,0.9,,1.0,1925.0,Otago: North,CluthaNew Zealand
+BGS_Ref_930,930,6.0,0.2,,2.4,1925.0,Otago: Oamaru,New Zealand
+BGS_Ref_930,930,3.4,,,1.0,1925.0,Otago: Oamaru,New Zealand
+BGS_Ref_930,930,0.6,,,1.0,1925.0,Otago: Omarama,New Zealand
+BGS_Ref_930,930,0.8,,,1.0,1925.0,Otago: Palmerston,New Zealand
+BGS_Ref_930,930,0.6,,,1.0,1925.0,Otago: Naseby,New Zealand
+BGS_Ref_930,930,4.6,,,1.0,1925.0,Wellington:,New Zealand
+BGS_Ref_930,930,2.0,1.4,,1.4,1925.0,Otago: Dunedin,New Zealand
+BGS_Ref_930,930,0.2,,,1.0,1925.0,Otago: Dunedin,New Zealand
+BGS_Ref_930,930,1.0,,,1.0,1925.0,Otago: Duntroon,New Zealand
+BGS_Ref_930,930,1.0,,,1.0,1925.0,Otago: Maheno,New Zealand
+BGS_Ref_930,930,0.4,,,1.0,1925.0,Otago: Lovell's,FlatNew Zealand
+BGS_Ref_930,930,1.5,,,1.0,1925.0,Otago: Kaitangata,New Zealand
+BGS_Ref_930,930,4.0,0.2,,0.4,1925.0,Otago: Kaitangata,New Zealand
+BGS_Ref_591,591,6.9,,,1.0,1981.0,(UK,UK
+BGS_Ref_591,591,12.7,,,1.0,1981.0,(UK,UK
+BGS_Ref_591,591,13.3,,,1.0,1981.0,(UK,UK
+BGS_Ref_591,591,4.4,,,1.0,1981.0,(UK GridUK,Unknown
+BGS_Ref_591,591,5.5,,,1.0,1981.0,(UK GridUK,Unknown
+BGS_Ref_591,591,4.9,,,1.0,1981.0,(UK GridUK,Unknown
+BGS_Ref_591,591,5.2,,,1.0,1981.0,(UK GridUK,Unknown
+BGS_Ref_591,591,13.3,,,1.0,1981.0,(UK GridUK,Unknown
+BGS_Ref_591,591,12.1,,,1.0,1981.0,(UK,UK
+BGS_Ref_591,591,4.7,,,1.0,1981.0,(UK GridUK,Unknown
+BGS_Ref_591,591,3.6,,,1.0,1981.0,(UK GridUK,Unknown
+BGS_Ref_591,591,1.2,,,1.0,1981.0,(UK GridUK,Unknown
+BGS_Ref_591,591,8.3,,,1.0,1981.0,(UK,UK
+BGS_Ref_606,606,9.4,,,32.0,1996.0,(Dry,Sri Lanka
+BGS_Ref_726,726,2.0,,0.2,1.5,1930.0,Makarora,New Zealand
+BGS_Ref_726,726,2.8,,,1.0,1930.0,Unknown,New Zealand
+BGS_Ref_918,918,9.1,,,1.0,1931.0,Islands,Pacific Islands
+BGS_Ref_918,918,2.4,,,1.0,1931.0,Unknown,Australia
+BGS_Ref_918,918,6.1,,,1.0,1931.0,Island,Pacific Islands
+BGS_Ref_918,918,9.6,,,1.0,1931.0,Unknown,Australia
+BGS_Ref_918,918,1.5,,,1.0,1931.0,Unknown,Australia
+BGS_Ref_918,918,0.8,,,1.0,1931.0,Unknown,Australia
+BGS_Ref_918,918,2.0,,9.0,19.8,1931.0,Stewart,New Zealand
+BGS_Ref_918,918,37.0,,,1.0,1931.0,Solomon,Pacific Islands
+BGS_Ref_918,918,8.0,,,1.0,1931.0,Unknown,New Zealand
+BGS_Ref_918,918,19.4,,,1.0,1931.0,Solomon,Pacific Islands
+BGS_Ref_918,918,19.8,,,1.0,1931.0,Island,Pacific Islands
+BGS_Ref_918,918,27.0,,,1.0,1931.0,Fagamalo,Pacific Islands
+BGS_Ref_918,918,72.0,,,1.0,1931.0,Sataua,Pacific Islands
+BGS_Ref_918,918,10.2,,,1.0,1931.0,Unknown,Pacific Islands
+BGS_Ref_918,918,9.8,,,1.0,1931.0,Oamaru,New Zealand
+BGS_Ref_930,930,0.4,,,1.0,1925.0,Kiripaka,New Zealand
+BGS_Ref_930,930,3.0,,1.6,2.0,1925.0,HikimutuNew,Zealand
+BGS_Ref_930,930,0.2,,,1.0,1925.0,Hikutaia,New Zealand
+BGS_Ref_930,930,0.4,,,1.0,1925.0,Kaeo,New Zealand
+BGS_Ref_930,930,0.2,,,1.0,1925.0,KohukohuNew,Zealand
+BGS_Ref_930,930,2.0,,,1.0,1925.0,Kopaki,New Zealand
+BGS_Ref_930,930,0.2,,,1.0,1925.0,Kaiataia,New Zealand
+BGS_Ref_930,930,0.1,,,1.0,1925.0,HamiltonNew,Zealand
+BGS_Ref_930,930,33.0,,,1.0,1925.0,Unknown,New Zealand
+BGS_Ref_930,930,0.4,,,1.0,1925.0,Frankton,New Zealand
+BGS_Ref_930,930,1.2,,,1.0,1925.0,Unknown,New Zealand
+BGS_Ref_930,930,1.0,,,1.0,1925.0,Awanui,New Zealand
+BGS_Ref_930,930,2.0,,3.4,6.2,1925.0,Auckland,New Zealand
+BGS_Ref_930,930,0.2,,,1.0,1925.0,FairbarnsNew,Zealand
+BGS_Ref_930,930,0.4,,,1.0,1925.0,Unknown,New Zealand
+BGS_Ref_930,930,2.4,,,1.0,1925.0,Unknown,New Zealand
+BGS_Ref_930,930,6.2,,,1.0,1925.0,Unknown,New Zealand
+BGS_Ref_930,930,0.4,,,1.0,1925.0,Hokitika,New Zealand
+BGS_Ref_930,930,11.0,,,1.0,1925.0,ShannonNew,Zealand
+BGS_Ref_930,930,1.0,,,1.0,1925.0,Unknown,New Zealand
+BGS_Ref_930,930,5.0,,0.8,2.2,1925.0,Dunedin,New Zealand
+BGS_Ref_930,930,1.6,,,1.0,1925.0,Dunedin,New Zealand
+BGS_Ref_930,930,1.4,,,1.0,1925.0,Dunedin,New Zealand
+BGS_Ref_930,930,3.0,,1.1,2.0,1925.0,Dunedin,New Zealand
+BGS_Ref_930,930,1.0,,,1.0,1925.0,Marton,New Zealand
+BGS_Ref_930,930,2.0,,0.8,1.0,1925.0,FeildingNew,Zealand
+BGS_Ref_930,930,0.6,,,1.0,1925.0,Foxton,New Zealand
+BGS_Ref_930,930,6.0,,13.0,18.2,1925.0,Levin,New Zealand
+BGS_Ref_930,930,1.2,,,1.0,1925.0,Lower,New Zealand
+BGS_Ref_930,930,0.6,,,1.0,1925.0,Unknown,New Zealand
+BGS_Ref_930,930,4.2,,,1.0,1925.0,Oharui,New Zealand
+BGS_Ref_930,930,2.6,,,1.0,1925.0,Oharui,New Zealand
+BGS_Ref_930,930,0.8,,,1.0,1925.0,PahiatuaNew,Zealand
+BGS_Ref_930,930,4.0,,0.6,8.2,1925.0,MakaraNew,Zealand
+BGS_Ref_930,930,0.1,,,1.0,1925.0,Manuherika,New Zealand
+BGS_Ref_930,930,0.1,,,1.0,1925.0,Matau,New Zealand
+BGS_Ref_930,930,4.0,,0.8,1.0,1925.0,Milton,New Zealand
+BGS_Ref_930,930,0.7,,,1.0,1925.0,Mosgiel,New Zealand
+BGS_Ref_930,930,1.2,,,1.0,1925.0,Dunedin,New Zealand
+BGS_Ref_930,930,2.0,,0.2,0.2,1925.0,Lake Hawea,New Zealand
+BGS_Ref_930,930,2.0,,0.4,1.0,1925.0,Oamaru,New Zealand
+BGS_Ref_930,930,0.2,,,1.0,1925.0,Omarama,New Zealand
+BGS_Ref_930,930,3.0,,0.2,0.6,1925.0,Outram,New Zealand
+BGS_Ref_930,930,11.0,,1.5,18.2,1925.0,Dunedin,New Zealand
+BGS_Ref_930,930,0.1,,,1.0,1925.0,Henley,New Zealand
+BGS_Ref_930,930,2.0,,0.8,1.0,1925.0,Dunedin,New Zealand
+BGS_Ref_930,930,2.6,,,1.0,1925.0,Dunedin,New Zealand
+BGS_Ref_930,930,2.0,,0.4,0.5,1925.0,Duntroon,New Zealand
+BGS_Ref_930,930,0.4,,,1.0,1925.0,Henley,New Zealand
+BGS_Ref_930,930,0.4,,,1.0,1925.0,Inch Clutha,New Zealand
+BGS_Ref_930,930,4.0,,0.4,1.0,1925.0,Kaitangata,New Zealand
+BGS_Ref_930,930,1.4,,,1.0,1925.0,Kakanui,New Zealand
+BGS_Ref_930,930,2.0,0.2,,0.8,1925.0,Otago: Kokonga,New Zealand
+BGS_Ref_930,930,2.0,4.5,,5.0,1925.0,Otago: Kurow,New Zealand
+BGS_Ref_930,930,0.1,,,2.0,1925.0,Otago: Duntroon,New Zealand
+BGS_Ref_930,930,2.0,,,1.0,1925.0,Wellington: Epuni,New Zealand
+BGS_Ref_930,930,2.0,,,1.0,1925.0,Nelson: Richmond,New Zealand
+BGS_Ref_930,930,0.4,,,1.0,1925.0,Nelson: Ngakawai,New Zealand
+BGS_Ref_930,930,1.0,,,1.0,1925.0,Nelson: Nelson,New Zealand
+BGS_Ref_930,930,1.0,,,1.0,1925.0,Nelson: Wakefield,New Zealand
+BGS_Ref_930,930,0.4,,,1.0,1925.0,Nelson: Westport,New Zealand
+BGS_Ref_930,930,0.3,,,1.0,1925.0,Nelson: Granity,New Zealand
+BGS_Ref_930,930,0.6,,,1.0,1925.0,Marlborough:,New Zealand
+BGS_Ref_930,930,0.2,,,1.0,1925.0,Marlborough:,New Zealand
+BGS_Ref_930,930,8.6,,,1.0,1925.0,Hawke's Bay:,New Zealand
+BGS_Ref_930,930,2.0,0.2,,0.4,1925.0,Otago: Berwick,New Zealand
+BGS_Ref_930,930,3.6,,,1.0,1925.0,Otago: Dunedin,New Zealand
+BGS_Ref_930,930,0.1,,,2.0,1925.0,Otago: Dunedin,New Zealand
+BGS_Ref_930,930,9.0,0.0,,0.4,1925.0,Otago: Cromwell,New Zealand
+BGS_Ref_930,930,2.0,0.2,,0.4,1925.0,Otago: Clyde,New Zealand
+BGS_Ref_930,930,0.1,,,1.0,1925.0,Otago: Chatto,CreekNew Zealand
+BGS_Ref_930,930,2.0,0.2,,0.4,1925.0,Otago: Beaumont,New Zealand
+BGS_Ref_930,930,7.0,0.0,,1.0,1925.0,Otago: Balclutha,New Zealand
+BGS_Ref_930,930,2.0,1.0,,1.0,1925.0,Otago: Balclutha,New Zealand
+BGS_Ref_930,930,9.0,0.0,,0.7,1925.0,Otago: Alexandra,New Zealand
+BGS_Ref_930,930,0.4,,,1.0,1925.0,Otago: Clyde,New Zealand
+BGS_Ref_930,930,2.0,0.6,,1.0,1925.0,Canterbury:,New Zealand
+BGS_Ref_930,930,2.0,1.6,,9.6,1925.0,Southland:,TaramoaNew Zealand
+BGS_Ref_930,930,0.1,,,2.0,1925.0,Southland:,TuatapereNew Zealand
+BGS_Ref_930,930,27.0,,,1.0,1925.0,Taranaki: Clifton,New Zealand
+BGS_Ref_930,930,1.6,,,1.0,1925.0,Hawke's Bay:,New Zealand
+BGS_Ref_930,930,0.5,,,1.0,1925.0,Canterbury:,KaiapoiNew Zealand
+BGS_Ref_930,930,4.8,,,1.0,1925.0,Taranaki: Opunake,New Zealand
+BGS_Ref_930,930,3.6,,,1.0,1925.0,Taranaki: Stratford,New Zealand
+BGS_Ref_930,930,1.6,,,1.0,1925.0,Wellington:,New Zealand
+BGS_Ref_930,930,0.4,,,1.0,1925.0,Canterbury:,TemukaNew Zealand
+BGS_Ref_930,930,0.4,,,1.0,1925.0,Hawke's Bay:,New Zealand
+BGS_Ref_930,930,2.0,2.4,,2.6,1925.0,Hawke's Bay:,New Zealand
+BGS_Ref_930,930,0.1,,,1.0,1925.0,Canterbury:,New Zealand
+BGS_Ref_930,930,0.4,,,1.0,1925.0,Canterbury:,TimaruNew Zealand
+BGS_Ref_930,930,0.5,,,1.0,1925.0,Canterbury: Te,New Zealand
+BGS_Ref_930,930,0.2,,,1.0,1925.0,Canterbury:,New Zealand
+BGS_Ref_930,930,0.1,,,1.0,1925.0,Canterbury:,RakaiaNew Zealand
+BGS_Ref_930,930,0.2,,,1.0,1925.0,Canterbury: Mona,New Zealand
+BGS_Ref_930,930,0.6,,,1.0,1925.0,Canterbury: Little,New Zealand
+BGS_Ref_930,930,1.2,,,1.0,1925.0,Hawke's Bay:,New Zealand
+BGS_Ref_930,930,1.0,,,1.0,1925.0,Auckland:,ThorntonNew Zealand
+BGS_Ref_930,930,0.6,,,1.0,1925.0,Auckland: Waihi,New Zealand
+BGS_Ref_930,930,1.4,,,1.0,1925.0,Auckland: Totara,New Zealand
+BGS_Ref_930,930,7.4,,,1.0,1925.0,Auckland: Titoki,New Zealand
+BGS_Ref_930,930,4.6,,,1.0,1925.0,Auckland:,WaitomoNew Zealand
+BGS_Ref_930,930,0.6,,,1.0,1925.0,Auckland:,ThamesNew Zealand
+BGS_Ref_930,930,0.8,,,1.0,1925.0,Auckland: Te,KuitiNew Zealand
+BGS_Ref_930,930,8.6,,,1.0,1925.0,Auckland: Te,New Zealand
+BGS_Ref_930,930,0.6,,,1.0,1925.0,Auckland:,ThorntonNew Zealand
+BGS_Ref_930,930,2.0,0.4,,1.0,1925.0,Otago: Palmerston,New Zealand
+BGS_Ref_930,930,4.0,1.3,,1.5,1925.0,Canterbury:,New Zealand
+BGS_Ref_930,930,0.4,,,1.0,1925.0,Canterbury: Cave,New Zealand
+BGS_Ref_930,930,0.4,,,1.0,1925.0,Canterbury: Barry's,New Zealand
+BGS_Ref_930,930,0.4,,,1.0,1925.0,Canterbury:,New Zealand
+BGS_Ref_930,930,0.6,,,1.0,1925.0,Canterbury:,AlburyNew Zealand
+BGS_Ref_930,930,2.0,0.6,,1.0,1925.0,Auckland:,New Zealand
+BGS_Ref_930,930,2.8,,,1.0,1925.0,Auckland:,WaitomoNew Zealand
+BGS_Ref_930,930,2.0,12.0,,13.4,1925.0,Southland: Stewart,New Zealand
+BGS_Ref_930,930,0.8,,,1.0,1925.0,Auckland: Taupo,New Zealand
+BGS_Ref_930,930,19.0,,,1.0,1925.0,Auckland: Peria,New Zealand
+BGS_Ref_930,930,1.0,,,1.0,1925.0,Auckland: Paeroa,New Zealand
+BGS_Ref_930,930,3.6,,,1.0,1925.0,Auckland: Orongo,New Zealand
+BGS_Ref_930,930,4.0,6.8,,56.0,1925.0,Auckland:,OnehungaNew Zealand
+BGS_Ref_930,930,0.6,,,1.0,1925.0,Auckland: Ngata,New Zealand
+BGS_Ref_930,930,1.2,,,1.0,1925.0,Auckland:,MongonuiNew Zealand
+BGS_Ref_930,930,0.4,,,1.0,1925.0,Auckland: Opua,New Zealand
+BGS_Ref_930,930,7.0,0.5,,1.7,1925.0,Canterbury:,New Zealand
+BGS_Ref_930,930,0.2,,,1.0,1925.0,Auckland:,TakahueNew Zealand
+BGS_Ref_930,930,0.4,,,1.0,1925.0,Auckland:,RuatahunaNew Zealand
+BGS_Ref_930,930,3.0,0.8,,1.6,1925.0,Auckland: Rotorua,New Zealand
+BGS_Ref_930,930,0.1,,,1.0,1925.0,Auckland: Rawene,New Zealand
+BGS_Ref_930,930,0.3,,,1.0,1925.0,Auckland:,PutrauruNew Zealand
+BGS_Ref_930,930,0.1,,,1.0,1925.0,Auckland:,PutrauruNew Zealand
+BGS_Ref_930,930,24.0,,,1.0,1925.0,Auckland:,PukehoeNew Zealand
+BGS_Ref_930,930,0.2,,,1.0,1925.0,Auckland:,RuatahunaNew Zealand
+BGS_Ref_930,930,2.0,0.2,,0.4,1925.0,Southland: Ryal,BushNew Zealand
+BGS_Ref_930,930,0.2,,,1.0,1925.0,Southland:,OtautauNew Zealand
+BGS_Ref_930,930,0.2,,,1.0,1925.0,Southland: Orawia,New Zealand
+BGS_Ref_930,930,2.0,0.4,,0.8,1925.0,Southland:,New Zealand
+BGS_Ref_930,930,2.2,,,1.0,1925.0,Southland:,New Zealand
+BGS_Ref_930,930,0.4,,,1.0,1925.0,Southland:,New Zealand
+BGS_Ref_930,930,1.4,,,1.0,1925.0,Southland: Bluff,New Zealand
+BGS_Ref_930,930,0.2,,,1.0,1925.0,Otago: SilverstreamNew,Zealand
+BGS_Ref_930,930,3.0,0.2,,0.4,1925.0,Otago: Stirling,New Zealand
+BGS_Ref_930,930,1.4,,,1.0,1925.0,Otago: Water Race,New Zealand
+BGS_Ref_930,930,4.2,,,1.0,1925.0,Southland: Bluff,New Zealand
+BGS_Ref_930,930,0.4,,,1.0,1925.0,Southland: Caroline,New Zealand
+BGS_Ref_930,930,2.0,1.0,,1.0,1925.0,Southland: Centre,New Zealand
+BGS_Ref_931,931,10.0,6.4,,12.0,1959.0,Russian Plain (cited,Russia
+BGS_Ref_931,931,2.5,0.56,,4.4,1959.0,Russian Plain (cited,Russia
+BGS_Ref_932,932,0.29,,,1.0,1930.0,Bad Hall,Austria
+BGS_Ref_933,933,0.65,0.65,,0.72,1926.0,Prague,Czechoslovakia
+BGS_Ref_933,933,0.11,0.11,,0.26,1926.0,Prague,Czechoslovakia
+BGS_Ref_933,933,1.2,1.2,,1.5,1926.0,Prague,Czechoslovakia
+BGS_Ref_934,934,0.7,,,1.0,1935.0,Jihlava,Czechoslovakia
+BGS_Ref_934,934,2.0,,,1.0,1935.0,Kolín,Czechoslovakia
+BGS_Ref_934,934,5.5,,,1.0,1935.0,Hulin,Czechoslovakia
+BGS_Ref_934,934,6.2,,,1.0,1935.0,Kostelec & Jicína,Czechoslovakia
+BGS_Ref_934,934,3.0,,,1.0,1935.0,Zvíkov,Czechoslovakia
+BGS_Ref_934,934,5.4,,,1.0,1935.0,Hulin,Czechoslovakia
+BGS_Ref_934,934,3.3,,,1.0,1935.0,Habartice,Czechoslovakia
+BGS_Ref_934,934,2.6,,,1.0,1935.0,Frysaldov,Czechoslovakia
+BGS_Ref_934,934,3.8,,,1.0,1935.0,Drevohostice,Czechoslovakia
+BGS_Ref_934,934,2.3,,,1.0,1935.0,Brtnice,Czechoslovakia
+BGS_Ref_934,934,6.1,,,1.0,1935.0,Breclav,Czechoslovakia
+BGS_Ref_934,934,4.2,,,1.0,1935.0,Radosovice,Czechoslovakia
+BGS_Ref_934,934,3.8,,,1.0,1935.0,Osícko,Czechoslovakia
+BGS_Ref_934,934,2.0,,,1.0,1935.0,Panská Lhota,Czechoslovakia
+BGS_Ref_934,934,2.7,,,1.0,1935.0,Peruc,Czechoslovakia
+BGS_Ref_934,934,3.9,,,1.0,1935.0,Podoly,Czechoslovakia
+BGS_Ref_934,934,0.9,,,1.0,1935.0,Mor. Trebová,Czechoslovakia
+BGS_Ref_934,934,1.6,,,1.0,1935.0,Zd'ár,Czechoslovakia
+BGS_Ref_934,934,2.0,,,1.0,1935.0,Zd'ár,Czechoslovakia
+BGS_Ref_934,934,2.0,3.0,,4.6,1935.0,Recice,Czechoslovakia
+BGS_Ref_934,934,2.6,,,1.0,1935.0,Siliac,Czechoslovakia
+BGS_Ref_934,934,6.5,,,1.0,1935.0,Tatranska Lesná,Czechoslovakia
+BGS_Ref_934,934,5.2,,,1.0,1935.0,Trenc Teplice,Czechoslovakia
+BGS_Ref_934,934,5.3,,,1.0,1935.0,Trnava,Czechoslovakia
+BGS_Ref_934,934,5.8,,,1.0,1935.0,N. Bydzov,Czechoslovakia
+BGS_Ref_935,935,1.7,,,1.0,1949.0,Slotava,Czechoslovakia
+BGS_Ref_935,935,4.1,,,1.0,1949.0,Hruby Jeseník,Czechoslovakia
+BGS_Ref_935,935,0.1,,,1.0,1949.0,Hruby Jeseník,Czechoslovakia
+BGS_Ref_935,935,4.8,,,1.0,1949.0,Jíkev,Czechoslovakia
+BGS_Ref_935,935,0.5,,,1.0,1949.0,Kostomlátky,Czechoslovakia
+BGS_Ref_935,935,3.4,,,1.0,1949.0,Kostomlátky,Czechoslovakia
+BGS_Ref_935,935,3.0,,,1.0,1949.0,Kostomlátky,Czechoslovakia
+BGS_Ref_935,935,2.0,1.2,,1.8,1949.0,Kostomlátky,Czechoslovakia
+BGS_Ref_935,935,0.1,,,1.0,1949.0,Kovanice,Czechoslovakia
+BGS_Ref_935,935,0.8,,,1.0,1949.0,Sovenice,Czechoslovakia
+BGS_Ref_935,935,16.0,1.4,,32.5,1949.0,Darkov,Czechoslovakia
+BGS_Ref_935,935,1.8,,,1.0,1949.0,Bobnice,Czechoslovakia
+BGS_Ref_935,935,0.5,,,1.0,1949.0,Budimerice,Czechoslovakia
+BGS_Ref_935,935,2.0,,,1.0,1949.0,Chleby,Czechoslovakia
+BGS_Ref_935,935,4.3,,,1.0,1949.0,Hruby Jeseník,Czechoslovakia
+BGS_Ref_935,935,0.5,,,1.0,1949.0,Horátev,Czechoslovakia
+BGS_Ref_935,935,1.1,,,1.0,1949.0,Doubrava,Czechoslovakia
+BGS_Ref_935,935,1.5,,,1.0,1949.0,Drahelice,Czechoslovakia
+BGS_Ref_935,935,1.6,,,1.0,1949.0,Drahelice,Czechoslovakia
+BGS_Ref_935,935,0.1,,,1.0,1949.0,Kovansko,Czechoslovakia
+BGS_Ref_935,935,2.4,,,1.0,1949.0,Sovenice,Czechoslovakia
+BGS_Ref_935,935,0.1,,,1.0,1949.0,Nymberg,Czechoslovakia
+BGS_Ref_935,935,4.3,,,1.0,1949.0,Nymberg,Czechoslovakia
+BGS_Ref_935,935,2.2,,,1.0,1949.0,Oskorínek,Czechoslovakia
+BGS_Ref_935,935,2.8,,,1.0,1949.0,Novy Dvur,Czechoslovakia
+BGS_Ref_935,935,4.2,,,1.0,1949.0,Novy Dvur,Czechoslovakia
+BGS_Ref_935,935,2.0,1.0,,1.5,1949.0,Studce,Czechoslovakia
+BGS_Ref_935,935,9.0,,,1.0,1949.0,Studecky,Czechoslovakia
+BGS_Ref_935,935,6.0,,,1.0,1949.0,Studecky,Czechoslovakia
+BGS_Ref_935,935,3.0,,,1.0,1949.0,Slotava,Czechoslovakia
+BGS_Ref_935,935,3.2,,,1.0,1949.0,Kovansko,Czechoslovakia
+BGS_Ref_935,935,2.4,,,1.0,1949.0,Kovansko,Czechoslovakia
+BGS_Ref_935,935,2.7,,,1.0,1949.0,Lány,Czechoslovakia
+BGS_Ref_935,935,0.7,,,1.0,1949.0,Mcely,Czechoslovakia
+BGS_Ref_935,935,2.1,,,1.0,1949.0,Mcely,Czechoslovakia
+BGS_Ref_935,935,5.8,,,1.0,1949.0,Mecír,Czechoslovakia
+BGS_Ref_935,935,2.2,,,1.0,1949.0,Mecír,Czechoslovakia
+BGS_Ref_935,935,3.0,,,1.0,1949.0,Mecír,Czechoslovakia
+BGS_Ref_935,935,3.8,,,1.0,1949.0,Novy Dvur,Czechoslovakia
+BGS_Ref_936,936,8.0,3.43,,8.08,1929.0,Derbyshire,UK
+BGS_Ref_937,937,0.46,,,1.0,1933.0,"Edale, Derbyshire",UK
+BGS_Ref_937,937,6.0,0.39,,5.79,1933.0,"Glossop, DerbyshireUK",Unknown
+BGS_Ref_937,937,3.53,,,1.0,1933.0,"Heage, Derbyshire",UK
+BGS_Ref_937,937,0.79,,,1.0,1933.0,"Hathersage,",UK
+BGS_Ref_937,937,3.06,,,1.0,1933.0,"Hartington,",UK
+BGS_Ref_937,937,0.43,,,1.0,1933.0,"Grange Mill,",UK
+BGS_Ref_937,937,6.4,,,1.0,1933.0,"Hopton, DerbyshireUK",Unknown
+BGS_Ref_937,937,1.4,,,1.0,1933.0,"Horsely Woodhouse,UK",Unknown
+BGS_Ref_937,937,1.5,,,1.0,1933.0,"Calver, Derbyshire",UK
+BGS_Ref_937,937,2.0,0.47,,2.24,1933.0,"Brock Gate,",UK
+BGS_Ref_937,937,0.06,,,1.0,1933.0,"Birchover,",UK
+BGS_Ref_937,937,2.0,12.36,,13.6,1933.0,"Ashwood Dale,",UK
+BGS_Ref_937,937,1.13,,,1.0,1933.0,"Alport, Derbyshire",UK
+BGS_Ref_937,937,3.6,,,1.0,1933.0,"Tideswell,",UK
+BGS_Ref_937,937,0.3,,,1.0,1933.0,"Whatstandwell,",UK
+BGS_Ref_937,937,1.33,,,1.0,1933.0,"Hope, Derbyshire",UK
+BGS_Ref_937,937,0.4,,,1.0,1933.0,"Taddington,",UK
+BGS_Ref_937,937,3.6,,,1.0,1933.0,"Shipley, DerbyshireUK",Unknown
+BGS_Ref_937,937,2.0,4.0,,24.1,1933.0,"Via Gellia,",UK
+BGS_Ref_937,937,0.9,,,1.0,1933.0,"Sheldon, DerbyshireUK",Unknown
+BGS_Ref_937,937,2.0,1.46,,11.8,1933.0,"Longcliffe,",UK
+BGS_Ref_937,937,1.46,,,1.0,1933.0,"Newton Grange,",UK
+BGS_Ref_938,938,3.218,2.2,4.235,2.0,1930.0,Tarascon,France
+BGS_Ref_938,938,4.95,,,1.0,1930.0,Nimes,France
+BGS_Ref_938,938,2.338,2.2,2.475,2.0,1930.0,Tarascon,France
+BGS_Ref_938,938,3.143,,,1.0,1930.0,Carcassonne,France
+BGS_Ref_940,940,5.39,,,1.0,1926.0,"Dietmannsried,",Germany
+BGS_Ref_940,940,6.0,2.28,,6.78,1926.0,"Eddelack, Holstein",Germany
+BGS_Ref_940,940,1.05,,,1.0,1926.0,"Passau, Bavaria",Germany
+BGS_Ref_940,940,0.1,,,1.0,1926.0,"Nuremberg,",BavariaGermany
+BGS_Ref_940,940,2.0,8.5,,9.33,1926.0,"Kaufbeuren,",BavariaGermany
+BGS_Ref_940,940,2.03,,,1.0,1926.0,"Ansbach, Bavaria",Germany
+BGS_Ref_940,940,6.02,,,1.0,1926.0,Bavaria,Germany
+BGS_Ref_940,940,2.75,,,1.0,1926.0,"Uffenheim,",BavariaGermany
+BGS_Ref_940,940,2.0,0.93,,1.59,1926.0,"Munich District,",Germany
+BGS_Ref_941,941,1.252,,,1.0,1927.0,Schwalbach,Germany
+BGS_Ref_941,941,1.4,,,1.0,1927.0,Mammolsheim,Germany
+BGS_Ref_942,942,0.84,,,1.0,1928.0,Köhlen,Germany
+BGS_Ref_942,942,2.0,,,1.0,1928.0,Ludwigshof bei,Germany
+BGS_Ref_942,942,0.19,,,1.0,1928.0,Marklissa,Germany
+BGS_Ref_942,942,1.46,,,1.0,1928.0,Minden,Germany
+BGS_Ref_942,942,2.0,,,1.0,1828.0,Norderney,Germany
+BGS_Ref_942,942,1.04,,,1.0,1928.0,Ottenstein,Germany
+BGS_Ref_942,942,0.67,,,1.0,1928.0,Tepliwoda,Germany
+BGS_Ref_942,942,1.04,,,1.0,1928.0,Torgau-Ost.,Germany
+BGS_Ref_942,942,0.92,,,1.0,1928.0,Köhlen,Germany
+BGS_Ref_942,942,0.76,,,1.0,1928.0,Neuwied,Germany
+BGS_Ref_942,942,4.0,,,1.0,1928.0,locality unspecifiedNew,Guinea
+BGS_Ref_942,942,1.96,,,1.0,1928.0,Alme,Germany
+BGS_Ref_942,942,2.0,3.6,,6.8,1928.0,Bederkesa,Germany
+BGS_Ref_942,942,0.44,,,1.0,1928.0,Berlin,Germany
+BGS_Ref_942,942,2.85,,,1.0,1928.0,Gross-Strelitz,Germany
+BGS_Ref_942,942,1.2,,,1.0,1928.0,Höchst,Germany
+BGS_Ref_942,942,7.8,,,1.0,1928.0,Grünfliess,Germany
+BGS_Ref_942,942,6.0,0.6,,1.52,1928.0,Hildesheim,Germany
+BGS_Ref_942,942,4.0,0.48,,2.8,1928.0,Hildesheim,Germany
+BGS_Ref_942,942,0.6,,,1.0,1928.0,Höchst,Germany
+BGS_Ref_942,942,5.0,,,1.0,1928.0,East Friesland,Germany
+BGS_Ref_942,942,27.5,27.5,,28.0,1928.0,Westrhauderfehn,Germany
+BGS_Ref_942,942,2.7,,,1.0,1928.0,Vegesack,Germany
+BGS_Ref_942,942,0.96,,,1.0,1928.0,Vegesack,Germany
+BGS_Ref_942,942,7.0,,,1.0,1928.0,Vechelde,Germany
+BGS_Ref_943,943,3.3,,,1.0,1929.0,Zoppot,Germany
+BGS_Ref_943,943,1.5,,,1.0,1929.0,Uffenheim,Germany
+BGS_Ref_943,943,28.3,,,1.0,1929.0,Schleswig,Germany
+BGS_Ref_943,943,4.0,2.3,,8.5,1929.0,Schleswig,Germany
+BGS_Ref_943,943,6.0,0.9,,1.2,1929.0,Oppau,Germany
+BGS_Ref_944,944,2.3,,,1.0,1930.0,Palatinate,Germany
+BGS_Ref_944,944,2.2,,,1.0,1930.0,Palatinate,Germany
+BGS_Ref_944,944,2.7,,,1.0,1930.0,Palatinate,Germany
+BGS_Ref_944,944,0.25,,,1.0,1930.0,Palatinate,Germany
+BGS_Ref_944,944,2.8,,,1.0,1930.0,Palatinate,Germany
+BGS_Ref_944,944,1.2,,,1.0,1930.0,Palatinate,Germany
+BGS_Ref_944,944,3.7,,,1.0,1930.0,Schleswig,Germany
+BGS_Ref_944,944,0.69,,,1.0,1930.0,Schleswig-HolstienGermany,Unknown
+BGS_Ref_944,944,1.5,,,1.0,1930.0,Palatinate,Germany
+BGS_Ref_944,944,0.75,,,1.0,1930.0,Palatinate,Germany
+BGS_Ref_944,944,1.05,,,1.0,1930.0,Palatinate,Germany
+BGS_Ref_944,944,0.2,,,1.0,1930.0,Palatinate,Germany
+BGS_Ref_944,944,1.74,,,1.0,1930.0,Palatinate,Germany
+BGS_Ref_944,944,0.92,,,1.0,1930.0,Palatinate,Germany
+BGS_Ref_944,944,3.6,,,1.0,1930.0,Palatinate,Germany
+BGS_Ref_944,944,7.3,,,1.0,1930.0,Palatinate,Germany
+BGS_Ref_944,944,2.5,,,1.0,1930.0,Palatinate,Germany
+BGS_Ref_945,945,1.435,0.675,2.194,2.0,1932.0,"Prussia, Berlin",Germany
+BGS_Ref_945,945,1.69,1.423,1.957,2.0,1932.0,"Prussia, Kiel",Germany
+BGS_Ref_945,945,1.489,1.275,1.702,2.0,1932.0,"Prussia, Cottbus",Germany
+BGS_Ref_945,945,0.766,0.11,1.421,2.0,1932.0,"Prussia,",KönigsbergGermany
+BGS_Ref_946,946,1.96,,,1.0,1935.0,Lower Franconia,Germany
+BGS_Ref_946,946,3.78,,,1.0,1935.0,"Lower Franconia,",Germany
+BGS_Ref_946,946,1.46,,,1.0,1935.0,"Middle Franconia,",Germany
+BGS_Ref_946,946,3.74,,,1.0,1935.0,"Middle Franconia,",Germany
+BGS_Ref_946,946,4.18,,,1.0,1935.0,"Middle Franconia,",Germany
+BGS_Ref_946,946,3.29,,,1.0,1935.0,"Upper Franconia,",Germany
+BGS_Ref_946,946,2.0,3.42,,3.52,1935.0,"Lower Franconia,",Germany
+BGS_Ref_946,946,0.97,,,1.0,1935.0,"Lower Franconia,",Germany
+BGS_Ref_946,946,4.78,,,1.0,1935.0,"Upper Bavaria,",Germany
+BGS_Ref_946,946,2.39,,,1.0,1935.0,"Upper Bavaria,",Germany
+BGS_Ref_946,946,5.34,,,1.0,1935.0,"Black Forest,",Germany
+BGS_Ref_946,946,1.96,,,1.0,1935.0,"Black Forest,",Germany
+BGS_Ref_946,946,4.0,1.69,,2.59,1935.0,"Lower Franconia,",Germany
+BGS_Ref_946,946,2.48,,,1.0,1935.0,"Lower Franconia,",Germany
+BGS_Ref_946,946,2.79,,,1.0,1935.0,"Lower Franconia,",Germany
+BGS_Ref_946,946,2.01,,,1.0,1935.0,"Black Forest,",Germany
+BGS_Ref_946,946,3.31,,,1.0,1935.0,"Swabia,",SigmarszellGermany
+BGS_Ref_946,946,3.7,,,1.0,1935.0,"Swabia, Krugzell",Germany
+BGS_Ref_946,946,1.42,,,1.0,1935.0,"Swabia, Legau",Germany
+BGS_Ref_946,946,3.32,,,1.0,1935.0,"Swabia,",Germany
+BGS_Ref_946,946,3.2,,,1.0,1935.0,"Swabia,",RöthenbachGermany
+BGS_Ref_946,946,10.39,,,1.0,1935.0,"Swabia,",SchwangauGermany
+BGS_Ref_946,946,1.41,,,1.0,1935.0,"Swabia,",SteinebachGermany
+BGS_Ref_946,946,2.96,,,1.0,1935.0,"Swabia,",NördlingenGermany
+BGS_Ref_946,946,2.77,,,1.0,1935.0,"Upper Franconia,",Germany
+BGS_Ref_946,946,7.0,1.72,,3.54,1935.0,"Upper Franconia,",Germany
+BGS_Ref_946,946,2.0,2.27,,2.63,1935.0,"Upper Franconia,",Germany
+BGS_Ref_946,946,5.0,1.56,,3.7,1935.0,"Upper Franconia,",Germany
+BGS_Ref_946,946,2.52,,,1.0,1935.0,"Swabia, Altusried",Germany
+BGS_Ref_946,946,1.55,,,1.0,1935.0,"Swabia,",EbratshofenGermany
+BGS_Ref_946,946,3.87,,,1.0,1935.0,"Swabia, Ellhofen",Germany
+BGS_Ref_946,946,8.0,1.8,,9.78,1935.0,"Upper Franconia,",Germany
+BGS_Ref_946,946,9.0,2.12,,4.53,1935.0,"Lower Bavaria,",StadlGermany
+BGS_Ref_946,946,0.63,,,1.0,1935.0,"Lower Bavaria,",Germany
+BGS_Ref_946,946,2.32,,,1.0,1935.0,"Lower Bavaria,",Germany
+BGS_Ref_946,946,4.56,,,1.0,1935.0,"Upper Bavaria,",Germany
+BGS_Ref_946,946,2.16,,,1.0,1935.0,"Lower Bavaria,",Germany
+BGS_Ref_946,946,1.57,,,1.0,1935.0,"Upper Bavaria,",Germany
+BGS_Ref_946,946,5.18,,,1.0,1935.0,"Upper Bavaria,",Germany
+BGS_Ref_946,946,1.26,,,1.0,1935.0,"Upper Bavaria,",Germany
+BGS_Ref_946,946,2.93,,,1.0,1935.0,"Lower Bavaria,",Germany
+BGS_Ref_946,946,2.44,,,1.0,1935.0,"Upper Franconia,",Germany
+BGS_Ref_946,946,2.0,5.81,,8.0,1935.0,"Lower Bavaria,",Germany
+BGS_Ref_946,946,0.86,,,1.0,1935.0,"Lower Bavaria,",Germany
+BGS_Ref_946,946,2.25,,,1.0,1935.0,"Lower Bavaria,",Germany
+BGS_Ref_946,946,3.0,2.07,,6.48,1935.0,"Lower Bavaria,",Germany
+BGS_Ref_946,946,2.88,,,1.0,1935.0,"Lower Bavaria,",Germany
+BGS_Ref_946,946,1.61,,,1.0,1935.0,"Lower Bavaria,",Germany
+BGS_Ref_946,946,2.59,,,1.0,1935.0,"Lower Bavaria,",Germany
+BGS_Ref_946,946,1.88,,,1.0,1935.0,"Lower Bavaria,",Germany
+BGS_Ref_946,946,2.54,,,1.0,1935.0,"Upper Bavaria,",Germany
+BGS_Ref_946,946,4.0,1.88,,4.57,1935.0,"Upper Bavaria,",Germany
+BGS_Ref_946,946,3.31,,,1.0,1935.0,"Upper Bavaria,",Germany
+BGS_Ref_946,946,1.75,,,1.0,1935.0,"Upper Bavaria,",Germany
+BGS_Ref_946,946,7.5,,,1.0,1935.0,"Upper Bavaria,",Germany
+BGS_Ref_946,946,2.0,2.99,,10.0,1935.0,"Upper Bavaria,",Germany
+BGS_Ref_946,946,2.47,,,1.0,1935.0,"Upper Bavaria,",Germany
+BGS_Ref_946,946,7.81,,,1.0,1935.0,"Upper Bavaria,",TölzGermany
+BGS_Ref_946,946,2.18,,,1.0,1935.0,"Upper Bavaria,",Germany
+BGS_Ref_946,946,3.0,,,1.0,1935.0,"Upper Bavaria,",Germany
+BGS_Ref_946,946,2.77,,,1.0,1935.0,"Upper Bavaria, Riet",Germany
+BGS_Ref_946,946,4.09,,,1.0,1935.0,"Upper Bavaria,",Germany
+BGS_Ref_946,946,5.43,,,1.0,1935.0,"Upper Bavaria,",Germany
+BGS_Ref_946,946,12.18,,,1.0,1935.0,"Upper Bavaria,",Germany
+BGS_Ref_946,946,2.72,,,1.0,1935.0,"Upper Bavaria,",Germany
+BGS_Ref_946,946,3.76,,,1.0,1935.0,"Upper Bavaria,",Germany
+BGS_Ref_946,946,3.48,,,1.0,1935.0,"Upper Bavaria,",Germany
+BGS_Ref_947,947,0.11,,,1.0,1936.0,"Silesia, Bad",ReinerzGermany
+BGS_Ref_947,947,7.254,3.252,11.667,8.0,1936.0,"Silesia, Bad",ReinerzGermany
+BGS_Ref_948,948,1.96,,,1.0,1949.0,Oberrimsingen,Germany
+BGS_Ref_948,948,2.95,,,1.0,1949.0,Niederrimsingen,Germany
+BGS_Ref_948,948,1.97,,,1.0,1949.0,Oberrimsingen,Germany
+BGS_Ref_948,948,3.43,,,1.0,1949.0,Oberrimsingen,Germany
+BGS_Ref_948,948,3.9,,,1.0,1949.0,Oberrimsingen,Germany
+BGS_Ref_948,948,4.72,,,1.0,1949.0,Oberrimsingen,Germany
+BGS_Ref_948,948,2.0,3.9,,3.9,1949.0,Oberrimsingen,Germany
+BGS_Ref_948,948,2.45,,,1.0,1949.0,Niederrimsingen,Germany
+BGS_Ref_948,948,1.97,,,1.0,1949.0,Niederrimsingen,Germany
+BGS_Ref_948,948,1.48,,,1.0,1949.0,Niederrimsingen,Germany
+BGS_Ref_945,945,4.148,,,1.0,1932.0,"Prussia,",Germany
+BGS_Ref_945,945,2.933,,,1.0,1932.0,"Prussia, Elemental",Germany
+BGS_Ref_945,945,7.536,,,1.0,1932.0,"Prussia, LaudenbachGermany",Unknown
+BGS_Ref_946,946,3.39,,,1.0,1935.0,"Middle Franconia,",Germany
+BGS_Ref_946,946,5.0,2.17,,3.55,1935.0,"Lower Franconia,",Germany
+BGS_Ref_946,946,3.62,,,1.0,1935.0,"Lower Franconia,",Germany
+BGS_Ref_946,946,1.77,,,1.0,1935.0,"Middle Franconia,",Germany
+BGS_Ref_946,946,5.96,,,1.0,1935.0,"Middle Franconia,",Germany
+BGS_Ref_946,946,2.0,6.19,,6.54,1935.0,"Middle Franconia,",Germany
+BGS_Ref_946,946,1.18,,,1.0,1935.0,"Upper Bavaria,",Germany
+BGS_Ref_946,946,2.38,,,1.0,1935.0,"Middle Franconia,",Germany
+BGS_Ref_946,946,4.34,,,1.0,1935.0,"Swabia, Weizenried",Germany
+BGS_Ref_946,946,1.71,,,1.0,1935.0,"Upper Franconia,",Germany
+BGS_Ref_946,946,2.44,,,1.0,1935.0,"Upper Bavaria,",Germany
+BGS_Ref_946,946,0.86,,,1.0,1935.0,"Black Forest,",Germany
+BGS_Ref_946,946,4.83,,,1.0,1935.0,"Lower Franconia,",Germany
+BGS_Ref_946,946,1.87,,,1.0,1935.0,"Lower Franconia,",Germany
+BGS_Ref_946,946,1.56,,,1.0,1935.0,"Lower Franconia,",Germany
+BGS_Ref_946,946,1.67,,,1.0,1935.0,"Lower Franconia,",Germany
+BGS_Ref_946,946,3.63,,,1.0,1935.0,"Swabia, RickenbachGermany",Unknown
+BGS_Ref_946,946,18.0,2.59,,8.5,1935.0,"Swabia, Kempten",Germany
+BGS_Ref_946,946,2.61,,,1.0,1935.0,"Swabia, Lautrach",Germany
+BGS_Ref_946,946,1.82,,,1.0,1935.0,"Swabia, Hangnach",Germany
+BGS_Ref_946,946,1.16,,,1.0,1935.0,"Swabia, Hangnach",Germany
+BGS_Ref_946,946,5.07,,,1.0,1935.0,"Swabia,",RöthenbachGermany
+BGS_Ref_946,946,6.12,,,1.0,1935.0,"Swabia, SigmarszellGermany",Unknown
+BGS_Ref_946,946,4.61,,,1.0,1935.0,"Upper Bavaria,",Germany
+BGS_Ref_946,946,2.89,,,1.0,1935.0,"Swabia, Altusried",Germany
+BGS_Ref_946,946,9.69,,,1.0,1935.0,"Upper Franconia,",Germany
+BGS_Ref_946,946,5.22,,,1.0,1935.0,"Upper Franconia,",Germany
+BGS_Ref_946,946,3.2,,,1.0,1935.0,"Swabia, Kalzhofen",Germany
+BGS_Ref_946,946,6.86,,,1.0,1935.0,"Upper Franconia,",Germany
+BGS_Ref_946,946,3.45,,,1.0,1935.0,"Swabia,",BuchenbergGermany
+BGS_Ref_946,946,1.9,,,1.0,1935.0,"Swabia,",Germany
+BGS_Ref_946,946,2.2,,,1.0,1935.0,"Swabia,",GundlfingenGermany
+BGS_Ref_946,946,1.35,,,1.0,1935.0,"Lower Bavaria,",Germany
+BGS_Ref_946,946,2.41,,,1.0,1935.0,"Lower Bavaria,",Germany
+BGS_Ref_946,946,1.43,,,1.0,1935.0,"Lower Bavaria,",Germany
+BGS_Ref_946,946,5.82,,,1.0,1935.0,"Lower Bavaria,",Germany
+BGS_Ref_946,946,2.82,,,1.0,1935.0,"Lower Bavaria,",Germany
+BGS_Ref_946,946,5.0,1.68,,4.56,1935.0,"Lower Bavaria,",Germany
+BGS_Ref_946,946,5.49,,,1.0,1935.0,"Upper Bavaria,",Germany
+BGS_Ref_946,946,2.1,,,1.0,1935.0,"Lower Bavaria,",Germany
+BGS_Ref_946,946,4.85,,,1.0,1935.0,"Lower Bavaria,",Germany
+BGS_Ref_946,946,5.93,,,1.0,1935.0,"Upper Bavaria,",Germany
+BGS_Ref_946,946,1.02,,,1.0,1935.0,"Lower Bavaria,",Germany
+BGS_Ref_946,946,7.0,2.98,,11.85,1935.0,"Lower Bavaria,",Germany
+BGS_Ref_946,946,1.65,,,1.0,1935.0,"Lower Bavaria,",Germany
+BGS_Ref_946,946,1.41,,,1.0,1935.0,"Lower Bavaria,",Germany
+BGS_Ref_946,946,1.54,,,1.0,1935.0,"Lower Bavaria,",Germany
+BGS_Ref_946,946,1.6,,,1.0,1935.0,"Upper Bavaria,",Germany
+BGS_Ref_946,946,5.36,,,1.0,1935.0,"Upper Bavaria,",Germany
+BGS_Ref_946,946,1.81,,,1.0,1935.0,"Upper Bavaria,",Germany
+BGS_Ref_946,946,4.45,,,1.0,1935.0,"Upper Bavaria,",Germany
+BGS_Ref_946,946,2.43,,,1.0,1935.0,"Upper Bavaria,",Germany
+BGS_Ref_946,946,3.8,,,1.0,1935.0,"Upper Bavaria,",Germany
+BGS_Ref_946,946,1.71,,,1.0,1935.0,"Upper Bavaria,",Germany
+BGS_Ref_946,946,6.97,,,1.0,1935.0,"Upper Bavaria,",Germany
+BGS_Ref_946,946,2.08,,,1.0,1935.0,"Upper Bavaria,",Germany
+BGS_Ref_946,946,3.19,,,1.0,1935.0,"Upper Bavaria,",Germany
+BGS_Ref_946,946,4.06,,,1.0,1935.0,"Upper Bavaria,",Germany
+BGS_Ref_946,946,3.64,,,1.0,1935.0,"Upper Bavaria,",Germany
+BGS_Ref_946,946,2.98,,,1.0,1935.0,"Upper Bavaria,",Germany
+BGS_Ref_946,946,1.12,,,1.0,1935.0,"Upper Bavaria,",Germany
+BGS_Ref_946,946,3.88,,,1.0,1935.0,"Upper Bavaria,",Germany
+BGS_Ref_946,946,2.82,,,1.0,1935.0,"Upper Bavaria,",Germany
+BGS_Ref_946,946,1.32,,,1.0,1935.0,"Upper Bavaria,",Germany
+BGS_Ref_947,947,0.344,,,1.0,1936.0,"Silesia, Bad",ReinerzGermany
+BGS_Ref_948,948,1.95,,,1.0,1949.0,Niederrimsingen,Germany
+BGS_Ref_948,948,1.46,,,1.0,1949.0,Niederrimsingen,Germany
+BGS_Ref_948,948,1.94,,,1.0,1949.0,Niederrimsingen,Germany
+BGS_Ref_948,948,2.68,,,1.0,1949.0,Oberrimsingen,Germany
+BGS_Ref_948,948,3.0,0.98,,2.21,1949.0,Niederrimsingen,Germany
+BGS_Ref_948,948,3.64,,,1.0,1949.0,Niederrimsingen,Germany
+BGS_Ref_948,948,1.22,,,1.0,1949.0,Niederrimsingen,Germany
+BGS_Ref_948,948,2.95,,,1.0,1949.0,Hausen,Germany
+BGS_Ref_948,948,1.96,,,1.0,1949.0,Niederrimsingen,Germany
+BGS_Ref_948,948,2.94,,,1.0,1949.0,Merdingen,Germany
+BGS_Ref_948,948,2.78,,,1.0,1949.0,Merdingen,Germany
+BGS_Ref_948,948,1.95,,,1.0,1949.0,Hausen,Germany
+BGS_Ref_948,948,2.2,,,1.0,1949.0,Grezhausen,Germany
+BGS_Ref_948,948,1.94,,,1.0,1949.0,Hausen,Germany
+BGS_Ref_948,948,2.96,,,1.0,1949.0,Hausen,Germany
+BGS_Ref_948,948,3.46,,,1.0,1949.0,Hausen,Germany
+BGS_Ref_948,948,2.0,3.44,,3.65,1949.0,Hausen,Germany
+BGS_Ref_948,948,1.96,,,1.0,1949.0,Grezhausen,Germany
+BGS_Ref_949,949,2.86,,,1.0,1932.0,Balmazújváros,Hungary
+BGS_Ref_949,949,1.904,,,1.0,1932.0,Békéscsada,Hungary
+BGS_Ref_949,949,0.438,,,1.0,1932.0,Ujfehértó,Hungary
+BGS_Ref_949,949,0.428,,,1.0,1932.0,Hortobágy,Hungary
+BGS_Ref_949,949,4.57,,,1.0,1932.0,Hajdunánás,Hungary
+BGS_Ref_950,950,2.6,,,1.0,1940.0,"Co. Tipperary,",Ireland
+BGS_Ref_950,950,1.6,,,1.0,1940.0,"Co. Tipperary,",Ireland
+BGS_Ref_950,950,1.7,,,1.0,1940.0,"Co. Tipperary,",Ireland
+BGS_Ref_950,950,7.2,,,1.0,1940.0,"Co. Tipperary,",Ireland
+BGS_Ref_950,950,3.7,,,1.0,1940.0,"Co. Tipperary,",Ireland
+BGS_Ref_950,950,2.6,,,1.0,1940.0,"Co. Tipperary,",EmlyIreland
+BGS_Ref_950,950,2.7,,,1.0,1940.0,"Co. Tipperary,",Ireland
+BGS_Ref_950,950,4.5,,,1.0,1940.0,"Co. Tipperary,",Ireland
+BGS_Ref_950,950,1.5,,,1.0,1940.0,"Co. Tipperary,",Ireland
+BGS_Ref_950,950,4.7,,,1.0,1940.0,"Co. Tipperary,",Ireland
+BGS_Ref_950,950,5.8,,,1.0,1940.0,"Co. Tipperary,",Ireland
+BGS_Ref_950,950,0.7,,,1.0,1940.0,"Co. Tipperary,",Ireland
+BGS_Ref_950,950,4.7,,,1.0,1940.0,"Co. Tipperary, New",Ireland
+BGS_Ref_950,950,6.5,,,1.0,1940.0,"Co. Tipperary,",Ireland
+BGS_Ref_950,950,3.5,,,1.0,1940.0,"Co. Tipperary,",Ireland
+BGS_Ref_950,950,1.9,,,1.0,1940.0,"Co. Tipperary,",Ireland
+BGS_Ref_950,950,1.2,,,1.0,1940.0,"Co. Tipperary,",Ireland
+BGS_Ref_950,950,44.1,,,1.0,1940.0,"Co. Galway, Barna",Ireland
+BGS_Ref_950,950,3.1,,,1.0,1940.0,"Co. Tipperary,",Ireland
+BGS_Ref_950,950,13.2,,,1.0,1940.0,"Co. Galway,",Ireland
+BGS_Ref_951,951,14.39,12.7,16.08,2.0,1945.0,"Co. Galway,",SpiddalIreland
+BGS_Ref_951,951,3.721,2.488,5.416,6.0,1945.0,"Co. Tipperary,",Ireland
+BGS_Ref_951,951,4.0,1.4,,4.05,1945.0,"Co. Tipperary,",Ireland
+BGS_Ref_952,952,2.0,31.0,,31.8,1930.0,Locality,unspecifiedNetherlands
+BGS_Ref_952,952,8.6,,,1.0,1930.0,South Holland,Netherlands
+BGS_Ref_953,953,3.0,32.6,,57.0,1932.0,Dollard District,Netherlands
+BGS_Ref_953,953,3.0,9.45,,14.4,1932.0,Warffum,Netherlands
+BGS_Ref_953,953,5.0,7.36,,60.6,1932.0,Slochteren,Netherlands
+BGS_Ref_953,953,11.0,2.84,,3.63,1932.0,Rhine-Maas Delta,Netherlands
+BGS_Ref_953,953,10.3,,,1.0,1932.0,Onderwierum,Netherlands
+BGS_Ref_953,953,6.0,1.16,,3.41,1932.0,Breda,Netherlands
+BGS_Ref_953,953,4.0,8.05,,16.9,1932.0,'t Zandt,Netherlands
+BGS_Ref_953,953,8.0,1.21,,4.62,1932.0,Meppel &,SteenwijkNetherlands
+BGS_Ref_953,953,4.0,8.6,,14.4,1932.0,Krimpenerwaard,Netherlands
+BGS_Ref_953,953,2.0,3.85,,4.61,1932.0,Krimpenerwaard,Netherlands
+BGS_Ref_953,953,18.5,,,1.0,1932.0,Julianapolder,Netherlands
+BGS_Ref_953,953,10.6,,,1.0,1932.0,Noordwolde,Netherlands
+BGS_Ref_953,953,13.2,,,1.0,1932.0,Gaaokemawier,Netherlands
+BGS_Ref_953,953,6.0,1.86,,5.28,1932.0,Zutphen,Netherlands
+BGS_Ref_953,953,11.3,,,1.0,1932.0,ZevenboerenpolderNetherlands,Unknown
+BGS_Ref_953,953,8.87,3.35,21.44,6.0,1932.0,Zeeland,Netherlands
+BGS_Ref_953,953,10.2,,,1.0,1932.0,Gaaokemawier,Netherlands
+BGS_Ref_954,954,11.9,,,1.0,1924.0,Effingen,Switzerland
+BGS_Ref_954,954,1.97,,,1.0,1924.0,Kaisten,Switzerland
+BGS_Ref_954,954,0.61,,,1.0,1924.0,HunZenschwil,Switzerland
+BGS_Ref_955,955,3.09,,,1.0,1930.0,"Latvia, Kemeri",USSR
+BGS_Ref_955,955,5.58,,,1.0,1930.0,"Latvia, Baldone",USSR
+BGS_Ref_955,955,5.06,,,1.0,1930.0,"Latvia, Kemeri",USSR
+BGS_Ref_955,955,28.0,,,1.0,1930.0,"Latvia, Liepãja",USSR
+BGS_Ref_955,955,6.5,6.5,,9.5,1930.0,"Latvia, Poguljanka",USSR
+BGS_Ref_956,956,3.38,,,1.0,1944.0,Bank of Lake,OrlovoUSSR
+BGS_Ref_956,956,1.32,,,1.0,1944.0,Bank of Lake,OrlovoUSSR
+BGS_Ref_956,956,4.44,,,1.0,1944.0,Bolshevo,USSR
+BGS_Ref_956,956,2.0,0.69,,2.2,1944.0,Moscow Province,USSR
+BGS_Ref_1011,1011,21.0,1.08,,4.8,1997.0,Austria,Austria
+BGS_Ref_1021,1021,51.0,0.2,,42.0,1940.0,Locality unspecifiedUSSR,Unknown
+BGS_Ref_1021,1021,2.5,0.56,,4.4,1940.0,Locality unspecifiedUSSR,Unknown
+BGS_Ref_1021,1021,12.0,0.2,,42.0,1940.0,Locality unspecifiedUSSR,Unknown
+BGS_Ref_1022,1022,19.8,,,1.0,1932.0,"Latvia, Kemeri",USSR
+BGS_Ref_1022,1022,0.492,,,1.0,1932.0,"Latvia, Ilgeziem",USSR
+BGS_Ref_1022,1022,0.52,,,1.0,1932.0,"Latvia, Riga Coast",USSR
+BGS_Ref_1023,1023,2.0,0.4,,4.5,1927.0,Punjab: Kasauli,India
+BGS_Ref_1023,1023,2.0,2.3,,4.5,1927.0,Madras: CoimbatoreIndia,Unknown
+BGS_Ref_1023,1023,2.5,,,1.0,1927.0,Madras: Madras,CityIndia
+BGS_Ref_1024,1024,18.689,,,1.0,1934.0,Palau Island,Pacific Islands
+BGS_Ref_1024,1024,1.384,,,1.0,1934.0,Tokyo,Japan
+BGS_Ref_1024,1024,3.549,,,1.0,1934.0,Koti,Japan
+BGS_Ref_1024,1024,2.838,0.638,5.038,2.0,1934.0,Osaka,Japan
+BGS_Ref_1024,1024,1.361,,,1.0,1934.0,Okayama,Japan
+BGS_Ref_1024,1024,1.328,,,1.0,1934.0,Okayama,Japan
+BGS_Ref_1024,1024,1.085,1.058,1.112,2.0,1934.0,Oita,Japan
+BGS_Ref_1024,1024,0.493,,,1.0,1934.0,Nara,Japan
+BGS_Ref_1024,1024,2.84,2.048,3.631,2.0,1934.0,Miyagi,Japan
+BGS_Ref_1024,1024,0.625,,,1.0,1934.0,Mie,Japan
+BGS_Ref_1024,1024,2.656,,,1.0,1934.0,Tokushima,Japan
+BGS_Ref_1024,1024,2.789,,,1.0,1934.0,Totiki,Japan
+BGS_Ref_1024,1024,0.807,,,1.0,1934.0,Yamaguti,Japan
+BGS_Ref_1024,1024,35.007,,,1.0,1934.0,Yamagata,Japan
+BGS_Ref_1024,1024,2.025,1.467,2.583,2.0,1934.0,Wakayama,Japan
+BGS_Ref_1024,1024,5.372,,,1.0,1934.0,Saga,Japan
+BGS_Ref_1024,1024,3.849,,,1.0,1934.0,Kanagawa,Japan
+BGS_Ref_1024,1024,5.259,,,1.0,1934.0,Tokushima,Japan
+BGS_Ref_1024,1024,3.161,,,1.0,1934.0,Tiba,Japan
+BGS_Ref_1024,1024,4.026,,,1.0,1934.0,Tiba,Japan
+BGS_Ref_1024,1024,3.388,,,1.0,1934.0,Tottori,Japan
+BGS_Ref_1024,1024,18.677,2.664,34.69,2.0,1934.0,Koti,Japan
+BGS_Ref_1024,1024,1.462,,,1.0,1934.0,Fukuoka,Japan
+BGS_Ref_1024,1024,30.81,,,1.0,1934.0,Ehime,Japan
+BGS_Ref_1024,1024,3.141,,,1.0,1934.0,Ehime,Japan
+BGS_Ref_1024,1024,1.871,,,1.0,1934.0,Ehime,Japan
+BGS_Ref_1024,1024,2.537,1.268,3.806,2.0,1934.0,Akita,Japan
+BGS_Ref_1024,1024,4.169,,,1.0,1934.0,Manchuria:,China
+BGS_Ref_1024,1024,18.5,,,1.0,1934.0,Formosa,China
+BGS_Ref_1024,1024,1.08,,,1.0,1934.0,Formosa,China
+BGS_Ref_1024,1024,2.008,,,1.0,1934.0,Gunba,Japan
+BGS_Ref_1024,1024,7.119,,,1.0,1934.0,Kanagawa,Japan
+BGS_Ref_1024,1024,1.49,1.308,1.672,2.0,1934.0,Isikawa,Japan
+BGS_Ref_1024,1024,3.601,,,1.0,1934.0,Ibaragi,Japan
+BGS_Ref_1024,1024,0.729,,,1.0,1934.0,Fukushima,Japan
+BGS_Ref_1024,1024,1.96,0.756,3.163,2.0,1934.0,Formosa,China
+BGS_Ref_1024,1024,2.147,,,1.0,1934.0,Gunba,Japan
+BGS_Ref_1024,1024,1.011,,,1.0,1934.0,Fukushima,Japan
+BGS_Ref_1024,1024,1.964,,,1.0,1934.0,Fukushima,Japan
+BGS_Ref_1024,1024,1.774,,,1.0,1934.0,Fukushima,Japan
+BGS_Ref_1025,1025,21.68,20.72,22.64,2.0,1937.0,Kagoshima:,Japan
+BGS_Ref_1025,1025,5.21,,,1.0,1937.0,Ehime,Japan
+BGS_Ref_1025,1025,15.33,,,1.0,1937.0,Kumamoto:,SashikiJapan
+BGS_Ref_1025,1025,16.2,,,1.0,1937.0,Kumamoto:,Japan
+BGS_Ref_1025,1025,9.3,,,1.0,1937.0,Kagoshima:,Japan
+BGS_Ref_1025,1025,29.645,21.23,38.06,2.0,1937.0,Kagoshima:,Japan
+BGS_Ref_1025,1025,12.84,,,1.0,1937.0,Kumamoto:,Japan
+BGS_Ref_1025,1025,23.51,,,1.0,1937.0,Miyazaki: Iwawaki,Japan
+BGS_Ref_1025,1025,27.01,,,1.0,1937.0,Kagoshima:,ChiranJapan
+BGS_Ref_1025,1025,10.67,,,1.0,1937.0,Kagoshima:,ChiranJapan
+BGS_Ref_1025,1025,10.98,,,1.0,1937.0,Hyogo,Japan
+BGS_Ref_1025,1025,22.7,,,1.0,1937.0,Hiroshima,Japan
+BGS_Ref_1025,1025,16.79,,,1.0,1937.0,Fukuoka,Japan
+BGS_Ref_1025,1025,68.74,,,1.0,1937.0,Kagoshima:,KanoyaJapan
+BGS_Ref_1025,1025,32.87,,,1.0,1937.0,Kagoshima:,KanoyaJapan
+BGS_Ref_1025,1025,3.01,,,1.0,1937.0,Yamaguchi:,SinobuJapan
+BGS_Ref_1025,1025,25.27,,,1.0,1937.0,Wakayama:,Japan
+BGS_Ref_1025,1025,5.16,,,1.0,1937.0,Wakayama: Fujita,Japan
+BGS_Ref_1025,1025,18.97,,,1.0,1937.0,Shizuoka: Mukasa,Japan
+BGS_Ref_1025,1025,24.04,,,1.0,1937.0,Kumamoto:,SashikiJapan
+BGS_Ref_1025,1025,11.22,,,1.0,1937.0,Ehime,Japan
+BGS_Ref_1025,1025,11.34,,,1.0,1937.0,Shimane:,KawamotoJapan
+BGS_Ref_1025,1025,2.33,,,1.0,1937.0,Shimane:,FukumitsuJapan
+BGS_Ref_1025,1025,8.26,,,1.0,1937.0,Saga: Onitsuka,Japan
+BGS_Ref_1025,1025,5.08,,,1.0,1937.0,Oita: Yokkaichi,Japan
+BGS_Ref_1025,1025,27.06,,,1.0,1937.0,Miyazaki:,TomitakaJapan
+BGS_Ref_1025,1025,6.75,,,1.0,1937.0,Shimane: Yoshida,Japan
+BGS_Ref_1026,1026,63.401,,,1.0,1935.0,Tottori,Japan
+BGS_Ref_1026,1026,2.303,0.955,4.669,3.0,1935.0,Okayama,Japan
+BGS_Ref_1026,1026,5.408,3.229,6.658,3.0,1935.0,Kyoto,Japan
+BGS_Ref_1026,1026,2.044,0.833,3.886,6.0,1935.0,Kurashiki,Japan
+BGS_Ref_1027,1027,3.0,,,1.0,1939.0,Manchuria:,China
+BGS_Ref_1027,1027,4.84,,,1.0,1939.0,Manchuria:,FakutingChina
+BGS_Ref_1027,1027,0.618,,,1.0,1939.0,Manchuria: Emu,China
+BGS_Ref_1027,1027,0.68,,,1.0,1939.0,Manchuria:,China
+BGS_Ref_1027,1027,0.671,,,1.0,1939.0,Manchuria:,China
+BGS_Ref_1027,1027,1.017,0.867,1.167,2.0,1939.0,Manchuria:,ChihfengChina
+BGS_Ref_1027,1027,1.26,,,1.0,1939.0,Manchuria:,China
+BGS_Ref_1027,1027,0.43,,,1.0,1939.0,Manchuria: Fuyu,China
+BGS_Ref_1027,1027,0.8,,,1.0,1939.0,Manchuria:,China
+BGS_Ref_1027,1027,1.32,,,1.0,1939.0,Manchuria:,China
+BGS_Ref_1027,1027,0.542,,,1.0,1939.0,Manchuria:,China
+BGS_Ref_1027,1027,1.538,,,1.0,1939.0,Manchuria:,China
+BGS_Ref_1027,1027,0.348,,,1.0,1939.0,Manchuria:,China
+BGS_Ref_1027,1027,9.395,,,1.0,1939.0,Hokkaido:,HokawazuJapan
+BGS_Ref_1027,1027,2.64,,,1.0,1939.0,Hopei: Luan-Hsien,China
+BGS_Ref_1027,1027,1.68,,,1.0,1939.0,Hopei: Huaijou,China
+BGS_Ref_1024,1024,2.0,,6.05,9.703,1980.0,1934 Okinawa,Japan
+BGS_Ref_1024,1024,3.0,,0.98,43.19,1980.0,1934 Okayama,Japan
+BGS_Ref_1024,1024,2.0,,1.246,7.634,1980.0,1934,Korea
+BGS_Ref_1024,1024,2.0,,0.807,4.955,1980.0,1934 Yamaguti,Japan
+BGS_Ref_1024,1024,2.0,,1.437,17.021,1980.0,1934 Tokyo,Japan
+BGS_Ref_1024,1024,2.0,,0.806,2.455,1980.0,1934 Sizouka,Japan
+BGS_Ref_1024,1024,2.0,,0.977,2.394,1980.0,1934 Fukuoka,Japan
+BGS_Ref_1024,1024,3.0,,1.843,6.202,1980.0,1934 Fukui,Japan
+BGS_Ref_1024,1024,2.0,,1.036,1.41,1980.0,1934 Ehime,Japan
+BGS_Ref_1024,1024,2.0,,1.274,1.416,1980.0,1934 Fukushima,Japan
+BGS_Ref_1024,1024,2.0,,3.216,4.419,1980.0,1934 Manchuria:,China
+BGS_Ref_1024,1024,2.0,,0.875,0.883,1980.0,1934 Kagawa,Japan
+BGS_Ref_1024,1024,2.0,10.297,,19.794,1980.0,1934 Ibaragi,Japan
+BGS_Ref_1024,1024,3.0,,1.289,3.352,1980.0,1934 Hiroshima,Japan
+BGS_Ref_1024,1024,2.0,,1.364,4.454,1980.0,1934 Gunba,Japan
+BGS_Ref_1024,1024,2.0,,1.659,2.186,1980.0,1934 Gifu,Japan
+BGS_Ref_1025,1025,2.0,,8.07,16.85,1980.0,1937 Kagoshima:,Japan
+BGS_Ref_1026,1026,3.0,,0.88,3.151,1980.0,1935 Okayama,Japan
+BGS_Ref_1026,1026,3.0,,2.957,9.385,1980.0,1935 Kyoto,Japan
+BGS_Ref_1026,1026,6.0,,1.297,2.924,1980.0,1935 Kurashiki,Japan
+BGS_Ref_1027,1027,2.0,,2.089,2.827,1980.0,1939 Manchuria:,Dairen China
+BGS_Ref_1027,1027,2.0,,0.784,1.317,1980.0,1939 Manchuria:,Fushun China
+BGS_Ref_1027,1027,5.77,,,1.0,1939.0,Fukuoka: Imatsuna,Japan
+BGS_Ref_1027,1027,2.333,,,1.0,1939.0,Hiroshima:,Japan
+BGS_Ref_1027,1027,2.329,,,1.0,1939.0,Kagawa: Takuma,Japan
+BGS_Ref_1027,1027,2.953,,,1.0,1939.0,Kumamoto:,YamagiJapan
+BGS_Ref_1027,1027,1.609,,,1.0,1939.0,Yamaguchi: Miya,Japan
+BGS_Ref_1027,1027,0.91,,,1.0,1939.0,Hopei: Chi-Hsien,China
+BGS_Ref_1027,1027,1.868,,,1.0,1939.0,Manchuria:,AnshanChina
+BGS_Ref_1027,1027,0.898,0.436,1.403,8.0,1939.0,Manchuria:,China
+BGS_Ref_1027,1027,1.238,,,1.0,1939.0,Manchuria:,China
+BGS_Ref_1027,1027,2.158,,,1.0,1939.0,Manchuria:,China
+BGS_Ref_1027,1027,4.275,,,1.0,1939.0,Manchuria:,AntungChina
+BGS_Ref_1027,1027,1.931,,,1.0,1939.0,Manchuria:,AnshanChina
+BGS_Ref_1027,1027,0.783,,,1.0,1939.0,Hopei: Tsunhua,China
+BGS_Ref_1027,1027,3.505,,,1.0,1939.0,Hopei: Shuni,China
+BGS_Ref_1027,1027,0.992,,,1.0,1939.0,Hopei: PengchiakouChina,Unknown
+BGS_Ref_1027,1027,0.494,0.465,0.522,2.0,1939.0,Manchuria:,LunghuaChina
+BGS_Ref_1027,1027,1.59,,,1.0,1939.0,Manchuria:,PanshihChina
+BGS_Ref_1027,1027,0.984,,,1.0,1939.0,Manchuria:,NingnienChina
+BGS_Ref_1027,1027,2.25,,,1.0,1939.0,Manchuria: Na-Ho,China
+BGS_Ref_1027,1027,1.578,,,1.0,1939.0,Manchuria:,MulengChina
+BGS_Ref_1027,1027,0.912,0.437,1.525,4.0,1939.0,Manchuria:,MukdenChina
+BGS_Ref_1027,1027,1.044,1.035,1.053,2.0,1939.0,Manchuria:,MukdenChina
+BGS_Ref_1027,1027,0.905,0.577,1.091,3.0,1939.0,Manchuria:,China
+BGS_Ref_1027,1027,1.245,,,1.0,1939.0,Manchuria: Chian,China
+BGS_Ref_1027,1027,1.525,,,1.0,1939.0,Manchuria:,KoshanChina
+BGS_Ref_1027,1027,2.037,1.782,2.291,2.0,1939.0,Manchuria:,China
+BGS_Ref_1027,1027,0.949,,,1.0,1939.0,Manchuria: Linhsi,China
+BGS_Ref_1027,1027,3.836,,,1.0,1939.0,Manchuria:,China
+BGS_Ref_1027,1027,0.971,0.931,1.011,2.0,1939.0,Manchuria:,China
+BGS_Ref_1027,1027,1.346,,,1.0,1939.0,Manchuria:,China
+BGS_Ref_1027,1027,5.0,0.669,,2.02,1939.0,Manchuria:,China
+BGS_Ref_1027,1027,1.549,1.353,1.745,2.0,1939.0,Manchuria:,China
+BGS_Ref_1027,1027,2.562,1.615,3.509,2.0,1939.0,Manchuria: Port,China
+BGS_Ref_1027,1027,1.51,,,1.0,1939.0,Manchuria:,China
+BGS_Ref_1027,1027,1.322,,,1.0,1939.0,Manchuria:,China
+BGS_Ref_1027,1027,1.874,,,1.0,1939.0,Manchuria:,China
+BGS_Ref_1027,1027,0.608,,,1.0,1939.0,Manchuria:,China
+BGS_Ref_1027,1027,0.846,,,1.0,1939.0,Manchuria:,China
+BGS_Ref_1027,1027,1.208,,,1.0,1939.0,Manchuria:,China
+BGS_Ref_1027,1027,1.41,,,1.0,1939.0,Manchuria:,China
+BGS_Ref_1027,1027,0.97,,,1.0,1939.0,Manchuria:,China
+BGS_Ref_1027,1027,0.769,0.512,1.025,2.0,1939.0,Manchuria: Siuyen,China
+BGS_Ref_1027,1027,4.0,0.774,,1.7,1939.0,Manchuria:,SuichungChina
+BGS_Ref_1027,1027,2.096,,,1.0,1939.0,Manchuria:,China
+BGS_Ref_1027,1027,1.156,,,1.0,1939.0,Manchuria:,China
+BGS_Ref_1027,1027,1.619,,,1.0,1939.0,Manchuria:,China
+BGS_Ref_1028,1028,2.0,1.4,,1.6,1954.0,Cape Province:,South Africa
+BGS_Ref_1029,1029,3.0,23.8,,31.0,1927.0,Madras: Nilgiri,HillsIndia
+BGS_Ref_1030,1030,5.0,,,1.0,1955.0,Matapa,Swaziland
+BGS_Ref_1030,1030,47.0,1.5,,7.5,1955.0,Cape Province,South Africa
+BGS_Ref_1030,1030,21.0,1.5,,7.5,1955.0,Transvaal: Pretoria,South Africa
+BGS_Ref_1030,1030,14.0,0.19,,3.67,1955.0,Cape Province,South Africa
+BGS_Ref_1030,1030,7.5,,,1.0,1955.0,Goedgegun,Swaziland
+BGS_Ref_1030,1030,3.0,,,1.0,1955.0,Matanga,SW Africa
+BGS_Ref_1030,1030,2.0,,,1.0,1955.0,Lisikili,SW Africa
+BGS_Ref_1030,1030,1.5,,,1.0,1955.0,Kanono,SW Africa
+BGS_Ref_1030,1030,3.0,,,1.0,1955.0,Linyanti,SW Africa
+BGS_Ref_1032,1032,2.0,2.3,,3.5,1951.0,Indiana,USA
+BGS_Ref_1033,1033,0.46,0.305,0.615,2.0,1951.0,Kentucky,USA
+BGS_Ref_1034,1034,6.0,3.45,,6.08,1951.0,Kentucky: Meade,USA
+BGS_Ref_1034,1034,9.0,1.59,,5.7,1951.0,Kentucky: Marshall,USA
+BGS_Ref_1034,1034,10.0,1.15,,4.25,1951.0,Kentucky: Madison,USA
+BGS_Ref_1034,1034,4.0,2.91,,3.8,1951.0,Kentucky: McLean,USA
+BGS_Ref_1034,1034,7.0,2.7,,4.98,1951.0,Kentucky: Lyon,USA
+BGS_Ref_1034,1034,6.0,4.36,,5.8,1951.0,Kentucky:,LivingstonUSA
+BGS_Ref_1034,1034,9.0,3.14,,8.25,1951.0,Kentucky: Mercer,USA
+BGS_Ref_1034,1034,6.0,1.5,,3.08,1951.0,Kentucky: Pike,USA
+BGS_Ref_1034,1034,7.0,3.16,,4.46,1951.0,Kentucky:,JessamineUSA
+BGS_Ref_1034,1034,2.23,,,1.0,1951.0,Kentucky: Leslie,USA
+BGS_Ref_1034,1034,5.0,2.07,,5.75,1951.0,Kentucky: Hickman,USA
+BGS_Ref_1034,1034,10.0,2.05,,4.5,1951.0,Kentucky:,WoodfordUSA
+BGS_Ref_1034,1034,6.0,3.1,,4.1,1951.0,Kentucky:,USA
+BGS_Ref_1034,1034,6.0,2.31,,3.75,1951.0,Kentucky: Union,USA
+BGS_Ref_1034,1034,2.0,6.3,,6.98,1951.0,Kentucky: Taylor,USA
+BGS_Ref_1034,1034,13.0,1.95,,6.0,1951.0,Kentucky: Shelby,USA
+BGS_Ref_1034,1034,2.0,3.75,,4.45,1951.0,Kentucky:,RobertsonUSA
+BGS_Ref_1034,1034,9.0,3.75,,4.95,1951.0,Kentucky: Ohio,USA
+BGS_Ref_1034,1034,10.0,3.92,,7.37,1951.0,Kentucky:,USA
+BGS_Ref_1034,1034,6.0,6.1,,8.88,1951.0,Kentucky: Todd,USA
+BGS_Ref_1034,1034,5.8,,,1.0,1951.0,Kentucky: Fayette,USA
+BGS_Ref_1034,1034,4.0,,,1.0,1951.0,Kentucky: Fayette,USA
+BGS_Ref_1034,1034,7.0,2.5,,6.03,1951.0,Kentucky: Ballard,USA
+BGS_Ref_1034,1034,10.0,2.67,,4.15,1951.0,Kentucky: Daviess,USA
+BGS_Ref_1034,1034,2.0,2.35,,3.65,1951.0,Kentucky: Carlisle,USA
+BGS_Ref_1034,1034,4.0,4.1,,4.76,1951.0,Kentucky: Butler,USA
+BGS_Ref_1027,1027,0.651,,,1.0,1939.0,Hopei: Malanyu,China
+BGS_Ref_1027,1027,0.765,,,1.0,1939.0,Hopei: Miyun,China
+BGS_Ref_1027,1027,3.205,,,1.0,1939.0,Kanagawa:,Japan
+BGS_Ref_1027,1027,1.543,,,1.0,1939.0,Tokyo: Simo-OchiaiJapan,Unknown
+BGS_Ref_1027,1027,0.818,,,1.0,1939.0,Hopei: Hsifengkou,China
+BGS_Ref_1027,1027,2.178,,,1.0,1939.0,Fukushima:,Japan
+BGS_Ref_1027,1027,2.076,,,1.0,1939.0,Manchuria:,China
+BGS_Ref_1027,1027,0.405,,,1.0,1939.0,Manchuria:,China
+BGS_Ref_1027,1027,0.69,,,1.0,1939.0,Manchuria:,China
+BGS_Ref_1027,1027,0.7,,,1.0,1939.0,Hopei: Malanchen,China
+BGS_Ref_1027,1027,1.025,,,1.0,1939.0,Manchuria:,China
+BGS_Ref_1027,1027,1.382,,,1.0,1939.0,Hopei: Wangtien,China
+BGS_Ref_1027,1027,3.27,,,1.0,1939.0,Hopei: Tang-Shan,China
+BGS_Ref_1027,1027,1.142,,,1.0,1939.0,Hopei: San-Ho,China
+BGS_Ref_1027,1027,1.657,,,1.0,1939.0,Manchuria:,China
+BGS_Ref_1027,1027,0.912,,,1.0,1939.0,Manchuria: Peipiao,China
+BGS_Ref_1027,1027,1.782,,,1.0,1939.0,Manchuria:,China
+BGS_Ref_1027,1027,0.538,,,1.0,1939.0,Manchuria:,China
+BGS_Ref_1027,1027,1.27,,,1.0,1939.0,Manchuria:,China
+BGS_Ref_1027,1027,2.0,0.417,,1.529,1939.0,Manchuria:,MukdenChina
+BGS_Ref_1027,1027,3.0,1.053,,2.44,1939.0,Manchuria:,MukdenChina
+BGS_Ref_1027,1027,1.542,,,1.0,1939.0,Manchuria: Mishan,China
+BGS_Ref_1027,1027,1.715,,,1.0,1939.0,Manchuria:,China
+BGS_Ref_1027,1027,2.0,1.148,,2.017,1939.0,Manchuria:,KaiyuanChina
+BGS_Ref_1027,1027,2.24,,,1.0,1939.0,Manchuria:,China
+BGS_Ref_1027,1027,1.288,,,1.0,1939.0,Manchuria:,China
+BGS_Ref_1027,1027,1.275,,,1.0,1939.0,Manchuria:,LungkuaChina
+BGS_Ref_1027,1027,1.78,,,1.0,1939.0,Manchuria:,China
+BGS_Ref_1027,1027,1.453,,,1.0,1939.0,Manchuria: Nungan,China
+BGS_Ref_1027,1027,2.0,0.472,,0.568,1939.0,Manchuria:,China
+BGS_Ref_1027,1027,1.181,,,1.0,1939.0,Manchuria: Tumen,China
+BGS_Ref_1027,1027,1.486,,,1.0,1939.0,Manchuria:,TungpeiChina
+BGS_Ref_1027,1027,0.563,,,1.0,1939.0,Manchuria:,TunghuaChina
+BGS_Ref_1027,1027,1.025,,,1.0,1939.0,Manchuria:,Yeh-HoChina
+BGS_Ref_1027,1027,1.862,,,1.0,1939.0,Manchuria:,KaitungChina
+BGS_Ref_1027,1027,1.758,,,1.0,1939.0,Manchuria: I-Hsien,China
+BGS_Ref_1027,1027,1.315,,,1.0,1939.0,Manchuria: Tunhua,China
+BGS_Ref_1027,1027,2.622,,,1.0,1939.0,Manchuria: Taonan,China
+BGS_Ref_1027,1027,1.513,,,1.0,1939.0,Manchuria: Solun,China
+BGS_Ref_1027,1027,0.4,,,1.0,1939.0,Manchuria:,China
+BGS_Ref_1027,1027,0.865,,,1.0,1939.0,Manchuria:,China
+BGS_Ref_1027,1027,2.22,,,1.0,1939.0,Manchuria: Taian,China
+BGS_Ref_1027,1027,0.495,,,1.0,1939.0,Manchuria:,SuichungChina
+BGS_Ref_1030,1030,4.9,,,1.0,1955.0,Mahlangatsha,Swaziland
+BGS_Ref_1030,1030,8.7,,,1.0,1955.0,Matapa,Swaziland
+BGS_Ref_1030,1030,2.2,,,1.0,1955.0,Imbuluzi,Swaziland
+BGS_Ref_1030,1030,5.4,,,1.0,1955.0,Goedgegun,Swaziland
+BGS_Ref_1030,1030,1.1,,,1.0,1955.0,Mahachana,SW Africa
+BGS_Ref_1030,1030,2.0,,4.0,4.0,1955.0,Linyanti,SW Africa
+BGS_Ref_1030,1030,2.4,,,1.0,1955.0,Imbuluzi,Swaziland
+BGS_Ref_1031,1031,2.8,,2.8,7.0,1945.0,Indiana,USA
+BGS_Ref_1033,1033,0.767,,,1.0,1951.0,Kentucky,USA
+BGS_Ref_1034,1034,5.0,4.18,,5.78,1951.0,Kentucky:,USA
+BGS_Ref_1034,1034,2.0,1.87,,2.42,1951.0,Kentucky: Martin,USA
+BGS_Ref_1034,1034,1.58,,,1.0,1951.0,Kentucky: Magoffin,USA
+BGS_Ref_1034,1034,3.0,,3.0,5.8,1951.0,Kentucky: Larue,USA
+BGS_Ref_1034,1034,0.81,,,1.0,1951.0,Kentucky:,USA
+BGS_Ref_1034,1034,9.0,,3.6,16.95,1951.0,Kentucky: Logan,USA
+BGS_Ref_1034,1034,2.0,5.45,,5.62,1951.0,Kentucky: Lincoln,USA
+BGS_Ref_1034,1034,3.0,,1.4,2.53,1951.0,Kentucky: LawrenceUSA,Unknown
+BGS_Ref_1034,1034,11.0,1.15,,4.29,1951.0,Kentucky: Kenton,USA
+BGS_Ref_1034,1034,7.0,3.61,,4.41,1951.0,Kentucky: Hopkins,USA
+BGS_Ref_1034,1034,8.0,4.85,,11.85,1951.0,Kentucky: Spencer,USA
+BGS_Ref_1034,1034,14.0,3.65,,7.29,1951.0,Kentucky: Fayette,USA
+BGS_Ref_1034,1034,9.0,3.35,,4.21,1951.0,Kentucky: Webster,USA
+BGS_Ref_1034,1034,7.0,2.53,,8.38,1951.0,Kentucky: Warren,USA
+BGS_Ref_1034,1034,2.0,4.55,,5.15,1951.0,Kentucky: Owen,USA
+BGS_Ref_1034,1034,6.0,,3.5,5.26,1951.0,Kentucky: Metcalfe,USA
+BGS_Ref_1034,1034,6.0,3.49,,4.59,1951.0,Kentucky: Scott,USA
+BGS_Ref_1034,1034,9.0,3.71,,6.1,1951.0,Kentucky: PendletonUSA,Unknown
+BGS_Ref_1034,1034,7.0,2.95,,4.85,1951.0,Kentucky: Nicholas,USA
+BGS_Ref_1034,1034,7.0,,5.5,7.0,1951.0,Kentucky: Campbell,USA
+BGS_Ref_1034,1034,7.7,,,1.0,1951.0,Kentucky: Fayette,USA
+BGS_Ref_1034,1034,4.4,,,1.0,1951.0,Kentucky: Fayette,USA
+BGS_Ref_1034,1034,8.95,,,1.0,1951.0,Kentucky: Fayette,USA
+BGS_Ref_1034,1034,6.6,,,1.0,1951.0,Kentucky: Fayette,USA
+BGS_Ref_1034,1034,4.0,,4.2,4.85,1951.0,Kentucky: Bracken,USA
+BGS_Ref_1034,1034,9.0,2.4,,5.25,1951.0,Kentucky: Bourbon,USA
+BGS_Ref_1034,1034,9.0,3.16,,4.85,1951.0,Kentucky: Bath,USA
+BGS_Ref_1034,1034,9.0,1.1,,4.85,1951.0,Kentucky: Henry,USA
+BGS_Ref_1034,1034,12.0,3.98,,16.7,1951.0,Kentucky: Christain,USA
+BGS_Ref_1034,1034,9.0,2.65,,3.6,1951.0,Kentucky: Clark,USA
+BGS_Ref_1034,1034,4.05,,,1.0,1951.0,Kentucky: Fayette,USA
+BGS_Ref_1034,1034,6.0,4.65,,6.93,1951.0,Kentucky: Graves,USA
+BGS_Ref_1034,1034,8.0,2.6,,6.35,1951.0,Kentucky: Fulton,USA
+BGS_Ref_1034,1034,4.7,,,1.0,1951.0,Kentucky: Fayette,USA
+BGS_Ref_1034,1034,9.7,,,1.0,1951.0,Kentucky: Fayette,USA
+BGS_Ref_1034,1034,6.7,,,1.0,1951.0,Kentucky: Fayette,USA
+BGS_Ref_1035,1035,0.015,,,1.0,1929.0,Nebraska: Saunders,USA
+BGS_Ref_1036,1036,1.2,,,1.0,1954.0,New Jersey,USA
+BGS_Ref_1036,1036,1.8,,,1.0,1954.0,New Jersey,USA
+BGS_Ref_1037,1037,0.5,,,1.0,1941.0,Oregon,USA
+BGS_Ref_1038,1038,0.888,,,6.0,1928.0,South Carolina:,USA
+BGS_Ref_1038,1038,1.181,,,6.0,1928.0,South Carolina:,USA
+BGS_Ref_1038,1038,0.377,,,12.0,1928.0,South Carolina:,State USA
+BGS_Ref_1038,1038,0.142,,,12.0,1928.0,South Carolina:,State USA
+BGS_Ref_1038,1038,0.185,,,6.0,1928.0,South Carolina:,USA
+BGS_Ref_1038,1038,0.684,,,3.0,1928.0,South Carolina:,USA
+BGS_Ref_1038,1038,0.419,,,5.0,1928.0,South Carolina:,USA
+BGS_Ref_1038,1038,0.304,,,15.0,1928.0,South Carolina:,USA
+BGS_Ref_1038,1038,0.838,,,15.0,1928.0,South Carolina:,USA
+BGS_Ref_1039,1039,4.0,6.0,,14.3,1939.0,Texas:Rio Grande,USA
+BGS_Ref_1039,1039,35.4,,,1.0,1939.0,Texas:Rio Grande,USA
+BGS_Ref_1039,1039,20.8,,,1.0,1939.0,Texas:Rio Grande,USA
+BGS_Ref_1039,1039,2.0,17.0,,23.7,1939.0,Texas:Rio Grande,USA
+BGS_Ref_1039,1039,1.5,,,1.0,1939.0,Texas: High Plains,USA
+BGS_Ref_1039,1039,8.9,,,1.0,1939.0,Texas:Rio Grande,USA
+BGS_Ref_1039,1039,8.0,,,1.0,1939.0,Texas:Rio Grande,USA
+BGS_Ref_1039,1039,3.0,1.7,,8.5,1939.0,Texas:Rio Grande,USA
+BGS_Ref_1039,1039,2.2,,,1.0,1939.0,Texas:Rio Grande,USA
+BGS_Ref_1039,1039,7.5,,,1.0,1939.0,Texas:Rio Grande,USA
+BGS_Ref_1039,1039,5.0,,,1.0,1939.0,Texas:Rio Grande,USA
+BGS_Ref_1039,1039,10.2,,,1.0,1939.0,Texas:Rio Grande,USA
+BGS_Ref_1039,1039,1.6,,,1.0,1939.0,Texas: High Plains,USA
+BGS_Ref_1039,1039,3.0,1.6,,2.5,1939.0,Texas: High Plains,USA
+BGS_Ref_1039,1039,2.0,4.0,,9.2,1939.0,Texas: High Plains,USA
+BGS_Ref_1039,1039,2.0,2.4,,5.5,1939.0,Texas: Mountains,& USA
+BGS_Ref_1039,1039,3.6,,,1.0,1939.0,Texas: High Plains,USA
+BGS_Ref_1039,1039,11.9,,,1.0,1939.0,Texas: High Plains,USA
+BGS_Ref_1039,1039,5.5,,,1.0,1939.0,Texas: Rolling,PlainsUSA
+BGS_Ref_1039,1039,1.7,,,1.0,1939.0,Texas: Mountains,& USA
+BGS_Ref_1039,1039,14.1,,,1.0,1939.0,Texas:Rio Grande,USA
+BGS_Ref_1039,1039,4.9,,,1.0,1939.0,Texas:Rio Grande,USA
+BGS_Ref_1039,1039,3.0,,,1.0,1939.0,Texas: Mountains,& USA
+BGS_Ref_1039,1039,5.5,,,1.0,1939.0,Texas:Rio Grande,USA
+BGS_Ref_1039,1039,5.0,4.2,,16.2,1939.0,Texas: Mountains,& USA
+BGS_Ref_1039,1039,2.0,4.8,,6.1,1939.0,Texas: Rolling,PlainsUSA
+BGS_Ref_1039,1039,2.6,,,1.0,1939.0,Texas: Rolling,PlainsUSA
+BGS_Ref_1039,1039,1.5,,,1.0,1939.0,Texas: Rolling,PlainsUSA
+BGS_Ref_1039,1039,16.5,,,1.0,1939.0,Texas: Rolling,PlainsUSA
+BGS_Ref_1039,1039,7.0,,,1.0,1939.0,Texas: Rolling,PlainsUSA
+BGS_Ref_1039,1039,6.9,,,1.0,1939.0,Texas: Rolling,PlainsUSA
+BGS_Ref_1039,1039,2.5,,,1.0,1939.0,Texas: Rolling,PlainsUSA
+BGS_Ref_1039,1039,12.6,,,1.0,1939.0,Texas: Rolling,PlainsUSA
+BGS_Ref_1039,1039,3.7,,,1.0,1939.0,Texas: Rolling,PlainsUSA
+BGS_Ref_1039,1039,1.6,,,1.0,1939.0,Texas: Gulf Coast,USA
+BGS_Ref_1039,1039,2.0,1.0,,1.2,1939.0,Texas: West Cross,USA
+BGS_Ref_1039,1039,6.1,,,1.0,1939.0,Texas: Rolling,PlainsUSA
+BGS_Ref_1039,1039,9.5,,,1.0,1939.0,Texas: Rolling,PlainsUSA
+BGS_Ref_1039,1039,4.0,6.7,,11.4,1939.0,Texas: Rolling,PlainsUSA
+BGS_Ref_1039,1039,5.2,,,1.0,1939.0,Texas: Rolling,PlainsUSA
+BGS_Ref_1039,1039,2.2,,,1.0,1939.0,Texas: Rolling,PlainsUSA
+BGS_Ref_1039,1039,12.0,,,1.0,1939.0,Texas: Rolling,PlainsUSA
+BGS_Ref_1039,1039,7.5,,,1.0,1939.0,Texas: Rolling,PlainsUSA
+BGS_Ref_1039,1039,3.6,,,1.0,1939.0,Texas:Rio Grande,USA
+BGS_Ref_1039,1039,4.4,,,1.0,1939.0,Texas:Rio Grande,USA
+BGS_Ref_1039,1039,6.9,,,1.0,1939.0,Texas:Rio Grande,USA
+BGS_Ref_1039,1039,2.7,,,1.0,1939.0,Texas:Rio Grande,USA
+BGS_Ref_1039,1039,4.8,,,1.0,1939.0,Texas:Rio Grande,USA
+BGS_Ref_1039,1039,6.0,4.3,,29.3,1939.0,Texas: Rolling,PlainsUSA
+BGS_Ref_1034,1034,2.83,2.25,3.34,7.0,1951.0,Kentucky: Boone,USA
+BGS_Ref_1034,1034,6.68,4.88,8.75,10.0,1951.0,Kentucky: Barren,USA
+BGS_Ref_1034,1034,5.8,4.0,6.85,8.0,1951.0,Kentucky: Adair,USA
+BGS_Ref_1034,1034,5.43,4.68,7.12,5.0,1951.0,Kentucky: Hardin,USA
+BGS_Ref_1034,1034,6.48,5.17,8.34,9.0,1951.0,Kentucky: Hart,USA
+BGS_Ref_1034,1034,3.99,3.1,4.9,11.0,1951.0,Kentucky: Harrison,USA
+BGS_Ref_1034,1034,5.55,4.45,6.15,4.0,1951.0,Kentucky: Green,USA
+BGS_Ref_1034,1034,4.19,3.25,4.55,5.0,1951.0,Kentucky: Grant,USA
+BGS_Ref_1034,1034,6.3,,,1.0,1951.0,Kentucky: Fayette,USA
+BGS_Ref_1034,1034,7.0,,,1.0,1951.0,Kentucky: Fayette,USA
+BGS_Ref_1034,1034,5.0,,,1.0,1951.0,Kentucky: Fayette,USA
+BGS_Ref_1034,1034,6.0,,,1.0,1951.0,Kentucky: Fayette,USA
+BGS_Ref_1035,1035,0.015,,,1.0,1929.0,Nebraska: Butler,USA
+BGS_Ref_1036,1036,1.6,,,1.0,1954.0,New Jersey,USA
+BGS_Ref_1036,1036,4.0,,,1.0,1954.0,New Jersey,USA
+BGS_Ref_1037,1037,16.4,,,1.0,1941.0,Oregon,USA
+BGS_Ref_1038,1038,1.161,,,3.0,1928.0,South Carolina:,USA
+BGS_Ref_1038,1038,0.344,,,6.0,1928.0,South Carolina:,USA
+BGS_Ref_1038,1038,0.246,,,12.0,1928.0,South Carolina: State,USA
+BGS_Ref_1038,1038,1.176,,,3.0,1928.0,South Carolina:,USA
+BGS_Ref_1038,1038,1.023,,,6.0,1928.0,South Carolina:,USA
+BGS_Ref_1038,1038,0.188,,,5.0,1928.0,South Carolina:,USA
+BGS_Ref_1038,1038,0.627,,,5.0,1928.0,South Carolina:,USA
+BGS_Ref_1038,1038,0.508,,,15.0,1928.0,South Carolina:,USA
+BGS_Ref_1038,1038,0.707,,,6.0,1928.0,South Carolina:,USA
+BGS_Ref_1039,1039,3.1,,,1.0,1939.0,Texas:Rio Grande,USA
+BGS_Ref_1039,1039,28.1,,,1.0,1939.0,Texas:Rio Grande,USA
+BGS_Ref_1039,1039,6.0,,,1.0,1939.0,Texas:Rio Grande,USA
+BGS_Ref_1039,1039,5.8,2.6,9.0,2.0,1939.0,Texas:Rio Grande,USA
+BGS_Ref_1039,1039,4.7,,,1.0,1939.0,Texas:Rio Grande,USA
+BGS_Ref_1039,1039,2.4,,,1.0,1939.0,Texas:Rio Grande,USA
+BGS_Ref_1039,1039,22.7,,,1.0,1939.0,Texas:Rio Grande,USA
+BGS_Ref_1039,1039,2.6,,,1.0,1939.0,Texas:Rio Grande,USA
+BGS_Ref_1039,1039,8.3,,,1.0,1939.0,Texas:Rio Grande,USA
+BGS_Ref_1039,1039,11.4,9.9,14.3,3.0,1939.0,Texas: High Plains,USA
+BGS_Ref_1039,1039,18.9,,,1.0,1939.0,Texas:Rio Grande,USA
+BGS_Ref_1039,1039,2.9,,,1.0,1939.0,Texas:Rio Grande,USA
+BGS_Ref_1039,1039,1.0,0.6,1.4,2.0,1939.0,Texas: High Plains,USA
+BGS_Ref_1039,1039,3.3,,,1.0,1939.0,Texas: High Plains,USA
+BGS_Ref_1039,1039,6.2,4.0,10.3,3.0,1939.0,Texas: High Plains,USA
+BGS_Ref_1039,1039,1.9,,,1.0,1939.0,Texas: High Plains,USA
+BGS_Ref_1039,1039,5.9,,,1.0,1939.0,Texas: High Plains,USA
+BGS_Ref_1039,1039,14.2,13.0,15.3,2.0,1939.0,Texas:Rio Grande,USA
+BGS_Ref_1039,1039,3.1,2.6,3.5,2.0,1939.0,Texas: High Plains,USA
+BGS_Ref_1039,1039,9.9,,,1.0,1939.0,Texas: High Plains,USA
+BGS_Ref_1039,1039,2.7,,,1.0,1939.0,Texas: Mountains,& USA
+BGS_Ref_1039,1039,4.7,,,1.0,1939.0,Texas: Mountains,& USA
+BGS_Ref_1039,1039,3.2,,,1.0,1939.0,Texas: Mountains,& USA
+BGS_Ref_1039,1039,2.3,,,1.0,1939.0,Texas: Rolling,PlainsUSA
+BGS_Ref_1039,1039,6.5,4.2,8.7,2.0,1939.0,Texas: Rolling,PlainsUSA
+BGS_Ref_1039,1039,3.9,,,1.0,1939.0,Texas: Rolling,PlainsUSA
+BGS_Ref_1039,1039,2.4,0.8,3.9,2.0,1939.0,Texas: Rolling,PlainsUSA
+BGS_Ref_1039,1039,11.9,,,1.0,1939.0,Texas: Rolling,PlainsUSA
+BGS_Ref_1039,1039,5.4,,,1.0,1939.0,Texas: Rolling,PlainsUSA
+BGS_Ref_1039,1039,3.1,1.3,3.2,7.0,1939.0,Texas: Rolling,PlainsUSA
+BGS_Ref_1039,1039,1.3,,,1.0,1939.0,Texas: High Plains,USA
+BGS_Ref_1039,1039,5.8,2.3,10.2,4.0,1939.0,Texas: West Cross,USA
+BGS_Ref_1039,1039,9.7,,,1.0,1939.0,Texas: West Cross,USA
+BGS_Ref_1039,1039,1.1,,,1.0,1939.0,Texas: Rolling,PlainsUSA
+BGS_Ref_1039,1039,1.7,0.7,2.2,3.0,1939.0,Texas: Rolling,PlainsUSA
+BGS_Ref_1039,1039,4.1,,,1.0,1939.0,Texas: Rolling,PlainsUSA
+BGS_Ref_1039,1039,31.7,,,1.0,1939.0,Texas: Rolling,PlainsUSA
+BGS_Ref_1039,1039,15.6,,,1.0,1939.0,Texas:Rio Grande,USA
+BGS_Ref_1039,1039,6.2,,,1.0,1939.0,Texas: Rolling,PlainsUSA
+BGS_Ref_1039,1039,7.8,4.6,15.0,6.0,1939.0,Texas: Rolling,PlainsUSA
+BGS_Ref_1039,1039,9.8,,,1.0,1939.0,Texas: Rolling,PlainsUSA
+BGS_Ref_1039,1039,20.6,,,1.0,1939.0,Texas: Rolling,PlainsUSA
+BGS_Ref_1039,1039,7.2,4.5,13.7,5.0,1939.0,Texas:Rio Grande,USA
+BGS_Ref_1039,1039,2.7,,,1.0,1939.0,Texas: Rolling,PlainsUSA
+BGS_Ref_1039,1039,11.2,,,1.0,1939.0,Texas: Rolling,PlainsUSA
+BGS_Ref_1039,1039,9.1,,,1.0,1939.0,Texas: Rolling,PlainsUSA
+BGS_Ref_1039,1039,4.7,,,1.0,1939.0,Texas: Rolling,PlainsUSA
+BGS_Ref_1039,1039,14.2,,,1.0,1939.0,Texas: Rolling,PlainsUSA
+BGS_Ref_1039,1039,12.9,,,1.0,1939.0,Texas: East Texas,USA
+BGS_Ref_1039,1039,2.0,1.0,,2.0,1939.0,Texas: East Texas,USA
+BGS_Ref_1039,1039,5.5,,,1.0,1939.0,Texas: East Texas,USA
+BGS_Ref_1039,1039,1.0,,,1.0,1939.0,Texas: East Texas,USA
+BGS_Ref_1039,1039,7.0,0.9,,3.4,1939.0,Texas: East Texas,USA
+BGS_Ref_1039,1039,6.0,1.6,,3.0,1939.0,Texas: East Texas,USA
+BGS_Ref_1039,1039,1.6,,,1.0,1939.0,Texas: East Texas,USA
+BGS_Ref_1039,1039,1.1,,,1.0,1939.0,Texas: East Texas,USA
+BGS_Ref_1039,1039,2.2,,,1.0,1939.0,Texas: East Texas,USA
+BGS_Ref_1039,1039,2.5,,,1.0,1939.0,Texas: East Texas,USA
+BGS_Ref_1039,1039,6.1,,,1.0,1939.0,Texas: East Texas,USA
+BGS_Ref_1039,1039,4.0,2.5,,14.0,1939.0,Texas: East Texas,USA
+BGS_Ref_1039,1039,7.5,,,1.0,1939.0,Texas: East Texas,USA
+BGS_Ref_1039,1039,2.4,,,1.0,1939.0,Texas: East Texas,USA
+BGS_Ref_1039,1039,3.7,,,1.0,1939.0,Texas: Blackland,USA
+BGS_Ref_1039,1039,2.0,6.1,,9.5,1939.0,Texas: Blackland,USA
+BGS_Ref_1039,1039,6.0,3.1,,9.7,1939.0,Texas: Blackland,USA
+BGS_Ref_1039,1039,2.5,,,1.0,1939.0,Texas: Gulf Coast,USA
+BGS_Ref_1039,1039,3.0,1.1,,2.6,1939.0,Texas: Central,BasinUSA
+BGS_Ref_1039,1039,8.2,,,1.0,1939.0,Texas: Blackland,USA
+BGS_Ref_1039,1039,1.9,,,1.0,1939.0,Texas: Blackland,USA
+BGS_Ref_1039,1039,6.2,,,1.0,1939.0,Texas: Blackland,USA
+BGS_Ref_1039,1039,3.0,2.6,,6.9,1939.0,Texas: Blackland,USA
+BGS_Ref_1039,1039,6.1,,,1.0,1939.0,Texas: Blackland,USA
+BGS_Ref_1039,1039,1.2,,,1.0,1939.0,Texas: Gulf Coast,USA
+BGS_Ref_1039,1039,2.9,,,1.0,1939.0,Texas: Gulf Coast,USA
+BGS_Ref_1039,1039,9.9,,,1.0,1939.0,Texas: Gulf Coast,USA
+BGS_Ref_1039,1039,5.0,1.3,,9.7,1939.0,Texas: Gulf Coast,USA
+BGS_Ref_1039,1039,1.5,,,1.0,1939.0,Texas: Gulf Coast,USA
+BGS_Ref_1039,1039,0.9,,,1.0,1939.0,Texas: Gulf Coast,USA
+BGS_Ref_1039,1039,4.0,0.9,,4.3,1939.0,Texas: Gulf Coast,USA
+BGS_Ref_1039,1039,9.7,,,1.0,1939.0,Texas: Gulf Coast,USA
+BGS_Ref_1039,1039,2.6,,,1.0,1939.0,Texas: High Plains,USA
+BGS_Ref_1039,1039,8.5,,,1.0,1939.0,Texas: High Plains,USA
+BGS_Ref_1039,1039,2.6,,,1.0,1939.0,Texas: High,PlainsUSA
+BGS_Ref_1039,1039,4.6,,,3.0,1939.0,Texas: High Plains,USA
+BGS_Ref_1039,1039,1.9,,,1.0,1939.0,Texas: Gulf Coast,USA
+BGS_Ref_1039,1039,3.0,3.1,,9.3,1939.0,Texas: Gulf Coast,USA
+BGS_Ref_1039,1039,18.4,,,1.0,1939.0,Texas: High Plains,USA
+BGS_Ref_1039,1039,6.3,,,1.0,1939.0,Texas: East Texas,USA
+BGS_Ref_1039,1039,1.9,,,1.0,1939.0,Texas: East Texas,USA
+BGS_Ref_1039,1039,10.7,,,1.0,1939.0,Texas: East Texas,USA
+BGS_Ref_1039,1039,2.0,8.1,,16.4,1939.0,Texas: Edwards,USA
+BGS_Ref_1039,1039,2.6,,,1.0,1939.0,Texas: East Texas,USA
+BGS_Ref_1039,1039,2.0,,,1.0,1939.0,Texas: Gulf Coast,USA
+BGS_Ref_1039,1039,2.6,,,1.0,1939.0,Texas: Gulf Coast,USA
+BGS_Ref_1039,1039,10.0,,,1.0,1939.0,Texas: East Texas,USA
+BGS_Ref_1039,1039,3.0,2.0,,3.3,1939.0,Texas: East Texas,USA
+BGS_Ref_1039,1039,3.3,,,1.0,1939.0,Texas: Gulf Coast,USA
+BGS_Ref_1039,1039,2.1,,,1.0,1939.0,Texas: Gulf Coast,USA
+BGS_Ref_1039,1039,3.0,7.1,,20.2,1939.0,Texas: Grand,PrairieUSA
+BGS_Ref_1039,1039,24.6,,,1.0,1939.0,Texas: Grand,PrairieUSA
+BGS_Ref_1039,1039,2.0,2.3,,6.0,1939.0,Texas: Grand,PrairieUSA
+BGS_Ref_1040,1040,6.057,,,1.0,1940.0,Texas: Travis,USA
+BGS_Ref_1040,1040,12.61,,,1.0,1940.0,Texas: Nueces,USA
+BGS_Ref_1040,1040,4.956,,,1.0,1940.0,Texas: Travis,USA
+BGS_Ref_1040,1040,1.174,1.174,1.174,2.0,1940.0,Texas: McLeannan,USA
+BGS_Ref_1040,1040,2.753,,,1.0,1940.0,Texas: Travis,USA
+BGS_Ref_1040,1040,7.71,,,1.0,1940.0,Texas: Williamson,USA
+BGS_Ref_1040,1040,4.0,2.347,,5.28,1940.0,Texas: Hunt,CountyUSA
+BGS_Ref_1040,1040,1.101,,,1.0,1940.0,Texas: Travis,USA
+BGS_Ref_1040,1040,3.045,,,1.0,1940.0,Texas: Travis,USA
+BGS_Ref_1040,1040,4.243,,,1.0,1940.0,Texas: Travis,USA
+BGS_Ref_1040,1040,23.13,,,1.0,1940.0,Texas: Williamson,USA
+BGS_Ref_1040,1040,6.843,4.106,8.799,3.0,1940.0,Texas: Williamson,USA
+BGS_Ref_1040,1040,8.214,5.28,11.15,3.0,1940.0,Texas: Williamson,USA
+BGS_Ref_1039,1039,8.2,3.4,13.0,2.0,1939.0,Texas: Rolling,PlainsUSA
+BGS_Ref_1039,1039,18.5,,,1.0,1939.0,Texas: Rolling,PlainsUSA
+BGS_Ref_1039,1039,1.7,,,1.0,1939.0,Texas: East Texas,USA
+BGS_Ref_1039,1039,8.7,,,1.0,1939.0,Texas: East Texas,USA
+BGS_Ref_1039,1039,5.6,,,1.0,1939.0,Texas: East Texas,USA
+BGS_Ref_1039,1039,1.3,,,1.0,1939.0,Texas: East Texas,USA
+BGS_Ref_1039,1039,3.8,,,1.0,1939.0,Texas: East Texas,USA
+BGS_Ref_1039,1039,1.8,1.5,2.1,3.0,1939.0,Texas: East Texas,USA
+BGS_Ref_1039,1039,1.4,0.9,2.1,3.0,1939.0,Texas: East Texas,USA
+BGS_Ref_1039,1039,5.3,,,1.0,1939.0,Texas: East Texas,USA
+BGS_Ref_1039,1039,1.5,,,1.0,1939.0,Texas: East Texas,USA
+BGS_Ref_1039,1039,5.65,3.8,7.5,2.0,1939.0,Texas: Blackland,USA
+BGS_Ref_1039,1039,6.9,4.8,9.0,2.0,1939.0,Texas: Blackland,USA
+BGS_Ref_1039,1039,11.2,5.2,16.5,5.0,1939.0,Texas: Blackland,USA
+BGS_Ref_1039,1039,5.8,,,1.0,1939.0,Texas: Blackland,USA
+BGS_Ref_1039,1039,4.0,1.4,8.2,6.0,1939.0,Texas: Blackland,USA
+BGS_Ref_1039,1039,4.5,2.5,7.3,5.0,1939.0,Texas: Blackland,USA
+BGS_Ref_1039,1039,4.8,,,1.0,1939.0,Texas: High Plains,USA
+BGS_Ref_1039,1039,10.0,,,1.0,1939.0,Texas: Blackland,USA
+BGS_Ref_1039,1039,6.6,,,1.0,1939.0,Texas: Blackland,USA
+BGS_Ref_1039,1039,3.4,,,1.0,1939.0,Texas: Blackland,USA
+BGS_Ref_1039,1039,5.2,3.5,6.6,3.0,1939.0,Texas: Blackland,USA
+BGS_Ref_1039,1039,7.0,,,1.0,1939.0,Texas: Blackland,USA
+BGS_Ref_1039,1039,4.8,2.8,6.2,4.0,1939.0,Texas: Blackland,USA
+BGS_Ref_1039,1039,4.1,,,1.0,1939.0,Texas: East Texas,USA
+BGS_Ref_1039,1039,4.8,2.4,8.5,6.0,1939.0,Texas: Gulf Coast,USA
+BGS_Ref_1039,1039,2.7,2.3,3.1,2.0,1939.0,Texas: Gulf Coast,USA
+BGS_Ref_1039,1039,9.4,,,1.0,1939.0,Texas: Gulf Coast,USA
+BGS_Ref_1039,1039,4.5,,,1.0,1939.0,Texas: Gulf Coast,USA
+BGS_Ref_1039,1039,9.3,,,1.0,1939.0,Texas: Gulf Coast,USA
+BGS_Ref_1039,1039,1.7,,,1.0,1939.0,Texas: High Plains,USA
+BGS_Ref_1039,1039,5.2,,,1.0,1939.0,Texas: High Plains,USA
+BGS_Ref_1039,1039,4.5,,,1.0,1939.0,Texas: High Plains,USA
+BGS_Ref_1039,1039,4.3,1.3,7.0,7.0,1939.0,Texas: High Plains,USA
+BGS_Ref_1039,1039,2.8,1.2,4.4,2.0,1939.0,Texas: Gulf Coast,USA
+BGS_Ref_1039,1039,4.7,2.9,8.2,4.0,1939.0,Texas: Gulf Coast,USA
+BGS_Ref_1039,1039,3.2,,,1.0,1939.0,Texas: Gulf Coast,USA
+BGS_Ref_1039,1039,3.5,,,1.0,1939.0,Texas: Gulf Coast,USA
+BGS_Ref_1039,1039,7.2,2.4,12.0,2.0,1939.0,Texas: Gulf Coast,USA
+BGS_Ref_1039,1039,6.4,,,1.0,1939.0,Texas: East Texas,USA
+BGS_Ref_1039,1039,4.2,,,1.0,1939.0,Texas: East Texas,USA
+BGS_Ref_1039,1039,2.3,1.9,2.6,3.0,1939.0,Texas: East Texas,USA
+BGS_Ref_1039,1039,3.1,,,1.0,1939.0,Texas: East Texas,USA
+BGS_Ref_1039,1039,3.3,,,1.0,1939.0,Texas: East Texas,USA
+BGS_Ref_1039,1039,8.1,,,1.0,1939.0,Texas: East Texas,USA
+BGS_Ref_1039,1039,9.6,,,1.0,1939.0,Texas: Gulf Coast,USA
+BGS_Ref_1039,1039,10.9,5.8,18.0,4.0,1939.0,Texas: Edwards,USA
+BGS_Ref_1039,1039,4.4,,,1.0,1939.0,Texas: Gulf Coast,USA
+BGS_Ref_1039,1039,12.3,8.1,16.4,2.0,1939.0,Texas: Grand,PrairieUSA
+BGS_Ref_1039,1039,6.4,5.5,7.4,3.0,1939.0,Texas: Grand,PrairieUSA
+BGS_Ref_1039,1039,1.0,,,1.0,1939.0,Texas: Gulf Coast,USA
+BGS_Ref_1040,1040,11.73,,,1.0,1940.0,Texas: Nueces,USA
+BGS_Ref_1040,1040,6.453,,,1.0,1940.0,Texas: Nueces,USA
+BGS_Ref_1040,1040,1.907,1.174,2.64,2.0,1940.0,Texas: McLeannan,USA
+BGS_Ref_1040,1040,0.587,0.587,0.587,2.0,1940.0,Texas: McLeannan,USA
+BGS_Ref_1040,1040,6.325,,,1.0,1940.0,Texas: Hunt CountyUSA,Unknown
+BGS_Ref_1040,1040,2.029,,,1.0,1940.0,Texas: Hunt CountyUSA,Unknown
+BGS_Ref_1040,1040,0.189,0.125,0.253,2.0,1940.0,Texas: McLeannan,USA
+BGS_Ref_1040,1040,2.913,,,1.0,1940.0,Texas: Travis,USA
+BGS_Ref_1040,1040,4.236,,,1.0,1940.0,Texas: Travis,USA
+BGS_Ref_1040,1040,22.03,,,1.0,1940.0,Texas: Williamson,USA
+BGS_Ref_1040,1040,6.651,4.693,10.27,3.0,1940.0,Texas: Williamson,USA
+BGS_Ref_1040,1040,6.257,4.693,8.799,3.0,1940.0,Texas: Williamson,USA
+BGS_Ref_1040,1040,7.333,,,1.0,1940.0,Texas: Bell County,USA
+BGS_Ref_1040,1040,4.107,0.88,5.866,4.0,1940.0,Texas: Hunt,CountyUSA
+BGS_Ref_1040,1040,15.815,12.91,18.72,2.0,1940.0,Texas: Caldwell,USA
+BGS_Ref_1040,1040,10.55,,,1.0,1940.0,Texas: Bell,CountyUSA
+BGS_Ref_1040,1040,8.26,7.599,8.921,2.0,1940.0,Texas: Bexar,CountyUSA
+BGS_Ref_1040,1040,7.021,6.608,7.434,2.0,1940.0,Texas: Bexar,CountyUSA
+BGS_Ref_1040,1040,2.443,1.174,3.226,3.0,1940.0,Texas: Hunt,CountyUSA
+BGS_Ref_1040,1040,15.855,9.679,22.03,2.0,1940.0,Texas: Caldwell,USA
+BGS_Ref_1040,1040,3.619,2.347,4.989,3.0,1940.0,Texas: Dallas,USA
+BGS_Ref_1040,1040,2.6,0.587,4.396,3.0,1940.0,Texas: Hunt,CountyUSA
+BGS_Ref_1040,1040,6.994,,,1.0,1940.0,Texas: Falls,CountyUSA
+BGS_Ref_1040,1040,8.213,,,1.0,1940.0,Texas: Falls,CountyUSA
+BGS_Ref_1040,1040,2.0,2.053,,3.52,1940.0,Texas: Hidalgo,USA
+BGS_Ref_1040,1040,2.64,2.053,3.226,2.0,1940.0,Texas: Hidalgo,USA
+BGS_Ref_1040,1040,5.507,4.956,6.057,2.0,1940.0,Texas: Hunt,CountyUSA
+BGS_Ref_1040,1040,6.057,4.405,7.709,2.0,1940.0,Texas: Hunt,CountyUSA
+BGS_Ref_1040,1040,8.174,6.278,10.07,2.0,1940.0,Texas: Bexar,CountyUSA
+BGS_Ref_1041,1041,15.36,,,1.0,1920.0,Washington:,USA
+BGS_Ref_1042,1042,0.14,,,1.0,1929.0,Salta: Tasil,Argentina
+BGS_Ref_1042,1042,0.17,,,1.0,1929.0,Salta: Silleta,Argentina
+BGS_Ref_1042,1042,0.155,,,1.0,1929.0,Salta: Rosario de,Argentina
+BGS_Ref_1042,1042,0.16,,,1.0,1929.0,Salta: Pucará,Argentina
+BGS_Ref_1042,1042,0.38,,,1.0,1929.0,Salta: Güemes,Argentina
+BGS_Ref_1042,1042,2.4,,,1.0,1929.0,Buenos Aries:,WildeArgentina
+BGS_Ref_1042,1042,0.16,,,1.0,1929.0,Salta: Cerrillos,Argentina
+BGS_Ref_1042,1042,0.18,,,1.0,1929.0,Salta,Argentina
+BGS_Ref_1042,1042,0.2,,,1.0,1929.0,Salta: Alvarado,Argentina
+BGS_Ref_1042,1042,0.19,,,1.0,1929.0,Salta: Carfayate,Argentina
+BGS_Ref_1042,1042,0.4,,,1.0,1929.0,Salta: Campo,SantoArgentina
+BGS_Ref_1044,1044,0.115,0.053,0.203,20.0,1935.0,Rancagua: San,Chile
+BGS_Ref_1045,1045,0.037,,,1.0,1945.0,Huamachuco,Peru
+BGS_Ref_1045,1045,1.923,,,1.0,1945.0,Trujillo,Peru
+BGS_Ref_1045,1045,0.09,,,1.0,1945.0,Quiruvilca,Peru
+BGS_Ref_1045,1045,0.631,,,1.0,1945.0,Contumazá,Peru
+BGS_Ref_1045,1045,1.321,,,1.0,1945.0,Cascas,Peru
+BGS_Ref_1045,1045,1.502,,,1.0,1945.0,Casa Gde,Peru
+BGS_Ref_1046,1046,9.0,2.0,,10.0,1948.0,San José,Uruguay
+BGS_Ref_1046,1046,26.0,3.0,,10.0,1948.0,Tacuarembó,Uruguay
+BGS_Ref_1046,1046,2.0,7.5,,7.5,1951.0,Canelones,Uruguay
+BGS_Ref_1046,1046,8.0,3.5,,10.0,1948.0,Salto,Uruguay
+BGS_Ref_1046,1046,3.0,5.5,,12.0,1951.0,Treinta y Tres,Uruguay
+BGS_Ref_1046,1046,2.0,5.0,,6.0,1951.0,Colonia,Uruguay
+BGS_Ref_1046,1046,20.0,0.0,,16.0,1948.0,Rocha,Uruguay
+BGS_Ref_1046,1046,5.0,4.0,,12.0,1948.0,Canelones,Uruguay
+BGS_Ref_1046,1046,10.0,1.0,,10.0,1948.0,Flores,Uruguay
+BGS_Ref_1046,1046,19.0,2.0,,11.0,1948.0,Artigas,Uruguay
+BGS_Ref_1046,1046,4.0,8.0,,10.0,1948.0,Montevideo,Uruguay
+BGS_Ref_1046,1046,25.0,0.0,,15.0,1948.0,Paysandú,Uruguay
+BGS_Ref_1046,1046,34.0,1.0,,10.0,1948.0,Cerro Largo,Uruguay
+BGS_Ref_1047,1047,12.0,,,1.0,1929.0,Wellington: between,New Zealand
+BGS_Ref_1047,1047,22.0,,,1.0,1929.0,Wellington: Ngaio,New Zealand
+BGS_Ref_1047,1047,9.0,12.0,,40.0,1929.0,Wellington: Levin,New Zealand
+BGS_Ref_1047,1047,7.0,3.0,,10.0,1929.0,Wellington:,New Zealand
+BGS_Ref_1047,1047,12.0,2.0,,8.0,1929.0,Wellington:,New Zealand
+BGS_Ref_1047,1047,6.0,4.5,,9.0,1929.0,Wellington:,New Zealand
+BGS_Ref_1047,1047,5.0,,,1.0,1929.0,Wellington: Taita,New Zealand
+BGS_Ref_1047,1047,2.0,5.8,,7.5,1929.0,Wellington:,New Zealand
+BGS_Ref_1047,1047,13.0,1.0,,12.7,1929.0,Wellington:,New Zealand
+BGS_Ref_1047,1047,5.0,30.0,,33.0,1929.0,Taranaki: NormanbyNew,Zealand
+BGS_Ref_1047,1047,19.0,2.2,,29.0,1929.0,Auckland:,GisborneNew Zealand
+BGS_Ref_1047,1047,24.0,19.0,,105.0,1929.0,Auckland: Waihi,New Zealand
+BGS_Ref_1047,1047,9.0,12.0,,24.0,1929.0,Taranaki: Kaponga,New Zealand
+BGS_Ref_1047,1047,8.0,31.5,,135.0,1929.0,Taranaki: New,New Zealand
+BGS_Ref_1047,1047,9.0,19.0,,36.0,1929.0,Taranaki: Stratford,New Zealand
+BGS_Ref_1047,1047,8.5,,,1.0,1929.0,Wellington: Epuni,New Zealand
+BGS_Ref_1047,1047,5.0,6.0,,12.0,1929.0,Wellington: Hutt,New Zealand
+BGS_Ref_1047,1047,6.0,7.0,,24.0,1929.0,Wellington: Karori,New Zealand
+BGS_Ref_1048,1048,100.5,3.0,187.5,50.0,1934.0,Taranaki: New,New Zealand
+BGS_Ref_1048,1048,50.0,1.0,,14.0,1934.0,Wellington:,New Zealand
+BGS_Ref_1049,1049,16.0,,,1.0,1936.0,Hawke's Bay:,New Zealand
+BGS_Ref_1049,1049,1.5,,,1.0,1936.0,Canterbury:,New Zealand
+BGS_Ref_1049,1049,5.0,,,1.0,1936.0,Canterbury:,New Zealand
+BGS_Ref_1049,1049,3.0,,,1.0,1936.0,Canterbury:,HatfieldNew Zealand
+BGS_Ref_1049,1049,6.0,,,1.0,1936.0,Auckland:,WaerengaNew Zealand
+BGS_Ref_1049,1049,58.0,,,1.0,1936.0,Auckland: Tirau,New Zealand
+BGS_Ref_1049,1049,60.0,,,1.0,1936.0,Auckland: Tirau,New Zealand
+BGS_Ref_1049,1049,32.0,,,1.0,1936.0,Taranaki: Kaimata,New Zealand
+BGS_Ref_1049,1049,11.5,,,1.0,1936.0,Wellington:,HihitahiNew Zealand
+BGS_Ref_1049,1049,8.0,,,1.0,1936.0,Taranaki: Stratford,New Zealand
+BGS_Ref_1049,1049,60.0,,,1.0,1936.0,Taranaki: New,New Zealand
+BGS_Ref_1049,1049,2.0,30.0,,33.0,1936.0,Taranaki: Manaia,New Zealand
+BGS_Ref_1049,1049,39.0,,,1.0,1936.0,Taranaki: InglewoodNew,Zealand
+BGS_Ref_1049,1049,60.0,,,1.0,1936.0,Taranaki: Bell,BlockNew Zealand
+BGS_Ref_1049,1049,4.5,,,1.0,1936.0,Nelson: Glenhope,New Zealand
+BGS_Ref_1049,1049,11.5,,,1.0,1936.0,Auckland: Tokoroa,New Zealand
+BGS_Ref_1040,1040,20.93,,,1.0,1940.0,Texas: Williamson,USA
+BGS_Ref_1040,1040,4.106,,,1.0,1940.0,Texas: Bell County,USA
+BGS_Ref_1040,1040,7.626,,,1.0,1940.0,Texas: Bell County,USA
+BGS_Ref_1040,1040,2.0,4.224,,7.764,1940.0,Texas: Bexar,CountyUSA
+BGS_Ref_1040,1040,2.0,15.89,,16.52,1940.0,Texas: Caldwell,USA
+BGS_Ref_1040,1040,3.0,3.226,,4.396,1940.0,Texas: Dallas,USA
+BGS_Ref_1040,1040,4.243,,,1.0,1940.0,Texas: Falls County,USA
+BGS_Ref_1040,1040,2.973,,,1.0,1940.0,Texas: Falls County,USA
+BGS_Ref_1040,1040,2.0,6.057,,6.057,1940.0,Texas: Hunt CountyUSA,Unknown
+BGS_Ref_1041,1041,16.14,,,1.0,1920.0,Washington:,USA
+BGS_Ref_1042,1042,0.2,,,1.0,1929.0,Salta: Chicoana,Argentina
+BGS_Ref_1042,1042,5.0,1.8,,2.8,1929.0,Buenos Aries,Argentina
+BGS_Ref_1042,1042,0.35,,,1.0,1929.0,Salta: Rosario de,los Argentina
+BGS_Ref_1042,1042,0.67,,,1.0,1929.0,Salta: Rosario de la,Argentina
+BGS_Ref_1042,1042,0.2,,,1.0,1929.0,Salta: La Viña,Argentina
+BGS_Ref_1042,1042,0.17,,,1.0,1929.0,Salta: Gólgota,Argentina
+BGS_Ref_1042,1042,2.8,,,1.0,1929.0,Buenos Aries:,OlivosArgentina
+BGS_Ref_1042,1042,2.6,,,1.0,1929.0,Buenos Aries:,LanúsArgentina
+BGS_Ref_1042,1042,0.17,,,1.0,1929.0,Salta: Alemania,Argentina
+BGS_Ref_1042,1042,0.25,,,1.0,1929.0,Salta: Anta,Argentina
+BGS_Ref_1042,1042,0.17,,,1.0,1929.0,Salta: Campo,Argentina
+BGS_Ref_1043,1043,4.0,,3.0,7.0,1945.0,Córdoba: Cruz del,USA
+BGS_Ref_1044,1044,20.0,0.295,,1.012,1935.0,Santiago,Chile
+BGS_Ref_1045,1045,1.822,,,1.0,1945.0,Paiján,Peru
+BGS_Ref_1045,1045,1.9,,,1.0,1945.0,Sausal,Peru
+BGS_Ref_1045,1045,1.401,,,1.0,1945.0,Otuzco,Peru
+BGS_Ref_1045,1045,1.917,,,1.0,1945.0,Chiclayo,Peru
+BGS_Ref_1045,1045,1.903,,,1.0,1945.0,Pacasmayo,Peru
+BGS_Ref_1046,1046,5.0,,4.0,13.5,1951.0,Florida,Uruguay
+BGS_Ref_1046,1046,3.0,5.5,,10.0,1948.0,Soriano,Uruguay
+BGS_Ref_1046,1046,30.0,,1.0,20.0,1948.0,Treinta y Tres,Uruguay
+BGS_Ref_1046,1046,9.0,2.5,,6.5,1951.0,Treinta y Tres,Uruguay
+BGS_Ref_1046,1046,5.0,,1.0,7.5,1948.0,Durazno,Uruguay
+BGS_Ref_1046,1046,15.0,,1.0,12.0,1948.0,Colonia,Uruguay
+BGS_Ref_1046,1046,15.0,,4.0,10.0,1948.0,Florida,Uruguay
+BGS_Ref_1046,1046,16.0,,,1.0,1948.0,Maldonado,Uruguay
+BGS_Ref_1046,1046,18.0,,3.0,8.0,1948.0,Rivera,Uruguay
+BGS_Ref_1046,1046,33.0,,2.0,20.0,1948.0,Lavalleia,Uruguay
+BGS_Ref_1046,1046,19.0,,3.0,12.0,1948.0,Rio Negro,Uruguay
+BGS_Ref_1047,1047,6.0,,5.0,36.0,1929.0,Wellington: Ohau,New Zealand
+BGS_Ref_1047,1047,13.0,14.5,,46.0,1929.0,Wellington:,ManakauNew Zealand
+BGS_Ref_1047,1047,7.0,,7.0,13.5,1929.0,Wellington: Otaki,New Zealand
+BGS_Ref_1047,1047,5.0,,3.0,4.5,1929.0,Wellington:,New Zealand
+BGS_Ref_1047,1047,2.0,3.5,,3.5,1929.0,Wellington: Petone,New Zealand
+BGS_Ref_1047,1047,11.0,4.5,,24.0,1929.0,Wellington:,ShannonNew Zealand
+BGS_Ref_1047,1047,9.0,3.8,,15.0,1929.0,Wellington: Te,HoroNew Zealand
+BGS_Ref_1047,1047,44.0,4.5,,210.0,1929.0,Auckland:,New Zealand
+BGS_Ref_1047,1047,20.0,1.8,,22.0,1929.0,Auckland: Thames,New Zealand
+BGS_Ref_1047,1047,7.0,30.0,,40.0,1929.0,Taranaki: Hawera,New Zealand
+BGS_Ref_1047,1047,13.0,0.8,,21.0,1929.0,Wellington: Foxton,New Zealand
+BGS_Ref_1047,1047,4.0,6.3,,8.0,1929.0,Wellington: Karori,New Zealand
+BGS_Ref_1047,1047,2.0,,3.0,9.0,1929.0,Wellington: Day's,New Zealand
+BGS_Ref_1047,1047,4.0,2.5,,6.0,1929.0,Wellington: Hutt,New Zealand
+BGS_Ref_1047,1047,4.0,3.3,,22.0,1929.0,Wellington:,New Zealand
+BGS_Ref_1047,1047,4.0,30.0,,39.0,1929.0,Taranaki: Manaia,New Zealand
+BGS_Ref_1048,1048,224.0,2.5,,102.0,1934.0,Auckland: Thames,New Zealand
+BGS_Ref_1049,1049,1.5,,,1.0,1936.0,Auckland: Albany,New Zealand
+BGS_Ref_1049,1049,10.5,,,1.0,1936.0,Hawke's Bay:,New Zealand
+BGS_Ref_1049,1049,6.0,,,1.0,1936.0,Canterbury:,New Zealand
+BGS_Ref_1049,1049,3.0,,,1.0,1936.0,Auckland: Te Rapa,New Zealand
+BGS_Ref_1049,1049,10.5,,,1.0,1936.0,Nelson: Glenhope,New Zealand
+BGS_Ref_1049,1049,11.0,,,1.0,1936.0,Auckland: Tokoroa,New Zealand
+BGS_Ref_1049,1049,55.0,,,1.0,1936.0,Auckland: Tirau,New Zealand
+BGS_Ref_1049,1049,3.0,,,1.0,1936.0,Canterbury:,New Zealand
+BGS_Ref_1049,1049,15.0,,,1.0,1936.0,Wellington:,HihitahiNew Zealand
+BGS_Ref_1049,1049,46.0,,,1.0,1936.0,Taranaki: Tikorangi,New Zealand
+BGS_Ref_1049,1049,3.0,16.5,,30.0,1936.0,Taranaki: Stratford,New Zealand
+BGS_Ref_1049,1049,11.5,,,1.0,1936.0,Hawke's Bay:,New Zealand
+BGS_Ref_1049,1049,7.0,,,1.0,1936.0,Hawke's Bay:,New Zealand
+BGS_Ref_1049,1049,30.0,,,1.0,1936.0,Taranaki: Hawera,New Zealand
+BGS_Ref_1049,1049,1.0,,,1.0,1936.0,Otago: Fruitlands,New Zealand
+BGS_Ref_1049,1049,9.5,,,1.0,1936.0,Nelson: Glenhope,New Zealand
+BGS_Ref_1049,1049,12.0,,,1.0,1936.0,Taranaki: MangatokiNew,Zealand
+BGS_Ref_1049,1049,65.0,,,1.0,1936.0,Auckland: Kihikihi,New Zealand
+BGS_Ref_1049,1049,5.0,,,1.0,1936.0,Auckland: Lake,New Zealand
+BGS_Ref_1049,1049,19.5,,,1.0,1936.0,Auckland: Kopaki,New Zealand
+BGS_Ref_1049,1049,36.0,,,1.0,1936.0,Auckland: Te,RapaNew Zealand
+BGS_Ref_1049,1049,5.0,,,1.0,1936.0,Auckland:,New Zealand
+BGS_Ref_1049,1049,48.0,,,1.0,1936.0,Auckland:,KerikeriNew Zealand
+BGS_Ref_1049,1049,3.5,,,1.0,1936.0,Auckland: Galatea,New Zealand
+BGS_Ref_1049,1049,3.0,,,1.0,1936.0,Auckland: Galatea,New Zealand
+BGS_Ref_1049,1049,8.0,,,1.0,1936.0,Auckland:,AtiamuriNew Zealand
+BGS_Ref_1049,1049,6.0,,,1.0,1936.0,Auckland: Te,New Zealand
+BGS_Ref_1049,1049,15.0,,,1.0,1936.0,Auckland: Te,RapaNew Zealand
+BGS_Ref_1049,1049,27.5,,,1.0,1936.0,Auckland: Te,New Zealand
+BGS_Ref_1049,1049,0.5,,,1.0,1936.0,Auckland: Rotorua,New Zealand
+BGS_Ref_1049,1049,22.5,,,1.0,1936.0,Auckland: Pukeroa,New Zealand
+BGS_Ref_1049,1049,8.0,,,1.0,1936.0,Auckland: Opepe,New Zealand
+BGS_Ref_1049,1049,10.5,,,1.0,1936.0,Auckland:,NgaromaNew Zealand
+BGS_Ref_1049,1049,3.0,,,1.0,1936.0,Auckland:,MuruparaNew Zealand
+BGS_Ref_1049,1049,20.0,,,1.0,1936.0,Auckland:,MamakuNew Zealand
+BGS_Ref_1049,1049,7.0,,,1.0,1936.0,Auckland: Opepe,New Zealand
+BGS_Ref_1050,1050,11.0,,,1.0,1936.0,Southland: Kapuka,New Zealand
+BGS_Ref_1050,1050,6.0,,,1.0,1936.0,Southland: Titipua,New Zealand
+BGS_Ref_1051,1051,11.0,8.6,,31.0,1936.0,Maui,Pacific Islands
+BGS_Ref_1088,1088,25.0,0.13,,10.0,1998.0,Anuradhapura,Sri Lanka
+BGS_Ref_1088,1088,20.0,1.0,,9.6,1998.0,Kalutara Region,Sri Lanka
+BGS_Ref_1141,1141,25.0,0.3,,2.93,2001.0,"Kuqa, Xinjiang",China
+BGS_Ref_1142,1142,24.0,0.88,,7.14,2002.0,Agadir Region,Morocco
+BGS_Ref_1049,1049,5.5,,,1.0,1936.0,Auckland: Lake,New Zealand
+BGS_Ref_1049,1049,9.5,,,1.0,1936.0,Auckland: Lake,New Zealand
+BGS_Ref_1049,1049,13.0,,,1.0,1936.0,Auckland: Kopaki,New Zealand
+BGS_Ref_1049,1049,8.5,,,1.0,1936.0,Auckland: Lake,New Zealand
+BGS_Ref_1049,1049,7.0,,,1.0,1936.0,Auckland: Kopaki,New Zealand
+BGS_Ref_1049,1049,12.0,,,1.0,1936.0,Auckland: Horotiu,New Zealand
+BGS_Ref_1049,1049,2.0,,1.0,1.5,1936.0,Auckland: Galatea,New Zealand
+BGS_Ref_1049,1049,9.0,,,1.0,1936.0,Auckland: Atiamuri,New Zealand
+BGS_Ref_1049,1049,3.0,,,1.0,1936.0,Auckland: KirikopuniNew,Zealand
+BGS_Ref_1049,1049,72.0,,,1.0,1936.0,Auckland: Kihikihi,New Zealand
+BGS_Ref_1049,1049,2.0,17.0,,150.0,1936.0,Auckland: Mairoa,New Zealand
+BGS_Ref_1049,1049,3.0,9.5,,24.0,1936.0,Auckland: TaurangaNew,Zealand
+BGS_Ref_1049,1049,1.0,,,1.0,1936.0,Auckland: Rotorua,New Zealand
+BGS_Ref_1049,1049,135.0,,,1.0,1936.0,Auckland: OtorhangaNew,Zealand
+BGS_Ref_1049,1049,11.2,,,1.0,1936.0,Auckland: NgaromaNew,Zealand
+BGS_Ref_1049,1049,2.0,,,1.0,1936.0,Auckland: MuruparaNew,Zealand
+BGS_Ref_1049,1049,32.0,,,1.0,1936.0,Auckland: Mamaku,New Zealand
+BGS_Ref_1049,1049,11.0,,,1.0,1936.0,Auckland: Mamaku,New Zealand
+BGS_Ref_1050,1050,15.0,,,1.0,1936.0,Southland: WaianiwaNew,Zealand
+BGS_Ref_1050,1050,11.0,,,1.0,1936.0,Southland: WaipangoNew,Zealand
+BGS_Ref_1050,1050,4.0,12.0,,14.0,1936.0,Southland: Morton,New Zealand
+BGS_Ref_1051,1051,4.0,75.2,,111.0,1936.0,Hawaii,Pacific Islands
+BGS_Ref_1088,1088,30.0,0.13,,4.6,1998.0,Kandy Region,Sri Lanka
+BGS_Ref_1141,1141,25.0,0.3,,3.9,2001.0,"Commune148,",China
+BGS_Ref_1141,1141,26.0,0.3,,1.73,2001.0,"Wushi, Xinjiang",China
+BGS_Ref_1142,1142,28.0,0.32,,3.12,2002.0,"Ounein Valley, Anti",Morocco

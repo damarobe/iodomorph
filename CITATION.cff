@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+title: "IodoMORPH: Regime-Adaptive Neural Operator Digital Twin for Multiscale Iodine Modelling in Forest Ecosystems"
+message: "If you use this software or benchmark suite, please cite our paper as below."
+type: software
+authors:
+  - family-names: "Damaševičius"
+    given-names: "Robertas"
+    affiliation: "Office of Research and Development, Asia University, Taichung, Taiwan; Centre of Real Time Computer Systems, Kaunas University of Technology, Kaunas, Lithuania"
+    email: "robertas.damasevicius@ktu.lt"
+  - family-names: "Maskeliūnas"
+    given-names: "Rytis"
+    affiliation: "Centre of Real Time Computer Systems, Kaunas University of Technology, Kaunas, Lithuania"
+version: 0.1.0
+date-released: 2026-12-29
+license: MIT
+keywords:
+  - forest-biogeochemistry
+  - iodine-cycle
+  - neural-operator
+  - koopman-learning
+  - flow-matching
+  - forest-digital-twin
+  - scientific-machine-learning
+  - finite-volume-projection
+preferred-citation:
+  type: article
+  title: "Regime-Adaptive Neural Operator Digital Twin for Multiscale Iodine Modelling in Forest Ecosystems"
+  authors:
+    - family-names: "Damaševičius"
+      given-names: "Robertas"
+    - family-names: "Maskeliūnas"
+      given-names: "Rytis"
+  year: 2026
+  notes: "Funded by the Horizon Europe Teaming for Excellence Programme (Forest 4.0, Grant No. 101059985)."
